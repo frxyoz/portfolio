@@ -1,0 +1,24 @@
+---
+version: 1
+slug: "src-app-page-tsx"
+primary_target: "src/app/page.tsx"
+related_targets: ["src/components/TravelPortfolio.tsx", "src/components/TravelSignature.tsx", "src/components/Star.tsx", "src/components/StarStory.tsx", "src/components/SignatureOutro.tsx", "src/components/ExperienceReceipt.tsx", "src/components/ScrapbookDetails.tsx", "src/app/globals.css"]
+---
+
+## Scope
+Home page `/`. Mode: Experience. Serve recruiters skimming the work and engineers seeking detail.
+
+## Chosen direction
+Paper Trails, pinned by the user's supplied references: compact filled travel license, moving pastel stars revealing stories, white experience receipt, stitched brown buttons, cut-paper flowers, travel snapshots, contact postcard. Use `DESIGN.md` for tokens and shared rules. Preserve factual data and original signature artwork. No artist or album naming and no borrowed slogans.
+
+## Hero
+An 820px license with portrait, heading, three handwritten fields, a factual specialties line, stamp, and static signature. No tiny captions or serial numbers. Twelve background stars open five notes. Track the exact star index and anchor, so repeated content never selects several stars. Notes appear beside the clicked star with viewport clamping. Escape and Close restore focus; outside-click dismisses. Respect reduced motion.
+
+## Experience
+The section at `#about` contains introductory copy and `ExperienceReceipt`. Read all four dated entries from `profile.timeline`; retain organization links. Receipt includes dark brown printer slot, pale paper, dotted leaders, derived total, decorative barcode, email, and torn edge. Stack on mobile.
+
+## Remaining surfaces
+Project snapshots open a native dialog except MindDo, which links to its case study. Original interests are in expandable notes. Contact retains configured Formspree delivery with email fallback. Maintain keyboard focus and modal navigation. Keep stitched buttons and flowers sparse.
+
+## Ending and copy
+Remove auxiliary slogans and explanatory captions. Keep headings, facts, and functional feedback. After Contact, a 280svh scroll section pins a stage, transitions cream to near-black, slowly traces the original four signature paths, and crossfades to a simple greeting, social links, and author credit. The hero signature is static. Hidden outro links stay inert. Reduced motion skips the extended scroll and shows a static signature with the outro.

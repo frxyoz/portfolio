@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T21:15:34.708499+00:00",
+  "title": "Design System: Paper Trails",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#faf3df",
+        "tonalRamp": [
+          "#14110a",
+          "#2f2b1f",
+          "#4d4738",
+          "#6c6654",
+          "#8c8675",
+          "#aca799",
+          "#cecac1",
+          "#efeeeb"
+        ]
+      },
+      "card-stock": {
+        "role": "neutral",
+        "displayName": "Card Stock",
+        "canonical": "#f1e7ca",
+        "tonalRamp": [
+          "#151107",
+          "#312b19",
+          "#4f4730",
+          "#6e664c",
+          "#8e866d",
+          "#aea793",
+          "#cfcabd",
+          "#f0eeea"
+        ]
+      },
+      "receipt-paper": {
+        "role": "neutral",
+        "displayName": "Receipt Paper",
+        "canonical": "#fffdf5",
+        "tonalRamp": [
+          "#12120f",
+          "#2d2b27",
+          "#494842",
+          "#68665f",
+          "#888680",
+          "#a9a8a2",
+          "#cbcac7",
+          "#efeeed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#352c23",
+        "tonalRamp": [
+          "#15110c",
+          "#312a23",
+          "#4f463d",
+          "#6e645a",
+          "#8e847a",
+          "#afa69e",
+          "#cfc9c4",
+          "#f0eeec"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#71634e",
+        "tonalRamp": [
+          "#161108",
+          "#332a1b",
+          "#524633",
+          "#72644f",
+          "#928470",
+          "#b1a695",
+          "#d1c9be",
+          "#f1eeea"
+        ]
+      },
+      "cloth-brown": {
+        "role": "primary",
+        "displayName": "Cloth Brown",
+        "canonical": "#76533e",
+        "tonalRamp": [
+          "#1c0d05",
+          "#3d2516",
+          "#5f3f2c",
+          "#815d48",
+          "#a17e69",
+          "#bea190",
+          "#dac6bb",
+          "#f4ede9"
+        ]
+      },
+      "rose-ink": {
+        "role": "secondary",
+        "displayName": "Rose Ink",
+        "canonical": "#99506a",
+        "tonalRamp": [
+          "#230511",
+          "#49162b",
+          "#6f2e47",
+          "#944b65",
+          "#b46d85",
+          "#d094a7",
+          "#e7beca",
+          "#f8eaee"
+        ]
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Blue",
+        "canonical": "#69bec7",
+        "tonalRamp": [
+          "#00171b",
+          "#00343a",
+          "#00535c",
+          "#10747c",
+          "#45949c",
+          "#78b4ba",
+          "#add3d7",
+          "#e5f1f2"
+        ]
+      },
+      "pink": {
+        "role": "secondary",
+        "displayName": "Pink",
+        "canonical": "#edb9c1",
+        "tonalRamp": [
+          "#1e0b0f",
+          "#402127",
+          "#633a42",
+          "#85575f",
+          "#a5787f",
+          "#c29ca2",
+          "#ddc3c7",
+          "#f5eced"
+        ]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Sage",
+        "canonical": "#bdd4ae",
+        "tonalRamp": [
+          "#0c1406",
+          "#223018",
+          "#3c4e2f",
+          "#596d4b",
+          "#7a8d6d",
+          "#9dae93",
+          "#c4cfbd",
+          "#ecf0ea"
+        ]
+      },
+      "mustard": {
+        "role": "secondary",
+        "displayName": "Mustard",
+        "canonical": "#dfb64e",
+        "tonalRamp": [
+          "#1e0e00",
+          "#412500",
+          "#634000",
+          "#855f00",
+          "#a58117",
+          "#c2a45d",
+          "#dcc99c",
+          "#f4eee0"
+        ]
+      },
+      "teal-ink": {
+        "role": "secondary",
+        "displayName": "Teal Ink",
+        "canonical": "#3d6265",
+        "tonalRamp": [
+          "#051516",
+          "#153033",
+          "#2c4e51",
+          "#486e71",
+          "#6a8e90",
+          "#91aeb0",
+          "#bccfd0",
+          "#eaf0f0"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#c7b995",
+        "tonalRamp": [
+          "#161104",
+          "#332a12",
+          "#524628",
+          "#726544",
+          "#928565",
+          "#b1a78d",
+          "#d1cab9",
+          "#f0eee9"
+        ]
+      },
+      "outro": {
+        "role": "neutral",
+        "displayName": "Outro",
+        "canonical": "#100e0d"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Archivo",
+        "purpose": "Bold readable section headings."
+      },
+      "body": {
+        "displayName": "Archivo",
+        "purpose": "Long-form copy and project descriptions."
+      },
+      "document": {
+        "displayName": "Special Elite",
+        "purpose": "Printed documents and receipt details."
+      },
+      "handwriting": {
+        "displayName": "Caveat",
+        "purpose": "Filled ID fields and handwritten notes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper",
+        "value": "2px 8px 22px #5a472018",
+        "purpose": "Lift the license from the background."
+      },
+      {
+        "name": "cloth",
+        "value": "drop-shadow(1px 3px 2px #352c2330)",
+        "purpose": "Stitched-button depth."
+      },
+      {
+        "name": "note",
+        "value": "3px 12px 25px #4f3b2120",
+        "purpose": "Open story note."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "State transitions."
+      },
+      {
+        "name": "star-drift",
+        "value": "8s ease-in-out infinite",
+        "purpose": "Twelve gently moving hero stars; disabled for reduced motion."
+      },
+      {
+        "name": "outro-scroll",
+        "value": "280svh",
+        "purpose": "Scroll-driven four-path signature trace, then a dark social outro; static layout for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "small-phone",
+        "value": "360px"
+      },
+      {
+        "name": "phone",
+        "value": "480px"
+      },
+      {
+        "name": "stack",
+        "value": "700px"
+      },
+      {
+        "name": "tablet",
+        "value": "1000px"
+      },
+      {
+        "name": "hero-inset",
+        "value": "1050px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Postcard action",
+      "kind": "button",
+      "refersTo": "paper-note",
+      "description": "A printed outlined action on a postcard.",
+      "html": "<button class=\"ds-post-button\">Send message \u2197</button>",
+      "css": ".ds-post-button{font:14px var(--font-typewriter),serif;padding:13px 18px;background:#f1e7ca;color:#352c23;border:1px solid #352c23;cursor:pointer}.ds-post-button:hover{background:#352c23;color:#faf3df}.ds-post-button:focus-visible{outline:3px solid #99506a;outline-offset:5px}.ds-post-button:disabled{opacity:.65;cursor:default}"
+    },
+    {
+      "name": "Postcard field",
+      "kind": "input",
+      "description": "Labeled writing line.",
+      "html": "<label class=\"ds-label\">Your email<input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-label{display:grid;gap:8px;font:14px var(--font-typewriter),serif;color:#352c23}.ds-input{padding:8px 0;background:transparent;border:0;border-bottom:1px solid #a49372;font:16px var(--font-sign),sans-serif;color:#352c23;caret-color:#99506a}.ds-input:focus-visible{outline:3px solid #99506a;outline-offset:5px}"
+    },
+    {
+      "name": "Travel navigation",
+      "kind": "nav",
+      "description": "Direct destinations and a resume link.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#about\">About</a><a href=\"#projects\">Projects</a><a href=\"#contact\">Say hello \u2197</a></nav>",
+      "css": ".ds-nav{display:flex;gap:28px;padding:20px;background:#faf3df;color:#352c23;font:14px var(--font-typewriter),serif}.ds-nav a{color:inherit;text-decoration:none}.ds-nav a:hover{color:#99506a;text-decoration:underline;text-underline-offset:5px}.ds-nav a:focus-visible{outline:3px solid #99506a;outline-offset:5px}"
+    },
+    {
+      "name": "Project stack label",
+      "kind": "chip",
+      "description": "Plain printed technology label, not an interactive pill.",
+      "html": "<span class=\"ds-tag\">MapLibre GL</span>",
+      "css": ".ds-tag{font:12px var(--font-typewriter),serif;color:#71634e}"
+    },
+    {
+      "name": "Experience receipt",
+      "kind": "custom",
+      "refersTo": "receipt",
+      "description": "Printed record with dated rows, dotted leaders, and a torn bottom edge.",
+      "html": "<article class=\"ds-receipt\"><h3>OLRIC ZENG</h3><p>EXPERIENCE &amp; EDUCATION</p><div class=\"ds-row\"><b>SiteFit \u2197</b><i></i><span>2026</span></div><p>Software Engineering Intern</p><div class=\"ds-row\"><b>Cornell University \u2197</b><i></i><span>2025 \u2014 present</span></div><p>B.S. Computer Science</p></article>",
+      "css": ".ds-receipt{padding:35px 34px 43px;background:#fffdf5;color:#352c23;font:14px var(--font-typewriter),serif;clip-path:polygon(0 0,100% 0,100% 97%,95% 100%,90% 97%,85% 100%,80% 97%,75% 100%,70% 97%,65% 100%,60% 97%,55% 100%,50% 97%,45% 100%,40% 97%,35% 100%,30% 97%,25% 100%,20% 97%,15% 100%,10% 97%,5% 100%,0 97%)}.ds-receipt h3{text-align:center;font:800 25px var(--font-sign),sans-serif;letter-spacing:4px}.ds-receipt>p{line-height:1.6}.ds-row{display:flex;gap:8px;align-items:baseline;margin-top:24px}.ds-row i{flex:1;border-bottom:1px dotted #a89a79}"
+    },
+    {
+      "name": "Star note",
+      "kind": "card",
+      "refersTo": "paper-note",
+      "description": "Non-modal note anchored to the specific clicked star; single selection, viewport clamping, keyboard focus restoration.",
+      "html": "<aside class=\"ds-note\"><h3>What I build</h3><p>Fullstack applications, infrastructure, and a little machine learning.</p><a href=\"#projects\">Explore my projects \u2197</a></aside>",
+      "css": ".ds-note{padding:26px;background:#d5e5df;color:#352c23;border:1px solid #a59572;box-shadow:3px 12px 25px #4f3b2120;transform:none}.ds-note h3{font:20px var(--font-typewriter),serif}.ds-note p{font:14px/1.7 var(--font-sign),sans-serif}.ds-note a{font:14px var(--font-typewriter),serif;color:inherit;text-underline-offset:5px}.ds-note a:focus-visible{outline:3px solid #99506a;outline-offset:5px}"
+    },
+    {
+      "name": "Stitched cloth button",
+      "kind": "custom",
+      "refersTo": "cloth-button",
+      "description": "Decorative cloth keepsake, never an unlabeled control.",
+      "html": "<svg class=\"ds-cloth\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"29\" fill=\"#76533e\"/><circle cx=\"32\" cy=\"32\" r=\"25\" fill=\"none\" stroke=\"#f5e4c0\" stroke-dasharray=\"1 2.5\"/><circle cx=\"26\" cy=\"26\" r=\"3.5\"/><circle cx=\"38\" cy=\"26\" r=\"3.5\"/><circle cx=\"26\" cy=\"38\" r=\"3.5\"/><circle cx=\"38\" cy=\"38\" r=\"3.5\"/><path d=\"m25 25 14 14m-14-1 13-13\" stroke=\"#eed9af\" stroke-width=\"2.3\"/></svg>",
+      "css": ".ds-cloth{width:35px;height:35px;fill:#302119;filter:drop-shadow(1px 3px 2px #352c2330)}"
+    },
+    {
+      "name": "Closing outro",
+      "kind": "custom",
+      "description": "Dark closing stage revealed after the scroll-traced signature.",
+      "html": "<footer class=\"ds-outro\"><p>thanks for stopping by :)</p><nav><a href=\"https://github.com/frxyoz\">GitHub</a><a href=\"https://linkedin.com/in/olriczeng\">LinkedIn</a><a href=\"mailto:olriczeng@gmail.com\">Email</a></nav><small>Olric Zeng</small></footer>",
+      "css": ".ds-outro{background:#100e0d;color:#faf3df;text-align:center;padding:70px 24px;font:24px var(--font-typewriter),serif}.ds-outro nav{display:flex;justify-content:center;gap:24px;margin:40px 0;font-size:16px}.ds-outro a{color:inherit}.ds-outro a:hover{color:#edb9c1}.ds-outro a:focus-visible{outline:3px solid #edb9c1;outline-offset:5px}.ds-outro small{color:#b7aea1;font-size:14px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Paper Trails",
+    "overview": "A personal scrapbook of receipts, travel documents, postcards, stitched buttons, and cut-paper flowers. Warm paper and pastel stars carry Olric\u2019s real work and biography.",
+    "keyCharacteristics": [],
+    "rules": [
+      {
+        "name": "The Ink Rule",
+        "body": "Pastels carry shapes; brown ink carries prose. Rose and teal emphasize text.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do derive experience from `src/data/profile.ts`.",
+      "Do preserve keyboard focus and reduced motion.",
+      "Do use keepsakes sparingly."
+    ],
+    "donts": [
+      "Don't add tiny license captions, motivational filler, borrowed branding, or shared selected state between stars."
+    ]
+  }
+}
