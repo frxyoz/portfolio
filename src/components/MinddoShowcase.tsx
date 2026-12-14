@@ -1,12 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import { Star } from './Star';
 import { useState, useEffect } from 'react';
 import { T, FONT, MONO, PLATE, MICRO_PLATE, CONTROL, H2, H3, P, C, Note, Table, Video } from './minddo/ui';
 import Pictogram from './concourse/Pictogram';
-import FlapText from './concourse/FlapText';
 import {
-    SIGNAL, ENAMEL, ENAMEL_INK_SOFT, STEEL, STEEL_SOFT,
+    SIGNAL, ENAMEL, STEEL, STEEL_SOFT,
     SIGN_WHITE, BOARD, BOARD_INK, BOARD_INK_SOFT,
     EASE_OUT, TYPE, TABULAR,
 } from '@/design/tokens';
@@ -115,7 +115,7 @@ export default function MinddoShowcase() {
                 from the home page, so the rail has to introduce the page as
                 well as leave it. */}
             <header style={{
-                position: 'sticky', top: 0, zIndex: 300, background: STEEL,
+                position: 'sticky', top: 0, zIndex: 300, background: SIGN_WHITE,
                 borderBottom: `1px solid ${STEEL_SOFT}`,
                 height: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                 padding: '0 12px 0 0', gap: 16,
@@ -136,10 +136,10 @@ export default function MinddoShowcase() {
                     </Link>
                     <span className="oz-md-title" style={{
                         display: 'flex', alignItems: 'center', gap: 10, paddingLeft: 18,
-                        ...PLATE, color: SIGN_WHITE, whiteSpace: 'nowrap',
+                        ...PLATE, color: BOARD_INK, whiteSpace: 'nowrap',
                     }}>
-                        <Pictogram name="doc" size={13} color={SIGNAL} />
-                        {minddo.name} — case study
+                        <Pictogram name="doc" size={13} color={ENAMEL} />
+                        {minddo.name} — field notes
                     </span>
                 </div>
 
@@ -154,11 +154,11 @@ export default function MinddoShowcase() {
                             style={{
                                 display: 'inline-flex', alignItems: 'center', gap: 9,
                                 minHeight: 44, padding: '0 14px',
-                                ...CONTROL, color: SIGN_WHITE,
+                                ...CONTROL, color: BOARD_INK,
                                 transition: `color .18s ${EASE_OUT}`,
                             }}
-                            onMouseEnter={e => { e.currentTarget.style.color = SIGNAL; }}
-                            onMouseLeave={e => { e.currentTarget.style.color = SIGN_WHITE; }}
+                            onMouseEnter={e => { e.currentTarget.style.color = ENAMEL; }}
+                            onMouseLeave={e => { e.currentTarget.style.color = BOARD_INK; }}
                         >
                             {leading && <Pictogram name={arrow} size={12} />}
                             {label}
@@ -179,11 +179,12 @@ export default function MinddoShowcase() {
             }}>
                 <div style={{ maxWidth: 1400, margin: '0 auto' }}>
                     <h1 style={{
-                        fontFamily: FONT, fontSize: 'clamp(2.6rem, 6.4vw, 5rem)', fontWeight: 800,
-                        fontStretch: '112%', lineHeight: 0.9, letterSpacing: '-0.035em',
-                        color: SIGNAL, margin: 0,
+                        fontFamily: 'var(--font-typewriter), serif', fontSize: 'clamp(2.6rem, 6.4vw, 5rem)', fontWeight: 400,
+                        fontStretch: '112%', lineHeight: 1.12, letterSpacing: '-0.035em',
+                        color: STEEL, margin: 0,
                     }}>
-                        <FlapText text={minddo.name} variant="bare" stagger={1} />
+                        {minddo.name}
+                        <Star style={{ width: 'clamp(30px, 5vw, 56px)', height: 'auto', display: 'inline-block', marginLeft: 24, color: '#edb9c1', transform: 'rotate(12deg)' }} />
                     </h1>
                     <p style={{ ...PLATE, color: BOARD_INK_SOFT, marginTop: 18 }}>{minddo.subtitle}</p>
 
@@ -214,7 +215,7 @@ export default function MinddoShowcase() {
                                 ] as const).map(([k, v]) => (
                                     <div key={k} style={{ display: 'contents' }}>
                                         <dt style={{
-                                            ...MICRO_PLATE, color: SIGNAL,
+                                            ...MICRO_PLATE, color: ENAMEL,
                                             padding: '13px 20px 13px 0',
                                             borderBottom: `1px solid ${STEEL_SOFT}`,
                                         }}>
@@ -264,7 +265,7 @@ export default function MinddoShowcase() {
                         <ul style={{ listStyle: 'none', position: 'relative', paddingLeft: 0 }}>
                             <span aria-hidden style={{
                                 position: 'absolute', left: 6, top: 15, bottom: 15,
-                                width: 4, background: ENAMEL,
+                                width: 1, background: STEEL_SOFT,
                             }} />
                             {SECTIONS.map(sec => {
                                 const on = active === sec.id;
@@ -386,7 +387,7 @@ export default function MinddoShowcase() {
                                     display: 'grid', gridTemplateRows: `auto repeat(${clip.length}, 1fr)`, gap: 1,
                                 }}
                             >
-                                <div style={{ ...MICRO_PLATE, background: STEEL, color: SIGNAL, padding: '16px 16px 15px' }}>
+                                <div style={{ ...MICRO_PLATE, background: SIGN_WHITE, color: ENAMEL, padding: '16px 16px 15px' }}>
                                     Measured on AWS
                                 </div>
                                 {clip.map(m => (
@@ -394,7 +395,7 @@ export default function MinddoShowcase() {
                                         <div style={{
                                             fontFamily: FONT, fontSize: 'clamp(1.4rem, 2.1vw, 1.8rem)', fontWeight: 800,
                                             fontStretch: '104%', letterSpacing: '-0.03em', lineHeight: 1,
-                                            color: SIGNAL, ...TABULAR,
+                                            color: ENAMEL, ...TABULAR,
                                         }}>
                                             {m.value}
                                         </div>
@@ -455,15 +456,15 @@ export default function MinddoShowcase() {
                                 <div key={f.title} style={{ boxShadow: `inset 0 0 0 2px ${STEEL}` }}>
                                     <div style={{
                                         display: 'flex', justifyContent: 'space-between', gap: 14, alignItems: 'center',
-                                        padding: '0 14px', minHeight: 46, background: STEEL,
+                                        padding: '0 14px', minHeight: 46, background: SIGN_WHITE,
                                     }}>
                                         <span style={{
                                             fontFamily: FONT, fontSize: TYPE.META, fontWeight: 700, fontStretch: '92%',
-                                            color: SIGN_WHITE,
+                                            color: BOARD_INK,
                                         }}>
                                             {f.title}
                                         </span>
-                                        <code style={{ fontFamily: MONO, fontSize: TYPE.MICRO, color: SIGNAL, flexShrink: 0 }}>{f.commit}</code>
+                                        <code style={{ fontFamily: MONO, fontSize: TYPE.MICRO, color: ENAMEL, flexShrink: 0 }}>{f.commit}</code>
                                     </div>
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 1, background: T.ruleStrong }}>
                                         {([['Refused', 'The hole', f.problem, T.bad], ['Admitted', 'The fix', f.fix, T.good]] as const).map(([, k, v, tone]) => (
@@ -538,7 +539,7 @@ export default function MinddoShowcase() {
                                     <div style={{
                                         // Display lettering, so clamped and fluid rather than a ramp step.
                                         fontFamily: FONT, fontSize: 'clamp(1.5rem, 2.6vw, 1.9rem)', fontWeight: 800, fontStretch: '104%',
-                                        letterSpacing: '-0.03em', lineHeight: 1, color: SIGNAL, ...TABULAR,
+                                        letterSpacing: '-0.03em', lineHeight: 1, color: ENAMEL, ...TABULAR,
                                     }}>
                                         {m.value}
                                     </div>
@@ -658,7 +659,7 @@ export default function MinddoShowcase() {
             {/* ── Onward travel, on the service ground ────────────────────
                 The page closes the way the home page's contact section does:
                 a committed enamel field, and gates that name where they go. */}
-            <section style={{ background: ENAMEL, color: SIGN_WHITE }}>
+            <section style={{ background: SIGN_WHITE, color: BOARD_INK }}>
                 <div style={{
                     maxWidth: 1400, margin: '0 auto',
                     padding: 'clamp(40px, 6vw, 72px) clamp(18px, 4vw, 44px) clamp(44px, 6vw, 76px)',
@@ -666,7 +667,7 @@ export default function MinddoShowcase() {
                     <h2 style={{
                         fontFamily: FONT, fontSize: 'clamp(1.9rem, 3.4vw, 2.5rem)', fontWeight: 800,
                         fontStretch: '104%', letterSpacing: '-0.025em', lineHeight: 1,
-                        color: SIGN_WHITE, margin: 0,
+                        color: BOARD_INK, margin: 0,
                     }}>
                         What I got out of building it
                     </h2>
@@ -678,9 +679,9 @@ export default function MinddoShowcase() {
                     }}>
                         {takeaways.map(t => (
                             <div key={t.title}>
-                                <div style={{ ...PLATE, color: SIGNAL, marginBottom: 11 }}>{t.title}</div>
+                                <div style={{ ...PLATE, color: ENAMEL, marginBottom: 11 }}>{t.title}</div>
                                 <p style={{
-                                    fontFamily: FONT, fontSize: TYPE.COPY, color: SIGN_WHITE,
+                                    fontFamily: FONT, fontSize: TYPE.COPY, color: BOARD_INK,
                                     lineHeight: 1.65, maxWidth: '40ch', margin: 0,
                                 }}>
                                     {t.body}
@@ -691,7 +692,7 @@ export default function MinddoShowcase() {
 
                     <div style={{
                         display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 44,
-                        paddingTop: 34, borderTop: `1px solid ${ENAMEL_INK_SOFT}66`,
+                        paddingTop: 34, borderTop: `1px solid ${STEEL_SOFT}66`,
                     }}>
                         {([
                             ['/#projects', 'All projects', 'arrow-left', true, false],
@@ -705,8 +706,8 @@ export default function MinddoShowcase() {
                                     minHeight: 50, padding: '0 22px',
                                     ...CONTROL,
                                     background: primary ? SIGNAL : 'transparent',
-                                    color: primary ? STEEL : SIGN_WHITE,
-                                    border: `2px solid ${primary ? SIGNAL : ENAMEL_INK_SOFT}`,
+                                    color: STEEL,
+                                    border: `2px solid ${primary ? SIGNAL : STEEL_SOFT}`,
                                     transition: `background .18s ${EASE_OUT}, color .18s ${EASE_OUT}, border-color .18s ${EASE_OUT}`,
                                 }}
                                 onMouseEnter={e => {
@@ -716,8 +717,8 @@ export default function MinddoShowcase() {
                                 }}
                                 onMouseLeave={e => {
                                     e.currentTarget.style.background = primary ? SIGNAL : 'transparent';
-                                    e.currentTarget.style.borderColor = primary ? SIGNAL : ENAMEL_INK_SOFT;
-                                    e.currentTarget.style.color = primary ? STEEL : SIGN_WHITE;
+                                    e.currentTarget.style.borderColor = primary ? SIGNAL : STEEL_SOFT;
+                                    e.currentTarget.style.color = STEEL;
                                 }}
                             >
                                 {leading && <Pictogram name={arrow} size={13} />}
@@ -753,11 +754,11 @@ export default function MinddoShowcase() {
                 }
                 .minddo-range::-webkit-slider-runnable-track {
                     height: 8px;
-                    background: #141414;
+                    background: #352c23;
                 }
                 .minddo-range::-moz-range-track {
                     height: 8px;
-                    background: #141414;
+                    background: #352c23;
                 }
                 .minddo-range::-webkit-slider-thumb {
                     -webkit-appearance: none;
@@ -765,16 +766,16 @@ export default function MinddoShowcase() {
                     width: 14px;
                     height: 24px;
                     margin-top: -8px;
-                    border: 2px solid #141414;
+                    border: 2px solid #352c23;
                     border-radius: 0;
-                    background: #ffd100;
+                    background: #dfb64e;
                 }
                 .minddo-range::-moz-range-thumb {
                     width: 14px;
                     height: 24px;
-                    border: 2px solid #141414;
+                    border: 2px solid #352c23;
                     border-radius: 0;
-                    background: #ffd100;
+                    background: #dfb64e;
                 }
 
                 /* The load-test recording and the three figures it shows.

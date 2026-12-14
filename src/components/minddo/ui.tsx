@@ -59,7 +59,7 @@ export const T = {
     /** Compute — the tier that does work. Signal yellow, pulled to a fill. */
     tier: { fill: '#ffeeb0', stroke: '#8a6c00', text: '#3a2d00' },
     /** Storage. Enamel blue. */
-    store: { fill: '#dbe4f6', stroke: ENAMEL, text: ENAMEL },
+    store: { fill: '#d3e4df', stroke: ENAMEL, text: ENAMEL },
     /** Outside the system: someone else's service, someone else's URL. */
     extern: { fill: CHALK, stroke: STEEL_SOFT, text: STEEL },
     /** Refused. */
@@ -116,13 +116,13 @@ export function H2({ id, children }: { id: string; children: ReactNode }) {
     return (
         <div style={{ scrollMarginTop: 84, marginBottom: 22 }} id={id}>
             <h2 style={{
-                fontFamily: FONT, fontSize: 'clamp(1.9rem, 3.4vw, 2.5rem)', fontWeight: 800,
+                fontFamily: 'var(--font-typewriter), serif', fontSize: 'clamp(1.9rem, 3.4vw, 2.5rem)', fontWeight: 400,
                 fontStretch: '104%', letterSpacing: '-0.025em', lineHeight: 1,
                 color: T.ink, margin: 0, textWrap: 'balance',
             }}>
                 {children}
             </h2>
-            <div aria-hidden style={{ height: 12, width: 120, background: T.accentOrnament, marginTop: 16 }} />
+            <div aria-hidden style={{ height: 2, width: 85, background: T.accentOrnament, marginTop: 16 }} />
         </div>
     );
 }
