@@ -70,7 +70,7 @@ components:
 
 **Creative North Star: "Paper Trails"**
 
-A personal scrapbook of receipts, travel documents, postcards, stitched buttons, and cut-paper flowers. Warm paper and pastel stars carry Olric’s real work and biography.
+A personal scrapbook of receipts, travel documents, postcards, stitched buttons, paperclips, and folded tape. Warm paper and pastel stars carry Olric’s real work and biography.
 
 ## Colors
 
@@ -90,7 +90,7 @@ A single subtle page grain, paper-specific folds, shared soft offset shadows, an
 
 ## Shapes
 
-Rounded license; torn receipt; rectangular snapshots; circular sewn buttons; six-petal flowers. The license must remain unchanged. Keep added decoration outside the license and portrait. The home page adds a notched pink collection ticket derived from project years and count, two taped snapshots, and a sage study luggage tag with an original star postmark. Cropped pastel stars continue down the project margins. These keepsakes stay decorative and do not cover content or controls.
+Rounded license; torn receipt; rectangular snapshots; circular sewn buttons; folded tape. The license must remain unchanged. Keep added decoration outside the license and portrait. The home page adds a notched pink collection ticket derived from project years and count, two taped snapshots, and a sage study luggage tag with an original star postmark. Cropped pastel stars continue down the project margins. These keepsakes stay decorative and do not cover content or controls.
 
 ## Components
 
@@ -122,3 +122,4 @@ Layout, type scales, rule color, paper elevations, and navigation height are cen
 - Do preserve keyboard focus and reduced motion.
 - Do use keepsakes sparingly.
 - Don't add tiny license captions, motivational filler, borrowed branding, or shared selected state between stars.
+- Don't use pressed leaves, flowers, or botanical decorations.

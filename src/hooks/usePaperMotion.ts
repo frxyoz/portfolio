@@ -31,10 +31,6 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
         yPercent: -105, duration: 2.2, ease: "power1.inOut", clearProps: "all",
         scrollTrigger: { trigger: select(".receipt-machine")[0], start: "top 85%", toggleActions: "play none none none" },
       });
-      gsap.from(select(".about-flower"), {
-        rotation: -40, duration: 1.1, ease: "power3.out", clearProps: "all",
-        scrollTrigger: { trigger: select(".receipt-machine")[0], start: "top 85%", toggleActions: "play none none none" },
-      });
       select(".credentials-chapter").forEach((chapter: HTMLElement) => {
         gsap.from(chapter.querySelectorAll(".credentials-content > *"), {
           y: 12, opacity: 0, duration: 0.5, stagger: 0.06, ease: "power2.out", clearProps: "all",

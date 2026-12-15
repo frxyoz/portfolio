@@ -18,7 +18,6 @@ import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import type { Project } from "@/types";
 import TravelSignature from "./TravelSignature";
-import TravelNav from "./TravelNav";
 import StarStory from "./StarStory";
 import SignatureOutro from "./SignatureOutro";
 import { Star } from "./Star";
@@ -396,7 +395,6 @@ export default function TravelPortfolio() {
     <LazyMotion features={domAnimation} strict>
     <div ref={pageRef} className="travel-portfolio">
       <StarIntro />
-      <TravelNav />
       <main id="main">
         <section id="home" className="id-section" aria-labelledby="id-heading">
           <StarIntroReplay />

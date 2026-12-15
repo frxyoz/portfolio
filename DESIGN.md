@@ -79,6 +79,7 @@ Rules:
 - The Ink Rule. Pastels carry shapes; brown ink carries prose.
 Don't:
 - Don't add tiny license captions, motivational filler, borrowed branding, or shared selected state between stars.
+- Don't use pressed leaves, flowers, or botanical decorations.
 Do:
 - Do derive experience from `src/data/profile.ts`.
 - Do preserve keyboard focus and reduced motion.

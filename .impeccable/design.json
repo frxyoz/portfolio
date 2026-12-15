@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T22:19:35.547922+00:00",
+  "generatedAt": "2026-12-15T22:56:09.831681+00:00",
   "title": "Design System: Paper Trails",
   "extensions": {
     "colorMeta": {
@@ -430,7 +430,7 @@
   ],
   "narrative": {
     "northStar": "Paper Trails",
-    "overview": "A personal scrapbook of receipts, travel documents, postcards, stitched buttons, and cut-paper flowers. Warm paper and pastel stars carry Olric’s real work and biography.",
+    "overview": "A personal scrapbook of receipts, travel documents, postcards, stitched buttons, paperclips, and folded tape. Warm paper and pastel stars carry Olric’s real work and biography.",
     "keyCharacteristics": [],
     "rules": [
       {
@@ -445,7 +445,8 @@
       "Do use keepsakes sparingly."
     ],
     "donts": [
-      "Don't add tiny license captions, motivational filler, borrowed branding, or shared selected state between stars."
+      "Don't add tiny license captions, motivational filler, borrowed branding, or shared selected state between stars.",
+      "Don't use pressed leaves, flowers, or botanical decorations."
     ]
   }
 }

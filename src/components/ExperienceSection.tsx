@@ -8,7 +8,6 @@ import { AnimatePresence, m } from "framer-motion";
 import { profile } from "@/data/profile";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import ExperienceReceipt from "./ExperienceReceipt";
-import { PressedSprig, StudyTag } from "./ScrapbookDetails";
 
 const receiptFont = localFont({
   src: "../app/fonts/ShareTechMono-Regular.woff2",
@@ -20,6 +19,7 @@ export default function ExperienceSection() {
   const [active, setActive] = useState<number | null>(null);
   const reduced = useReducedMotionSafe();
   const entry = active === null ? null : profile.timeline[active];
+  const introduction = `${profile.tagline.split(". ").slice(0, 2).join(". ")}.`;
 
   return (
     <section
@@ -40,24 +40,20 @@ export default function ExperienceSection() {
         <h2 id="about-heading">EXPERIENCE<span className="heading-period">.</span></h2>
         <div className="experience-preview-stage" id="experience-preview" aria-live="polite" aria-atomic="true">
           <m.div
-            className="experience-preview-layer"
+            className="experience-preview-layer experience-welcome"
             initial={false}
             animate={{ opacity: entry ? 0 : 1 }}
-            transition={{ duration: reduced ? 0.12 : 0.25 }}
+            transition={{ duration: reduced ? 0.12 : 0.2 }}
             aria-hidden={!!entry}
             inert={!!entry}
           >
-            <div className="about-intro experience-introduction">
-              <p>{profile.tagline}</p>
-              <StudyTag />
-              <PressedSprig />
-            </div>
+            <p>{introduction}</p>
           </m.div>
           <AnimatePresence initial={false}>
             {entry && (
             <m.div
               className="experience-preview-layer"
-              key={entry?.org ?? "introduction"}
+              key={entry.org}
               initial={{ opacity: 0, y: reduced ? 0 : 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: reduced ? 0 : -5 }}
@@ -92,7 +88,6 @@ export default function ExperienceSection() {
             )}
           </AnimatePresence>
         </div>
-        <a className="underlined-link experience-resume" href={profile.resumeUrl} target="_blank" rel="noreferrer">Résumé ↗</a>
       </div>
       <ExperienceReceipt active={active} onPreview={setActive} />
     </section>
