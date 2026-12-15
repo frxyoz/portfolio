@@ -11,8 +11,6 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const stage = root.querySelector<HTMLElement>(".id-section")!;
       const curtain = root.querySelector<HTMLElement>(".star-intro")!;
-      const skipButton = root.querySelector<HTMLButtonElement>(".intro-skip")!;
-      const replayButton = root.querySelector<HTMLButtonElement>(".intro-replay")!;
       const stars = gsap.utils.toArray<HTMLElement>(".hero-stars .discovery-star", root);
       const satellites = gsap.utils.toArray<SVGElement>(".intro-satellite", root);
       const lead = root.querySelector(".intro-lead")!;
@@ -29,7 +27,6 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
         curtain.style.removeProperty("visibility");
         stars.forEach((star) => star.removeAttribute("inert"));
         gsap.set([...stars, license, stamp], { clearProps: "transform,opacity,visibility" });
-        if (document.activeElement === skipButton) replayButton.focus({ preventScroll: true });
       };
       const start = () => {
         timeline?.kill();
@@ -94,7 +91,6 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
       };
       const scroll = () => { if (playing && Math.abs(window.scrollY - scrollAtStart) > 4) skip(); };
       window.addEventListener("stars:replay", start);
-      window.addEventListener("stars:skip", skip);
       window.addEventListener("keydown", key);
       window.addEventListener("scroll", scroll, { passive: true });
       window.addEventListener("resize", skip);
@@ -103,12 +99,13 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
         timeline?.kill();
         finish();
         window.removeEventListener("stars:replay", start);
-        window.removeEventListener("stars:skip", skip);
         window.removeEventListener("keydown", key);
         window.removeEventListener("scroll", scroll);
         window.removeEventListener("resize", skip);
       };
     }, root);
+    // Hand the first-paint curtain over to the timeline (or reveal a skipped intro).
+    document.documentElement.classList.remove("intro-is-pending");
     return () => media.revert();
   }, [ref]);
 }

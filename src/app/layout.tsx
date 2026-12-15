@@ -51,6 +51,8 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${archivo.variable} ${typewriter.variable}`}
+      // The intro bootstrap adds its pending class before hydration.
+      suppressHydrationWarning
     >
       <body>
         <a className="skip-link" href="#main">

@@ -956,20 +956,11 @@ html {
   pointer-events: none;
 }
 .star-intro-stage { display: block; width: 100%; height: 100%; }
+/* Cover the first paint while the animation bundle hydrates. */
+.intro-is-pending .star-intro { visibility: visible; }
+.intro-is-pending .intro-lead,
+.intro-is-pending .intro-orbit { visibility: hidden; }
 .intro-is-playing .star-intro { pointer-events: auto; }
-.intro-skip {
-  display: none;
-  position: fixed;
-  right: clamp(22px, 4vw, 64px);
-  top: 28px;
-  z-index: 101;
-  padding: 10px 14px;
-  color: var(--ink);
-  border: 1px solid var(--rule);
-  background: var(--paper);
-  font: inherit;
-}
-.intro-is-playing .intro-skip { display: block; }
 .intro-is-playing .hero-stars { pointer-events: none; }
 .intro-is-playing .star-drawing > svg { animation-play-state: paused; }
 .intro-replay {
@@ -991,7 +982,7 @@ html {
 .intro-replay:hover { color: var(--ink); }
 .intro-is-playing .intro-replay { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
-  .star-intro, .intro-skip, .intro-replay { display: none; }
+  .star-intro, .intro-replay { display: none; }
 }
 .id-section {
   position: relative;
