@@ -1,6 +1,27 @@
 import type { ProfileData } from '@/types';
 
 export const profile: ProfileData = {
+    // Education and technical skills from the résumé served at /resume.pdf.
+    education: {
+        institution: 'Cornell University',
+        degree: 'Bachelor of Science in Computer Science',
+        expectedGraduation: 'May 2028',
+        coursework: [
+            'Data Structures and OOP',
+            'Backend Development',
+            'Databases',
+            'Computer System Organization',
+            'Mathematical Foundations of Computing',
+            'Functional Programming (OCaml)',
+            'Linear Algebra',
+        ],
+    },
+    skills: [
+        { category: 'Languages', items: ['TypeScript', 'Python', 'Java', 'JavaScript', 'SQL', 'OCaml', 'HTML/CSS'] },
+        { category: 'Frameworks & APIs', items: ['Node.js', 'Express', 'FastAPI', 'Flask', 'SQLAlchemy', 'Prisma', 'RESTful APIs', 'GraphQL'] },
+        { category: 'Databases', items: ['PostgreSQL', 'MySQL', 'Redis', 'MongoDB'] },
+        { category: 'Infrastructure & tools', items: ['Git', 'Linux/Unix', 'Docker', 'AWS', 'GCP', 'Kubernetes', 'Celery', 'GitHub Actions', 'Firebase', 'Supabase', 'Postman'] },
+    ],
     /* The first two sentences of the tagline, verbatim. The hero panel is a
        sign and a sign is read at walking pace; the full paragraph waits in the
        Background section for anyone who stops. */

@@ -55,6 +55,13 @@ export interface SocialLink {
 }
 
 export interface ProfileData {
+    education: {
+        institution: string;
+        degree: string;
+        expectedGraduation: string;
+        coursework: string[];
+    };
+    skills: { category: string; items: string[] }[];
     /** The short read for the hero panel. */
     lede: string;
     /** The full paragraph, shown in the Background section. */

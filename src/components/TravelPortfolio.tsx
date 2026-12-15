@@ -17,6 +17,7 @@ import StarStory from "./StarStory";
 import SignatureOutro from "./SignatureOutro";
 import { Star } from "./Star";
 import ExperienceReceipt from "./ExperienceReceipt";
+import EducationSkills from "./EducationSkills";
 import { ClothButton, CollectionTicket, PaperFlower, StudyTag } from "./ScrapbookDetails";
 
 const collectionYears = [...new Set(projects.map((project) => project.year))].sort();
@@ -673,6 +674,7 @@ export default function TravelPortfolio() {
           </div>
           <ExperienceReceipt />
         </section>
+        <EducationSkills />
         <section
           id="contact"
           className="contact-section content-section"

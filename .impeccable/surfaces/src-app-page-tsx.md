@@ -20,6 +20,7 @@ An 820px license with portrait, heading, three handwritten fields, a factual spe
 The section at `#about` contains introductory copy and `ExperienceReceipt`. Read all four dated entries from `profile.timeline`; retain organization links. Receipt includes dark brown printer slot, pale paper, dotted leaders, derived total, decorative barcode, email, and torn edge. Stack on mobile.
 
 ## Remaining surfaces
+Education and Skills sit between Experience and Contact in two outlined panels, stacked on mobile. Institution, degree, expected graduation, coursework, and grouped skills come from `profile.education` and `profile.skills`, sourced from `/resume.pdf`. Tags are plain list items, not controls; do not invent course numbers or current-course status.
 Project snapshots open a native dialog except MindDo, which links to its case study. Interests live at `/interests`, a separate photo spread with image and sticker placeholders linked from navigation and the Off the clock star. Contact retains configured Formspree delivery with email fallback. Maintain keyboard focus and modal navigation. Keep stitched buttons and flowers sparse.
 
 ## Ending and copy
