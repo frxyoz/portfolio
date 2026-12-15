@@ -1,8 +1,6 @@
 import Link from "next/link";
 import "./travel-nav.css";
-import { profile } from "@/data/profile";
 import { Star } from "./Star";
-import { ClothButton } from "./ScrapbookDetails";
 
 /** The same navigation and paper details on the portfolio and its scrapbook. */
 export default function TravelNav({ current = "home" }: { current?: "home" | "interests" | "case-study" }) {
@@ -19,9 +17,6 @@ export default function TravelNav({ current = "home" }: { current?: "home" | "in
         <Link href="/interests" aria-current={current === "interests" ? "page" : undefined}>Interests</Link>
         <a href={`${home}#contact`}>Say hello ↗</a>
       </nav>
-      <a className="nav-resume" href={profile.resumeUrl} target="_blank" rel="noreferrer">
-        <ClothButton /> Résumé ↗
-      </a>
     </header>
   );
 }

@@ -4,14 +4,11 @@
   padding-inline: var(--page-gutter);
   font: 400 14px/1.4 var(--font-sign), sans-serif;
 }
-.travel-nav nav a, .travel-nav .nav-resume {
+.travel-nav nav a {
   text-underline-offset: 5px;
   transition: color 180ms var(--ease-out);
 }
 .travel-nav nav a[aria-current="page"] {
   color: var(--rose-ink);
   text-decoration: underline;
-}
-@media (max-width: 700px) {
-  .travel-nav .nav-resume { display: none; }
 }

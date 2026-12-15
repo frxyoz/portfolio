@@ -421,6 +421,7 @@ export default function TravelPortfolio() {
               return (
                 <button
                   key={index}
+                  data-sound="paper"
                   className={`discovery-star star-${["blue", "pink", "yellow", "green"][index % 4]}`}
                   style={
                     {
@@ -505,11 +506,17 @@ export default function TravelPortfolio() {
                 </p>
               </div>
               <div className="signature-row">
-                <div className="rubber-stamp">
-                  CORNELL
-                  <br />
-                  UNIVERSITY
-                </div>
+                <a
+                  className="rubber-stamp resume-stamp"
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-sound="stamp"
+                  aria-label="Open résumé (PDF, new tab)"
+                >
+                  RÉSUMÉ
+                  <span>VIEW PDF <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" strokeWidth="1.5" /></svg></span>
+                </a>
                 <TravelSignature />
               </div>
             </div>
@@ -574,12 +581,14 @@ export default function TravelPortfolio() {
                   {project.href ? (
                     <Link
                       className="snapshot-open"
+                      data-sound={i === 0 ? "metal" : "paper"}
                       href={project.href}
                       aria-label={`Read ${project.name} field notes`}
                     />
                   ) : (
                     <button
                       className="snapshot-open"
+                      data-sound={i === 0 ? "metal" : "paper"}
                       onClick={() => openProject(project)}
                       aria-label={`Take a closer look at ${project.name}`}
                     />
