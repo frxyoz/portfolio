@@ -54,7 +54,8 @@ export default function RootLayout({
       // The intro bootstrap adds its pending class before hydration.
       suppressHydrationWarning
     >
-      <body>
+      {/* Extensions such as Grammarly inject body attributes before hydration. */}
+      <body suppressHydrationWarning>
         <a className="skip-link" href="#main">
           Skip to content
         </a>
