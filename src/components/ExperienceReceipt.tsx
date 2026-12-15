@@ -26,7 +26,10 @@ function ReceiptBarcode() {
   );
 }
 
-export default function ExperienceReceipt() {
+export default function ExperienceReceipt({ active, onPreview }: {
+  active: number | null;
+  onPreview: (index: number | null) => void;
+}) {
   return (
     <div className="receipt-machine">
       <div className="receipt-slot" aria-hidden="true" />
@@ -34,26 +37,38 @@ export default function ExperienceReceipt() {
         <article className="experience-receipt" aria-labelledby="receipt-heading">
           <header className="receipt-header">
             <h3 id="receipt-heading">OLRIC ZENG</h3>
-            <p>EXPERIENCE & EDUCATION</p>
-            <a href="https://olriczeng.com">olriczeng.com</a>
+            <p>EXPERIENCE</p>
             <div className="receipt-star-row" aria-hidden="true">
-              {["pink", "blue", "yellow", "green", "pink"].map((color, i) => (
-                <Star key={i} className={`star-${color}`} />
+              {["pink", "blue", "yellow", "green", "pink"].map((color, index) => (
+                <Star key={index} className={`star-${color}`} />
               ))}
             </div>
           </header>
           <div className="receipt-divider" aria-hidden="true" />
           <ol className="receipt-items">
-            {profile.timeline.map((entry) => (
-              <li key={entry.org}>
-                <div className="receipt-item-line">
-                  <a href={entry.orgUrl} target="_blank" rel="noreferrer">
-                    {entry.org} <span aria-hidden="true">↗</span>
-                  </a>
-                  <span className="receipt-leader" aria-hidden="true" />
-                  <span className="receipt-period">{entry.period}</span>
-                </div>
-                <p>{entry.title}</p>
+            {profile.timeline.map((entry, index) => (
+              <li
+                key={entry.org}
+                className={active === index ? "receipt-item is-previewing" : "receipt-item"}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") onPreview(index);
+                }}
+                onFocus={() => onPreview(index)}
+              >
+                <button
+                  className="receipt-preview-button"
+                  aria-label={`Preview photos from ${entry.org}`}
+                  aria-controls="experience-preview"
+                  aria-pressed={active === index}
+                  onClick={() => onPreview(index)}
+                >
+                  <span className="receipt-item-line">
+                    <span className="receipt-organization">{entry.org}</span>
+                    <span className="receipt-period">{entry.period}</span>
+                  </span>
+                  <span className="receipt-role">{entry.title}</span>
+                </button>
+                <a className="receipt-org-link" href={entry.orgUrl} target="_blank" rel="noreferrer" aria-label={`Visit ${entry.org}`}>↗</a>
               </li>
             ))}
           </ol>

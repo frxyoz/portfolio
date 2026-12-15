@@ -40,6 +40,8 @@ export interface Project {
 }
 
 export interface TimelineEntry {
+    /** Two or three personal photos for the receipt preview; empty slots are labeled. */
+    photos?: { src: string; alt: string }[];
     period: string;
     title: string;
     org: string;

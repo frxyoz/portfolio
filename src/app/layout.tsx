@@ -21,6 +21,12 @@ const typewriter = localFont({
   display: "swap",
 });
 
+const receipt = localFont({
+  src: "./fonts/ShareTechMono-Regular.ttf",
+  variable: "--font-receipt",
+  display: "swap",
+});
+
 const handwriting = localFont({
   src: "./fonts/Caveat-Medium.ttf",
   variable: "--font-handwriting",
@@ -56,7 +62,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${typewriter.variable} ${handwriting.variable}`}
+      className={`${archivo.variable} ${typewriter.variable} ${handwriting.variable} ${receipt.variable}`}
     >
       <body>
         <a className="skip-link" href="#main">

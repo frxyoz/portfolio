@@ -17,9 +17,9 @@ import TravelSignature from "./TravelSignature";
 import StarStory from "./StarStory";
 import SignatureOutro from "./SignatureOutro";
 import { Star } from "./Star";
-import ExperienceReceipt from "./ExperienceReceipt";
+import ExperienceSection from "./ExperienceSection";
 import EducationSkills from "./EducationSkills";
-import { ClothButton, CollectionTicket, PaperFlower, StudyTag } from "./ScrapbookDetails";
+import { ClothButton, CollectionTicket } from "./ScrapbookDetails";
 
 const collectionYears = [...new Set(projects.map((project) => project.year))].sort();
 const collectionPeriod = collectionYears
@@ -650,32 +650,7 @@ export default function TravelPortfolio() {
             ))}
           </div>
         </section>
-        <section
-          id="about"
-          className="about-section content-section"
-          aria-labelledby="about-heading"
-        >
-          <div className="about-intro">
-            <div className="sewn-note" aria-hidden="true">
-              <ClothButton />
-            </div>
-            <h2 id="about-heading">
-              EXPERIENCE<span className="heading-period">.</span>
-            </h2>
-            <p>{profile.tagline}</p>
-            <a
-              className="underlined-link"
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Résumé ↗
-            </a>
-            <StudyTag />
-            <PaperFlower className="about-flower" />
-          </div>
-          <ExperienceReceipt />
-        </section>
+        <ExperienceSection />
         <EducationSkills />
         <section
           id="contact"
