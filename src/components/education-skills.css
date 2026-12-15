@@ -1,19 +1,20 @@
 /* Open groups with soft course labels; spacing carries the hierarchy. */
 .credentials-section.content-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 64px;
   padding-top: 0;
   padding-bottom: 90px;
 }
 .credentials-chapter {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 48px;
+  min-width: 0;
 }
-.credentials-chapter + .credentials-chapter { margin-top: 64px; }
 .credentials-chapter > h2 {
-  max-width: 10ch;
-  font: 400 clamp(28px, 3vw, 36px)/1.22 var(--font-typewriter), serif;
-  letter-spacing: -0.025em;
-  color: var(--cloth-brown);
+  margin-bottom: 32px;
+  font: 800 clamp(30px, 3vw, 38px)/1.15 var(--font-sign), sans-serif;
+  letter-spacing: -0.035em;
+  color: var(--ink);
 }
 .credentials-content { min-width: 0; }
 .education-summary {
@@ -25,13 +26,13 @@
   margin-bottom: 32px;
 }
 .education-summary h3 {
-  font: 700 clamp(23px, 2.6vw, 30px)/1.2 var(--font-sign), sans-serif;
+  font: 700 24px/1.25 var(--font-sign), sans-serif;
   letter-spacing: -0.025em;
 }
 .education-summary p { margin-top: 10px; font-size: 16px; line-height: 1.6; }
 .education-summary .education-graduation { margin-top: 0; color: var(--muted); font-size: 14px; white-space: nowrap; }
 .credentials-label {
-  font: 400 16px/1.55 var(--font-typewriter), serif;
+  font: 700 14px/1.55 var(--font-sign), sans-serif;
   color: var(--muted);
 }
 .coursework-list {
@@ -43,9 +44,9 @@
   padding: 0;
 }
 .coursework-list li { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; max-width: 100%; padding: 7px 13px; border-radius: 16px; background: #bdd4ae40; font-size: 15px; line-height: 1.65; }
-.course-code { color: #3d6265; font: 13px/1.5 var(--font-typewriter), serif; white-space: nowrap; }
-.skills-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding: 20px 0; }
-.skills-row:first-child { padding-top: 0; }
+.course-code { color: #3d6265; font: 700 12px/1.5 var(--font-sign), sans-serif; white-space: nowrap; }
+.skills-row { display: grid; gap: 12px; }
+.skills-row + .skills-row { margin-top: 28px; }
 .skills-list { display: flex; flex-wrap: wrap; gap: 12px 24px; list-style: none; margin: 0; padding: 0; }
 .skills-list li { display: inline-flex; align-items: center; gap: 9px; min-height: 32px; font-size: 15px; line-height: 1.6; }
 .skill-mark { display: inline-flex; justify-content: center; align-items: center; width: 26px; height: 26px; flex-shrink: 0; color: var(--cloth-brown); }
@@ -53,18 +54,16 @@
 .skill-mark svg { width: 22px; height: 22px; }
 .skill-mark-pair { width: 34px; gap: 2px; }
 @media (max-width: 1050px) {
-  .credentials-chapter { grid-template-columns: 155px minmax(0, 1fr); gap: 32px; }
-  .skills-row { grid-template-columns: 1fr; gap: 12px; }
+  .credentials-section.content-section { gap: 40px; }
+}
+@media (max-width: 900px) {
+  .credentials-section.content-section { grid-template-columns: 1fr; gap: 48px; }
 }
 @media (max-width: 700px) {
   .credentials-section.content-section { padding-bottom: 70px; }
-  .credentials-chapter { grid-template-columns: 1fr; gap: 26px; }
-  .credentials-chapter > h2 { max-width: none; font-size: 30px; }
-  .credentials-chapter + .credentials-chapter { margin-top: 48px; }
+  .credentials-chapter > h2 { font-size: 30px; margin-bottom: 26px; }
   .education-summary { margin-bottom: 26px; gap: 16px; }
   .education-summary p { font-size: 15px; }
   .education-summary .education-graduation { font-size: 14px; }
   .coursework-list li, .skills-list li { font-size: 15px; }
-  .skills-row { padding-block: 20px; }
-  .skills-row:last-child { padding-bottom: 0; }
 }
