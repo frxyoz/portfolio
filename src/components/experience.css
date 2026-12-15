@@ -26,7 +26,7 @@
 .experience-photo-placeholder { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #5b6555; font: 13px/1.25 var(--font-receipt), monospace; }
 .experience-photo-placeholder svg { width: 38px; height: 30px; stroke: currentColor; stroke-width: 1; opacity: .65; }
 .experience-photo-placeholder > span:last-child { font-size: 11px; }
-.experience-photo figcaption { padding: 10px 2px 12px; font: 20px/1.1 var(--font-handwriting), cursive; color: var(--ink); }
+.experience-photo figcaption { padding: 10px 2px 12px; font: 400 13px/1.4 var(--font-sign), sans-serif; color: var(--ink); }
 .receipt-machine { position: relative; width: 100%; max-width: 490px; margin-inline: auto; }
 .receipt-feed { position: relative; padding: 13px 12px 0; }
 .receipt-slot { position: absolute; z-index: 1; top: 0; inset-inline: 0; height: 24px; border-radius: 16px; background: #594336; box-shadow: inset 0 4px 6px #2d1f1966, 0 4px 9px #352c2318; }
@@ -125,7 +125,7 @@
   .experience-receipt { padding-inline: 20px; }
   .receipt-item-line { grid-template-columns: 1fr; gap: 5px; }
   .receipt-period { text-align: left; }
-  .experience-photo figcaption { font-size: 17px; }
+  .experience-photo figcaption { font-size: 12px; }
 }
 @media (max-width: 700px) {
   .about-section.content-section { display: flex; flex-direction: column; gap: 35px; padding-block: 65px 75px; }

@@ -27,12 +27,6 @@ const receipt = localFont({
   display: "swap",
 });
 
-const handwriting = localFont({
-  src: "./fonts/Caveat-Medium.ttf",
-  variable: "--font-handwriting",
-  display: "swap",
-});
-
 const description =
   "I'm Olric, a Computer Science student at Cornell. I build web apps and the infrastructure behind them.";
 
@@ -62,7 +56,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${typewriter.variable} ${handwriting.variable} ${receipt.variable}`}
+      className={`${archivo.variable} ${typewriter.variable} ${receipt.variable}`}
     >
       <body>
         <a className="skip-link" href="#main">

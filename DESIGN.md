@@ -34,11 +34,6 @@ typography:
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.65
-  handwriting:
-    fontFamily: Caveat
-    fontSize: "1.6875rem"
-    fontWeight: 500
-    lineHeight: 1.1
 rounded:
   license: "36px"
   slot: "20px"
@@ -76,7 +71,7 @@ A personal scrapbook of receipts, travel documents, postcards, stitched buttons,
 
 ## Typography
 
-Self-hosted Archivo: headings and body. Special Elite: printed documents. Caveat: handwriting. Source: `src/app/layout.tsx`.
+Self-hosted Archivo: headings and body. Special Elite: printed documents. Source: `src/app/layout.tsx`.
 
 ## Layout
 
@@ -103,6 +98,6 @@ Under `src/components/`: `TravelPortfolio.tsx`, `ExperienceReceipt.tsx`, `Scrapb
 
 ## Interests scrapbook
 
-At `/interests`, a compact collection of nine photographic stickers sits on the same cream paper as the home page. `TravelNav` supplies the identical wordmark, navigation, résumé button, and mobile behavior on both pages. A single Archivo heading and small Caveat subject labels replace slogans, discovery counters, and oversized lettering. The transparent sprite atlas remains at `public/interests/sticker-atlas.webp`, with its provenance sidecar.
+At `/interests`, a compact collection of nine photographic stickers sits on the same cream paper as the home page. `TravelNav` supplies the identical wordmark, navigation, résumé button, and mobile behavior on both pages. A single Archivo heading and no visible sticker captions replace slogans, discovery counters, and oversized lettering. The transparent sprite atlas remains at `public/interests/sticker-atlas.webp`, with its provenance sidecar.
 
 Clicking a sticker opens the shared `StarStory` paper note with existing personal copy and links. Selection belongs to one exact sticker. Outside-click dismisses; Close and Escape return focus; keyboard activation focuses the note. No per-frame position loop or cursor parallax. Stickers settle once with the home page's GSAP `power3.out` easing over 700ms; Rearrange uses GSAP Flip over 700ms to move between bounded composed slots. Hover affects only the artwork inside a stationary button. Reduced motion skips spatial entrance, rearrangement, and hover effects while retaining the same accessible notes. Desktop stays within one viewport; mobile uses a compact three-column arrangement.

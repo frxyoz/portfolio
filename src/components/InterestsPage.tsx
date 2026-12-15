@@ -119,7 +119,6 @@ export default function InterestsPage() {
                 onClick={(event) => setSelection(selection?.index === index ? null : { index, anchor: event.currentTarget, keyboard: event.detail === 0 })}
               >
                 <span className={styles.cutout} aria-hidden="true" style={{ backgroundPosition: `${(scrap.cell % 3) * 50}% ${Math.floor(scrap.cell / 3) * 50}%` }} />
-                <span className={styles.caption}>{scrap.label}</span>
               </button>
             </div>
           ))}

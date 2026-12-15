@@ -32,11 +32,6 @@ typography:
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.65
-  handwriting:
-    fontFamily: Caveat
-    fontSize: "1.6875rem"
-    fontWeight: 500
-    lineHeight: 1.1
 rounded:
   license: "36px"
   slot: "20px"
@@ -79,7 +74,7 @@ A personal collection of printed receipts, travel documents, postcards, cloth ke
 
 ## Typography
 
-Self-hosted Archivo carries headings and reading text; Special Elite carries printed details; Caveat carries handwriting. Keep the license sparse and its fields legible. Fonts: `src/app/layout.tsx`.
+Self-hosted Archivo carries headings and reading text; Special Elite carries printed details. Keep the license sparse and its fields legible. Fonts: `src/app/layout.tsx`.
 
 ## Layout
 

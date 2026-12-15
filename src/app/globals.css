@@ -1189,8 +1189,8 @@ html {
   border-bottom: 2px dotted #93846a;
   padding: 0 3px 3px;
   font:
-    27px/1.1 var(--font-handwriting),
-    cursive;
+    700 20px/1.35 var(--font-sign),
+    sans-serif;
   color: #352c23;
 }
 .id-statement {
@@ -1255,7 +1255,7 @@ html {
     font-size: 14px;
   }
   .id-fields dd {
-    font-size: 25px;
+    font-size: 18px;
   }
   .hero-stars .discovery-star {
     width: calc(var(--size) * 0.8);
@@ -1308,7 +1308,7 @@ html {
   }
   .id-fields dd {
     flex-basis: 100%;
-    font-size: 24px;
+    font-size: 18px;
   }
   .id-statement p {
     font-size: 14px;
@@ -1363,7 +1363,7 @@ html {
   }
   .id-fields dd {
     flex-basis: auto;
-    font-size: 22px;
+    font-size: 18px;
   }
   .id-statement {
     margin-top: 20px;
@@ -1701,7 +1701,7 @@ html {
 .spread-group-2 .spread-sticker { bottom: 22px; right: -24px; rotate: -12deg; }
 .spread-group-3 .spread-sticker { right: -17px; bottom: -25px; rotate: 13deg; }
 .spread-caption { padding: 34px 6px 0; }
-.spread-caption h2 { font: 400 35px/1.1 var(--font-handwriting), cursive; margin-bottom: 12px; }
+.spread-caption h2 { font: 700 28px/1.2 var(--font-sign), sans-serif; margin-bottom: 12px; }
 .spread-caption p { font-size: 15px; line-height: 1.75; max-width: 42ch; }
 .spread-details { margin-top: 16px; }
 .spread-details summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 12px; font-size: 13px; color: var(--cloth-brown); padding-block: 5px; }
@@ -1792,7 +1792,7 @@ html {
 .study-tag-print { position: relative; display: grid; gap: 10px; }
 .study-tag-print > span:first-child { font: 800 10px var(--font-sign), sans-serif; letter-spacing: 1px; }
 .study-tag-print strong { font: 24px/1.15 var(--font-typewriter), serif; }
-.tag-name { font: 26px/1.1 var(--font-handwriting), cursive; }
+.tag-name { font: 700 18px/1.3 var(--font-sign), sans-serif; }
 .tag-postmark { position: absolute; width: 80px; height: 80px; right: 10px; bottom: 4px; color: var(--teal-ink, #3d6265); opacity: .6; rotate: 15deg; }
 .about-intro:has(.study-tag) { padding-bottom: 30px; }
 .about-intro:has(.study-tag) .about-flower {
