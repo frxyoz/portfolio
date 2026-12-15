@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import TactileSound from "@/components/TactileSound";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -60,6 +61,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <SmoothScroll />
+        <TactileSound />
         {children}
         <Analytics />
         <SpeedInsights />

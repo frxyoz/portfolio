@@ -150,6 +150,7 @@ export default function InterestsPage() {
             >
               <button
                 className={styles.sticker}
+                data-sound="paper"
                 type="button"
                 data-sticker
                 aria-label={`Read about ${scrap.label}`}

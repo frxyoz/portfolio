@@ -57,6 +57,7 @@ export default function ExperienceReceipt({ active, onPreview }: {
               >
                 <button
                   className="receipt-preview-button"
+                  data-sound="paper"
                   aria-label={`Preview photos from ${entry.org}`}
                   aria-controls="experience-preview"
                   aria-pressed={active === index}
