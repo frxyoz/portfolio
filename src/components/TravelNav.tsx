@@ -5,7 +5,7 @@ import { Star } from "./Star";
 import { ClothButton } from "./ScrapbookDetails";
 
 /** The same navigation and paper details on the portfolio and its scrapbook. */
-export default function TravelNav({ current = "home" }: { current?: "home" | "interests" }) {
+export default function TravelNav({ current = "home" }: { current?: "home" | "interests" | "case-study" }) {
   const home = current === "home" ? "" : "/";
 
   return (

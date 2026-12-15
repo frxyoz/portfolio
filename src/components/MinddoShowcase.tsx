@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import './minddo/case-study.css';
+import TravelNav from './TravelNav';
 import { useState, useEffect } from 'react';
 import { T, FONT, MONO, PLATE, MICRO_PLATE, CONTROL, H2, H3, P, C, Note, Table, Video } from './minddo/ui';
 import Pictogram from './concourse/Pictogram';
@@ -90,14 +91,9 @@ export default function MinddoShowcase() {
 
     return (
         <div className="minddo-study">
-            <header className="minddo-header">
-                <nav aria-label="Case study navigation">
-                    <Link href="/" className="minddo-author">Olric Zeng</Link>
-                    <span className="minddo-running-title">MindDo AI</span>
-                    <Link href="/#projects">All projects</Link>
-                    <Link href="/#contact">Contact</Link>
-                </nav>
-            </header>
+            <div className="minddo-header">
+                <TravelNav current="case-study" />
+            </div>
             <section className="minddo-introduction" aria-labelledby="minddo-title">
                 <h1 id="minddo-title">{minddo.name}</h1>
                 <p className="minddo-subtitle">{minddo.subtitle}</p>

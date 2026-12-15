@@ -21,7 +21,7 @@ colors:
 typography:
   display:
     fontFamily: Archivo
-    fontSize: "3.375rem"
+    fontSize: "3rem"
     fontWeight: 800
     lineHeight: 1.1
   body:
@@ -71,15 +71,15 @@ A personal scrapbook of receipts, travel documents, postcards, stitched buttons,
 
 ## Typography
 
-Self-hosted Archivo: headings and body. Special Elite: printed documents. Share Tech Mono: receipt text. Source: `src/app/layout.tsx`.
+Self-hosted Archivo: headings, body, navigation, actions, and form labels. Special Elite: printed artifact titles and document details. Share Tech Mono: receipt text. Main section titles use a shared 32–48px scale; secondary chapter headings use 27–34px; project titles use 26–32px. Source: `src/app/layout.tsx`.
 
 ## Layout
 
-An 820px license anchors twelve interactive hero stars. Main container: 1240px. Experience pairs an introduction with a 555px receipt; stack on mobile.
+An 820px license anchors twelve interactive hero stars. Shared outer container: 1280px with 22–64px responsive gutters. Home sections, navigation, interests heading, and case-study introduction align to this frame. The compact sticker composition stays centered within it. Experience pairs an introduction with a 490px receipt; stack on mobile.
 
 ## Elevation & Depth
 
-Paper grain, subtle folds, soft offset shadows, slight rotation. Stars pop outward before the license lands and its stamp presses into place. Only visible hero stars move continuously. Project snapshots slide into place once, the straight, centered receipt feeds its full length through a fixed printer aperture over 4.8 seconds with two short pauses, and the contact postcard settles onto the page. Scroll traces the ending signature, then fades to a dusty lavender outro with plum ink. Reduced motion skips spatial entrances and shows a static ending.
+A single subtle page grain, paper-specific folds, shared soft offset shadows, and slight rotation. Paper and note elevations are consistent across projects, contact, experience previews, and interests. Stars pop outward before the license lands and its stamp presses into place. Only visible hero stars move continuously. Project snapshots slide into place once, the straight, centered receipt feeds its full length through a fixed printer aperture over 2.2 seconds, and the contact postcard settles onto the page. Scroll traces the ending signature, then fades to a dusty lavender outro with plum ink. Reduced motion skips spatial entrances and shows a static ending.
 
 ## Shapes
 
@@ -101,3 +101,7 @@ Under `src/components/`: `TravelPortfolio.tsx`, `ExperienceReceipt.tsx`, `Scrapb
 At `/interests`, nine photographic stickers sit on overlapping sage and cream sheets, a blue grid scrap, and a rose torn-paper scrap. Sparse pastel stars and one cloth button use the same keepsakes as the home page. Shared TravelNav, cream page, brown ink, Archivo heading, and StarStory notes keep the experience within Paper Trails. No visible sticker captions, slogans, discovery counters, or cursive font. Accessible button names identify the objects; their notes retain the existing personal copy and links. The transparent sticker atlas and provenance sidecar live under `public/interests/`.
 
 GSAP sequences the backing papers before the stickers settle, with power3.out easing. GSAP hover/focus lifts only artwork within stationary controls; Flip smoothly rearranges the objects between composed slots. Close and Escape return focus, outside-click dismisses, and keyboard activation focuses the shared paper note. Reduced motion skips spatial entrance, hover, and rearrangement. The composition remains compact on desktop and mobile, with all nine objects accessible by touch and keyboard.
+
+## Shared composition and controls
+
+Layout, type scales, rule color, paper elevations, and navigation height are centralized in `globals.css`. `TravelNav` serves home, interests, and the MindDo reading page; the case study retains its sticky contents and reader-specific layout. Utility links, navigation and form labels use Archivo, while printed keepsakes retain their document fonts. Contact aligns its heading with other sections and groups its two pastel stars as an accent. The smallest interests layout uses an accessible icon control for rearrangement. Preserve the hero's authored star burst and ID/stamp sequence, receipt feed, photo-preview crossfades, sticker Flip rearrangement, and signature ending.
