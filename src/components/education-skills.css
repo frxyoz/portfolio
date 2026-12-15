@@ -1,4 +1,4 @@
-/* Open document chapters: printed headings, readable lists, and shared rules. */
+/* Open groups with soft course labels; spacing carries the hierarchy. */
 .credentials-section.content-section {
   padding-top: 0;
   padding-bottom: 90px;
@@ -7,10 +7,8 @@
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
   gap: 48px;
-  border-top: 1px solid #c7b995;
-  padding-top: 32px;
 }
-.credentials-chapter + .credentials-chapter { margin-top: 56px; }
+.credentials-chapter + .credentials-chapter { margin-top: 64px; }
 .credentials-chapter > h2 {
   max-width: 10ch;
   font: 400 clamp(28px, 3vw, 36px)/1.22 var(--font-typewriter), serif;
@@ -37,18 +35,16 @@
   color: var(--muted);
 }
 .coursework-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   list-style: none;
   margin: 16px 0 0;
   padding: 0;
 }
-.coursework-list li { position: relative; padding-left: 16px; font-size: 16px; line-height: 1.65; }
-.coursework-list li::before { content: ''; position: absolute; top: .72em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: #99506a; }
+.coursework-list li { max-width: 100%; padding: 7px 13px; border-radius: 16px; background: #bdd4ae40; font-size: 15px; line-height: 1.65; }
 .skills-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding: 20px 0; }
 .skills-row:first-child { padding-top: 0; }
-.skills-row + .skills-row { border-top: 1px dotted #c7b995; }
 .skills-list { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 0; padding: 0; }
 .skills-list li { font-size: 16px; line-height: 1.6; }
 @media (max-width: 1050px) {
@@ -57,13 +53,12 @@
 }
 @media (max-width: 700px) {
   .credentials-section.content-section { padding-bottom: 70px; }
-  .credentials-chapter { grid-template-columns: 1fr; gap: 26px; padding-top: 28px; }
+  .credentials-chapter { grid-template-columns: 1fr; gap: 26px; }
   .credentials-chapter > h2 { max-width: none; font-size: 30px; }
-  .credentials-chapter + .credentials-chapter { margin-top: 40px; }
+  .credentials-chapter + .credentials-chapter { margin-top: 48px; }
   .education-summary { margin-bottom: 26px; gap: 16px; }
   .education-summary p { font-size: 15px; }
   .education-summary .education-graduation { font-size: 14px; }
-  .coursework-list { grid-template-columns: 1fr; gap: 10px; }
   .coursework-list li, .skills-list li { font-size: 15px; }
   .skills-row { padding-block: 20px; }
   .skills-row:last-child { padding-bottom: 0; }
