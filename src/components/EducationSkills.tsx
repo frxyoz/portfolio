@@ -8,14 +8,13 @@ export default function EducationSkills() {
   return (
     <section id="education" className="credentials-section content-section" aria-label="Education and technical skills">
       <article className="credentials-chapter" aria-labelledby="education-heading">
-        <h2 id="education-heading">Education</h2>
+        <h2 id="education-heading">Education<span className="heading-period">.</span></h2>
         <div className="credentials-content">
           <div className="education-summary">
             <div>
               <h3>{education.institution}</h3>
               <p>{education.degree}</p>
             </div>
-            <p className="education-graduation">Expected {education.expectedGraduation}</p>
           </div>
           <h3 className="credentials-label">Coursework</h3>
           <ul className="coursework-list">
@@ -26,7 +25,7 @@ export default function EducationSkills() {
         </div>
       </article>
       <article className="credentials-chapter" aria-labelledby="skills-heading">
-        <h2 id="skills-heading">Technical skills</h2>
+        <h2 id="skills-heading">Technical skills<span className="heading-period">.</span></h2>
         <div className="skills-ledger credentials-content">
           {skills.map(group => (
             <div className="skills-row" key={group.category}>

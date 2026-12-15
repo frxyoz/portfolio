@@ -30,7 +30,6 @@
   letter-spacing: -0.025em;
 }
 .education-summary p { margin-top: 10px; font-size: 16px; line-height: 1.6; }
-.education-summary .education-graduation { margin-top: 0; color: var(--muted); font-size: 14px; white-space: nowrap; }
 .credentials-label {
   font: 700 14px/1.55 var(--font-sign), sans-serif;
   color: var(--muted);
@@ -64,6 +63,5 @@
   .credentials-chapter > h2 { font-size: 30px; margin-bottom: 26px; }
   .education-summary { margin-bottom: 26px; gap: 16px; }
   .education-summary p { font-size: 15px; }
-  .education-summary .education-graduation { font-size: 14px; }
   .coursework-list li, .skills-list li { font-size: 15px; }
 }
