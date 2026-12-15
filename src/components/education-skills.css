@@ -1,44 +1,70 @@
-.credentials-section {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+/* Open document chapters: printed headings, readable lists, and shared rules. */
+.credentials-section.content-section {
   padding-top: 0;
   padding-bottom: 90px;
 }
-.credentials-panel {
-  min-width: 0;
-  border: 1.5px solid var(--cloth-brown);
-  border-radius: 28px;
-  padding: 36px;
-  background: var(--receipt-paper);
+.credentials-chapter {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 48px;
+  border-top: 1px solid #c7b995;
+  padding-top: 32px;
 }
-.credentials-panel h2 {
+.credentials-chapter + .credentials-chapter { margin-top: 56px; }
+.credentials-chapter > h2 {
+  max-width: 10ch;
+  font: 400 clamp(28px, 3vw, 36px)/1.22 var(--font-typewriter), serif;
+  letter-spacing: -0.025em;
+  color: var(--cloth-brown);
+}
+.credentials-content { min-width: 0; }
+.education-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   margin-bottom: 32px;
-  font-size: clamp(32px, 3.6vw, 44px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
 }
-.education-summary { margin-bottom: 30px; }
-.education-summary h3 { font-size: 22px; font-weight: 700; line-height: 1.3; }
-.education-summary p { margin-top: 8px; font-size: 16px; color: var(--muted); line-height: 1.5; }
-.education-summary .education-graduation { margin-top: 12px; font: 14px/1.5 var(--font-typewriter), serif; }
-.credentials-label { font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--muted); margin-bottom: 12px; }
-.credential-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.credential-tags li { max-width: 100%; padding: 8px 13px; border-radius: 24px; background: #f1e7ca; color: var(--ink); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
-.coursework-tags { gap: 10px; }
-.coursework-tags li { padding: 10px 15px; background: #e6ebda; }
-.skills-groups { display: grid; gap: 24px; }
-@media (max-width: 1000px) {
-  .credentials-panel { padding: 28px; }
+.education-summary h3 {
+  font: 700 clamp(23px, 2.6vw, 30px)/1.2 var(--font-sign), sans-serif;
+  letter-spacing: -0.025em;
 }
-@media (max-width: 800px) {
-  .credentials-section { grid-template-columns: 1fr; }
+.education-summary p { margin-top: 10px; font-size: 16px; line-height: 1.6; }
+.education-summary .education-graduation { margin-top: 0; color: var(--muted); font-size: 14px; white-space: nowrap; }
+.credentials-label {
+  font: 400 16px/1.55 var(--font-typewriter), serif;
+  color: var(--muted);
+}
+.coursework-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.coursework-list li { position: relative; padding-left: 16px; font-size: 16px; line-height: 1.65; }
+.coursework-list li::before { content: ''; position: absolute; top: .72em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: #99506a; }
+.skills-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding: 20px 0; }
+.skills-row:first-child { padding-top: 0; }
+.skills-row + .skills-row { border-top: 1px dotted #c7b995; }
+.skills-list { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 0; padding: 0; }
+.skills-list li { font-size: 16px; line-height: 1.6; }
+@media (max-width: 1050px) {
+  .credentials-chapter { grid-template-columns: 155px minmax(0, 1fr); gap: 32px; }
+  .skills-row { grid-template-columns: 1fr; gap: 12px; }
 }
 @media (max-width: 700px) {
-  .credentials-section.content-section { padding-top: 0; padding-bottom: 70px; }
-  .credentials-panel { padding: 26px; border-radius: 24px; }
-  .credentials-panel h2 { margin-bottom: 26px; }
-  .education-summary h3 { font-size: 21px; }
+  .credentials-section.content-section { padding-bottom: 70px; }
+  .credentials-chapter { grid-template-columns: 1fr; gap: 26px; padding-top: 28px; }
+  .credentials-chapter > h2 { max-width: none; font-size: 30px; }
+  .credentials-chapter + .credentials-chapter { margin-top: 40px; }
+  .education-summary { margin-bottom: 26px; gap: 16px; }
+  .education-summary p { font-size: 15px; }
+  .education-summary .education-graduation { font-size: 14px; }
+  .coursework-list { grid-template-columns: 1fr; gap: 10px; }
+  .coursework-list li, .skills-list li { font-size: 15px; }
+  .skills-row { padding-block: 20px; }
+  .skills-row:last-child { padding-bottom: 0; }
 }
-
