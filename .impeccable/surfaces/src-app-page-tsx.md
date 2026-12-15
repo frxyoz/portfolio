@@ -27,3 +27,6 @@ Project snapshots open a native dialog except MindDo, which links to its case st
 
 ## Ending and copy
 Remove auxiliary slogans and explanatory captions. Keep headings, facts, and functional feedback. After Contact, a 280svh scroll section pins a stage, transitions cream to dusty lavender (#c9bfdc) with plum ink (#493751), slowly traces the original four signature paths, and crossfades to a simple greeting, social links, and author credit. The hero signature is static. Hidden outro links stay inert. Reduced motion skips the extended scroll and shows a static signature with the outro.
+
+## Keepsake placement
+Use a single metal paperclip on the MindDo snapshot and a folded tape tab on gz-metro. Keep one stitched button on Luminary and leave the remaining project attachments clear. The pink collection ticket uses a small transit route and punch mark; its dates and count remain data-derived. One illustrated pressed flower sprig with veined sage leaves replaces the cut-paper flower near the Experience study tag. These accents are decorative, static, and outside the license and portrait.

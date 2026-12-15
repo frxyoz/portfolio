@@ -1615,6 +1615,8 @@ html {
 .collection-ticket > div { display: grid; align-content: center; gap: 10px; padding: 12px 19px; border: 1px solid #99506a66; }
 .collection-ticket > div > span { font: 800 11px var(--font-sign), sans-serif; letter-spacing: 1px; }
 .collection-ticket strong { font: 23px var(--font-typewriter), serif; }
+.ticket-route { display: block; width: 140px; height: 12px; color: var(--rose-ink); }
+.collection-ticket-stub::after { content: ""; width: 30px; height: 8px; margin: 6px auto 0; border: 1px solid var(--rose-ink); border-radius: 50%; opacity: .55; rotate: -20deg; }
 .collection-ticket-stub { display: grid; place-content: center; gap: 4px; padding: 9px 12px; border: 1px solid #99506a66; border-left: 2px dashed #99506a88; font: 32px var(--font-typewriter), serif; text-align: center; }
 .collection-ticket-stub small { font: 800 9px var(--font-sign), sans-serif; letter-spacing: 1px; }
 .snapshot-tape {
@@ -1624,9 +1626,39 @@ html {
   width: 90px;
   height: 32px;
   rotate: -8deg;
-  background: repeating-linear-gradient(90deg, #faf3df88 0 6px, #e9d5a388 6px 8px);
+  background: #e9d5a3b8;
   border: 1px solid #c7b99555;
   clip-path: polygon(3% 0, 98% 2%, 96% 20%, 100% 35%, 97% 54%, 100% 80%, 96% 100%, 0 98%, 3% 73%, 0 51%, 4% 25%);
+}
+.snapshot-tape::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 17px;
+  height: 100%;
+  background: #f5e9c8;
+  clip-path: polygon(0 0, 100% 25%, 100% 100%, 0 80%);
+  box-shadow: -2px 1px 4px #71634e22;
+}
+.snapshot-paperclip {
+  position: absolute;
+  z-index: 2;
+  width: 40px;
+  height: 70px;
+  top: -27px;
+  left: 25px;
+  rotate: -14deg;
+  filter: drop-shadow(1px 3px 2px #352c2333);
+  pointer-events: none;
+}
+.experience-introduction.about-intro .pressed-sprig {
+  width: 120px;
+  height: 155px;
+  margin: 28px 20px 0 auto;
+  transform: rotate(12deg);
+  filter: drop-shadow(1px 2px 1px #352c2315);
+  pointer-events: none;
 }
 .collection-stars { position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0; z-index: -1; overflow: clip; pointer-events: none; }
 .collection-stars > svg { position: absolute; width: 180px; height: 180px; }
@@ -1664,7 +1696,7 @@ html {
   .collection-ticket-stub { padding-inline: 8px; }
 }
 @media (max-width: 700px) {
-  .projects-section .section-heading { align-items: flex-start; flex-direction: column; gap: 25px; margin-bottom: 48px; }
+  .projects-section .section-heading { display: flex; align-items: flex-start; flex-direction: column; gap: 25px; margin-bottom: 48px; }
   .collection-ticket { align-self: flex-end; rotate: 5deg; }
   .collection-ticket > div { padding: 8px 20px; }
   .collection-ticket strong { font-size: 20px; }

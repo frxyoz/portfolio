@@ -8,7 +8,7 @@ import { AnimatePresence, m } from "framer-motion";
 import { profile } from "@/data/profile";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import ExperienceReceipt from "./ExperienceReceipt";
-import { PaperFlower, StudyTag } from "./ScrapbookDetails";
+import { PressedSprig, StudyTag } from "./ScrapbookDetails";
 
 const receiptFont = localFont({
   src: "../app/fonts/ShareTechMono-Regular.woff2",
@@ -50,7 +50,7 @@ export default function ExperienceSection() {
             <div className="about-intro experience-introduction">
               <p>{profile.tagline}</p>
               <StudyTag />
-              <PaperFlower className="about-flower" />
+              <PressedSprig />
             </div>
           </m.div>
           <AnimatePresence initial={false}>

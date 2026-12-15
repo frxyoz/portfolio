@@ -24,7 +24,7 @@ import SignatureOutro from "./SignatureOutro";
 import { Star } from "./Star";
 import ExperienceSection from "./ExperienceSection";
 import EducationSkills from "./EducationSkills";
-import { ClothButton, CollectionTicket } from "./ScrapbookDetails";
+import { ClothButton, CollectionTicket, Paperclip } from "./ScrapbookDetails";
 
 const collectionYears = [...new Set(projects.map((project) => project.year))].sort();
 const collectionPeriod = collectionYears
@@ -608,12 +608,13 @@ export default function TravelPortfolio() {
                         </div>
                       </div>
                     )}
-                    {i % 2 === 0 && (
+                    {i === 0 && <Paperclip />}
+                    {i === 2 && (
                       <ClothButton
                         className={`project-cloth-button button-color-${i}`}
                       />
                     )}
-                    {i % 2 === 1 && <span className="snapshot-tape" />}
+                    {i === 1 && <span className="snapshot-tape" />}
                     <span className="project-ticket">{project.year}</span>
                   </div>
                 </div>
