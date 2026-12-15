@@ -8,6 +8,7 @@ import {
   type FormEvent,
 } from "react";
 import { usePaperMotion } from "@/hooks/usePaperMotion";
+import { useStarPlay } from "@/hooks/useStarPlay";
 import Image from "next/image";
 import { LazyMotion, domAnimation } from "framer-motion";
 import Link from "next/link";
@@ -321,6 +322,7 @@ function ContactPostcard() {
 export default function TravelPortfolio() {
   const pageRef = useRef<HTMLDivElement>(null);
   usePaperMotion(pageRef);
+  useStarPlay(pageRef);
   useEffect(() => {
     const root = pageRef.current;
     if (!root) return;
@@ -444,7 +446,10 @@ export default function TravelPortfolio() {
                   }
                   aria-label={item.title}
                 >
-                  <Star />
+                  <span className="star-response" aria-hidden="true">
+                    <span className="star-drawing"><Star /></span>
+                  </span>
+                  <span className="star-confetti" aria-hidden="true" />
                 </button>
               );
             })}
@@ -571,6 +576,7 @@ export default function TravelPortfolio() {
                     />
                   )}
                   <div className={`project-art art-${project.id}`} aria-hidden="true">
+                    <Star className={`snapshot-star star-${["yellow", "blue", "pink", "green"][i % 4]}`} />
                     {project.mockImage ? (
                       <Image
                         src={project.mockImage}

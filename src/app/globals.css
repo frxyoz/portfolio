@@ -307,6 +307,7 @@ html {
 .project-snapshot {
   position: relative;
   min-width: 0;
+  perspective: 900px;
 }
 .snapshot-open {
   position: absolute;
@@ -327,10 +328,32 @@ html {
   overflow: hidden;
   background: #c9dbd5;
   box-shadow: var(--paper-shadow);
-  transform: rotate(-2deg);
+  transform: rotate(-2deg) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg));
+  transition: transform 400ms var(--ease-out), box-shadow 400ms var(--ease-out);
 }
 .project-entry:nth-child(even) .project-art {
-  transform: rotate(2deg);
+  transform: rotate(2deg) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg));
+}
+.snapshot-star {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 38px;
+  height: 38px;
+  rotate: 16deg;
+  z-index: 1;
+  filter: drop-shadow(1px 3px 2px #352c2328);
+  transition: rotate 400ms var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-snapshot:has(.snapshot-open:hover) .project-art,
+  .project-snapshot:has(.snapshot-open:focus-visible) .project-art {
+    translate: 0 -6px;
+    box-shadow: 4px 16px 28px #352c2324;
+  }
+  .project-art { transition: transform 400ms var(--ease-out), translate 400ms var(--ease-out), box-shadow 400ms var(--ease-out); }
+  .project-snapshot:has(.snapshot-open:hover) .snapshot-star,
+  .project-snapshot:has(.snapshot-open:focus-visible) .snapshot-star { rotate: -12deg; }
 }
 .project-art > img {
   width: 100%;
@@ -962,19 +985,46 @@ html {
 .hero-stars .star-green {
   color: var(--green);
 }
-.discovery-star > svg {
+.star-response,
+.star-drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.star-response { pointer-events: none; }
+.star-drawing > svg {
   display: block;
   width: 100%;
   height: 100%;
   animation: star-drift var(--drift-duration, 7s) ease-in-out var(--delay) infinite;
   transition: transform 220ms var(--ease-out);
 }
-.discovery-star:hover > svg,
-.discovery-star:focus-visible > svg,
-.discovery-star[aria-expanded="true"] > svg {
+.discovery-star:hover .star-drawing > svg,
+.discovery-star:focus-visible .star-drawing > svg,
+.discovery-star[aria-expanded="true"] .star-drawing > svg {
   animation-play-state: paused;
   transform: scale(1.12);
 }
+.star-drawing > svg {
+  filter: drop-shadow(1px 4px 2px #352c231c);
+}
+.star-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.star-chip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+}
+.star-chip svg { display: block; width: 100%; height: 100%; }
+.hero-stars:has(.discovery-star:hover),
+.hero-stars:has(.discovery-star:focus-visible) { z-index: 2; pointer-events: none; }
+.hero-stars .discovery-star { pointer-events: auto; }
 .travel-id {
   position: relative;
   width: 100%;
@@ -1482,7 +1532,8 @@ html {
 .travel-portfolio { overflow-x: clip; }
 
 /* GSAP owns paper entrances; CSS owns interaction feedback. */
-.id-section.motion-ready:not(.is-onscreen) .discovery-star > svg {
+.id-section.motion-ready:not(.is-onscreen) .star-drawing > svg,
+.page-is-hidden .star-drawing > svg {
   animation-play-state: paused;
 }
 .travel-nav a > svg { transition: rotate 350ms var(--ease-out); }
