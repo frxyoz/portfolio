@@ -5,7 +5,7 @@ import './minddo/case-study.css';
 import TravelNav from './TravelNav';
 import { useState, useEffect } from 'react';
 import { T, FONT, MONO, PLATE, MICRO_PLATE, CONTROL, H2, H3, P, C, Note, Table, Video } from './minddo/ui';
-import Pictogram from './concourse/Pictogram';
+import Pictogram from './minddo/Pictogram';
 import {
     SIGNAL, ENAMEL, STEEL, STEEL_SOFT,
     SIGN_WHITE, BOARD_INK,

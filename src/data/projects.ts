@@ -25,7 +25,6 @@ export const projects: Project[] = [
             { name: 'Postgres', role: 'Submissions and showcase rows' },
             { name: 'Celery', role: 'Queue and workers' },
         ],
-        mockLabel: 'Pipeline — Queue to Showcase',
     },
     {
         id: 'gzmetro',
@@ -58,9 +57,7 @@ export const projects: Project[] = [
             { name: 'OpenStreetMap', role: 'Track geometry' },
             { name: 'CARTO', role: 'Basemap tiles' },
         ],
-        mockLabel: 'The Network as of 2026',
         mockImage: '/gzmetro.webp',
-        mockSrcSet: '/gzmetro-640.webp 640w, /gzmetro-900.webp 900w, /gzmetro.webp 1200w',
         mockSize: [1200, 633],
     },
     {
@@ -162,7 +159,6 @@ export const projects: Project[] = [
             { name: 'Firebase', role: 'Auth & progress storage' },
         ],
         mockImage: '/noteform.webp',
-        mockSrcSet: '/noteform-640.webp 640w, /noteform-900.webp 900w, /noteform.webp 1200w',
         mockSize: [1200, 998],
     },
 ];

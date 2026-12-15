@@ -104,17 +104,6 @@ export function C({ children }: { children: ReactNode }) {
     );
 }
 
-export function Lede({ children }: { children: ReactNode }) {
-    return (
-        <p style={{
-            fontFamily: FONT, fontSize: TYPE.LEDE, fontWeight: 400,
-            color: T.body, lineHeight: 1.62, maxWidth: '58ch', marginBottom: 20,
-        }}>
-            {children}
-        </p>
-    );
-}
-
 export function Note({ label, tone = 'accent', children }: { label: string; tone?: 'accent' | 'warn'; children: ReactNode }) {
     return <aside className={`minddo-note${tone === 'warn' ? ' minddo-note-warn' : ''}`}><strong>{label}</strong><div>{children}</div></aside>;
 }
@@ -346,28 +335,6 @@ export function Figure({
     );
 }
 
-/* ── SVG helpers shared by the diagrams ──────────────────────────────────── */
-
-export interface Box { x: number; y: number; w: number; h: number }
-
-export function toneOf(tone: Tone) { return T[tone]; }
-
-/** Orthogonal connector between two boxes: right edge of `a` to left edge of `b`. */
-export function elbow(a: Box, b: Box, bias = 0.5) {
-    const x1 = a.x + a.w, y1 = a.y + a.h / 2;
-    const x2 = b.x, y2 = b.y + b.h / 2;
-    const mx = x1 + (x2 - x1) * bias;
-    return `M ${x1} ${y1} H ${mx} V ${y2} H ${x2}`;
-}
-
-/** Orthogonal connector from the bottom of `a` to the top of `b`. */
-export function drop(a: Box, b: Box, bias = 0.5) {
-    const x1 = a.x + a.w / 2, y1 = a.y + a.h;
-    const x2 = b.x + b.w / 2, y2 = b.y;
-    const my = y1 + (y2 - y1) * bias;
-    return `M ${x1} ${y1} V ${my} H ${x2} V ${y2}`;
-}
-
 export function Arrowheads() {
     return (
         <defs>
@@ -377,28 +344,6 @@ export function Arrowheads() {
                 </marker>
             ))}
         </defs>
-    );
-}
-
-/** Multi-line SVG label. */
-export function Lines({ x, y, lines, size = 10.5, fill, weight = 400, anchor = 'middle', gap = 13 }: {
-    x: number; y: number; lines: string[]; size?: number; fill: string; weight?: number;
-    anchor?: 'start' | 'middle' | 'end'; gap?: number;
-}) {
-    return (
-        <>
-            {lines.map((l, i) => (
-                <text
-                    key={i}
-                    x={x}
-                    y={y + i * gap}
-                    textAnchor={anchor}
-                    style={{ fontFamily: l.startsWith('`') ? MONO : FONT, fontSize: size, fontWeight: weight, fill }}
-                >
-                    {l.startsWith('`') ? l.slice(1) : l}
-                </text>
-            ))}
-        </>
     );
 }
 
