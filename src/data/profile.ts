@@ -25,6 +25,12 @@ export const profile: ProfileData = {
     tagline: 'Hi! I\'m Olric, a Computer Science student at Cornell. I\'m interested in fullstack development, infrastructure engineering and machine learning. I am really passionate about creating software solutions that make a difference. Most of my time goes into side projects that push me into something I haven\'t used before, and I currently build web tools for non-profits at Hack4Impact.',
     timeline: [
         {
+            period: 'Incoming 2027',
+            title: 'Software Development Intern',
+            org: 'Amazon Web Services',
+            orgUrl: 'https://aws.amazon.com/',
+        },
+        {
             period: '2026',
             title: 'Software Engineering Intern',
             org: 'SiteFit',
