@@ -13,6 +13,8 @@ Paper Trails, pinned by the user's supplied references: compact filled travel li
 
 ## Hero
 
+Temporary override: hero star story popups are disabled through `HERO_STAR_STORIES_ENABLED` in `TravelPortfolio.tsx`. Keep the star artwork, intro, hover response and click burst; preserve the dormant story content for later restoration. Star controls announce their playful action rather than a hidden story title.
+
 The user explicitly requires the license to remain unchanged. Do not add stickers, paperclips, or other decoration to the license or portrait.
 An 820px license with portrait, heading, three handwritten fields, a factual specialties line, stamp, and static signature. A falling mustard star gathers the others into a rotating cluster, then becomes a growing star-shaped aperture that reveals the license. The surrounding stars fan into place and the stamp presses down. The opening lasts about three seconds, with skip/replay controls and immediate completion on scroll, Escape, Tab, or resize. Deep links and reduced motion bypass it. No tiny captions or serial numbers. Twelve background stars open five notes. Track the exact star index and anchor, so repeated content never selects several stars. Notes appear beside the clicked star with viewport clamping. Escape and Close restore focus; outside-click dismisses. Respect reduced motion.
 

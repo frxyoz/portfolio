@@ -48,6 +48,9 @@ function StarBorder() {
   );
 }
 
+// Temporarily keep hero stars playful without opening personal story notes.
+const HERO_STAR_STORIES_ENABLED = false;
+
 const discoveries = [
   {
     id: "building",
@@ -433,6 +436,7 @@ export default function TravelPortfolio() {
                     } as CSSProperties
                   }
                   onClick={(event) => {
+                    if (!HERO_STAR_STORIES_ENABLED) return;
                     setDiscovery(
                       discovery?.index === index
                         ? null
@@ -443,13 +447,13 @@ export default function TravelPortfolio() {
                           },
                     );
                   }}
-                  aria-expanded={discovery?.index === index}
+                  aria-expanded={HERO_STAR_STORIES_ENABLED ? discovery?.index === index : undefined}
                   aria-controls={
-                    discovery?.index === index
+                    HERO_STAR_STORIES_ENABLED && discovery?.index === index
                       ? `star-note-${index}`
                       : undefined
                   }
-                  aria-label={item.title}
+                  aria-label={HERO_STAR_STORIES_ENABLED ? item.title : `Play with star ${index + 1}`}
                 >
                   <span className="star-response" aria-hidden="true">
                     <span className="star-drawing"><Star /></span>
@@ -510,7 +514,7 @@ export default function TravelPortfolio() {
               </div>
             </div>
           </article>
-          {active && discovery !== null && (
+          {HERO_STAR_STORIES_ENABLED && active && discovery !== null && (
             <StarStory
               key={discovery.index}
               anchor={discovery.anchor}
