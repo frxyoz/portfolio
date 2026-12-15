@@ -15,32 +15,6 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const select = gsap.utils.selector(root);
-      const hero = gsap.timeline({ defaults: { ease: "power3.out" } });
-      // Do not replay the hero over a restored scroll position or a deep link.
-      if (window.scrollY < 100 && !window.location.hash) {
-        const stage = root.querySelector(".id-section")!.getBoundingClientRect();
-        hero.from(select(".hero-stars .discovery-star"), {
-          x: (_index: number, element: HTMLElement) => {
-            const bounds = element.getBoundingClientRect();
-            return stage.left + stage.width / 2 - bounds.left - bounds.width / 2;
-          },
-          y: (_index: number, element: HTMLElement) => {
-            const bounds = element.getBoundingClientRect();
-            return stage.top + stage.height / 2 - bounds.top - bounds.height / 2;
-          },
-          opacity: 0, scale: 0, rotation: -50, duration: 0.7,
-          stagger: { amount: 0.16, from: "center" },
-          // Preserve --x, --y and --size: clearing all inline styles collapses the stars.
-          clearProps: "transform,opacity",
-        }).from(select(".travel-id"), {
-          y: 48, rotation: 4, scale: 0.94, opacity: 0, duration: 0.72,
-          clearProps: "transform,opacity",
-        }, 0.38).from(select(".rubber-stamp"), {
-          scale: 1.5, opacity: 0, duration: 0.24,
-          clearProps: "transform,opacity",
-        }, 0.95);
-      }
-
       select(".project-entry").forEach((entry: HTMLElement, index: number) => {
         gsap.timeline({
           scrollTrigger: { trigger: entry, start: "top 88%", toggleActions: "play none none none" },

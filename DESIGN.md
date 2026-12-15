@@ -79,7 +79,7 @@ An 820px license anchors twelve interactive hero stars. Shared outer container: 
 
 ## Elevation & Depth
 
-A single subtle page grain, paper-specific folds, shared soft offset shadows, and slight rotation. Paper and note elevations are consistent across projects, contact, experience previews, and interests. Stars pop outward before the license lands and its stamp presses into place. Only visible hero stars move continuously. Project snapshots slide into place once, the straight, centered receipt feeds its full length through a fixed printer aperture over 2.2 seconds, and the contact postcard settles onto the page. Scroll traces the ending signature, then fades to a dusty lavender outro with plum ink. Reduced motion skips spatial entrances and shows a static ending.
+A single subtle page grain, paper-specific folds, shared soft offset shadows, and slight rotation. Paper and note elevations are consistent across projects, contact, experience previews, and interests. A three-second paper-star opening starts with a falling mustard star, gathers eleven pastel stars into an orbit, then expands a star-shaped aperture to reveal the license as the stars fan into place and its stamp presses down. Skip and replay controls are available; scroll, Tab, Escape, and resizing finish the opening immediately. Deep links and reduced motion bypass it. Only visible hero stars move continuously. Project snapshots slide into place once, the straight, centered receipt feeds its full length through a fixed printer aperture over 2.2 seconds, and the contact postcard settles onto the page. Scroll traces the ending signature, then fades to a dusty lavender outro with plum ink. Reduced motion skips spatial entrances and shows a static ending.
 
 ## Shapes
 

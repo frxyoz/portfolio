@@ -9,6 +9,8 @@ import {
 } from "react";
 import { usePaperMotion } from "@/hooks/usePaperMotion";
 import { useStarPlay } from "@/hooks/useStarPlay";
+import { useStarIntro } from "@/hooks/useStarIntro";
+import StarIntro, { StarIntroReplay } from "./StarIntro";
 import Image from "next/image";
 import { LazyMotion, domAnimation } from "framer-motion";
 import Link from "next/link";
@@ -322,6 +324,7 @@ function ContactPostcard() {
 export default function TravelPortfolio() {
   const pageRef = useRef<HTMLDivElement>(null);
   usePaperMotion(pageRef);
+  useStarIntro(pageRef);
   useStarPlay(pageRef);
   useEffect(() => {
     const root = pageRef.current;
@@ -389,9 +392,11 @@ export default function TravelPortfolio() {
   return (
     <LazyMotion features={domAnimation} strict>
     <div ref={pageRef} className="travel-portfolio">
+      <StarIntro />
       <TravelNav />
       <main id="main">
         <section id="home" className="id-section" aria-labelledby="id-heading">
+          <StarIntroReplay />
           <div className="hero-stars">
             {Array.from({ length: 12 }, (_, index) => {
               const item = discoveries[index % discoveries.length];
