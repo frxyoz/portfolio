@@ -21,8 +21,8 @@ function SignatureStroke({
     progress: MotionValue<number>;
     index: number;
 }) {
-    const start = [0.1, 0.16, 0.21, 0.38][index] ?? 0.1;
-    const end = [0.6, 0.63, 0.65, 0.68][index] ?? 0.68;
+    const start = [0.08, 0.14, 0.19, 0.32][index] ?? 0.08;
+    const end = [0.46, 0.49, 0.51, 0.54][index] ?? 0.54;
     const pathLength = useTransform(progress, [start, end], [0, 1]);
     const opacity = useTransform(progress, [start, start + 0.015], [0, 1]);
     return (
@@ -86,20 +86,20 @@ export default function SignatureOutro() {
     });
     const backgroundColor = useTransform(
         scrollYProgress,
-        [0, 0.18],
+        [0.08, 0.84],
         ["#faf3df", "#c9bfdc"],
     );
     const signatureOpacity = useTransform(
         scrollYProgress,
-        [0, 0.08, 0.16, 0.7, 0.84],
+        [0, 0.06, 0.14, 0.62, 0.84],
         [0, 0, 1, 1, 0],
     );
     const signatureY = useTransform(scrollYProgress, [0, 0.17], [50, 0]);
-    const fillOpacity = useTransform(scrollYProgress, [0.66, 0.71], [0, 1]);
-    const outroOpacity = useTransform(scrollYProgress, [0.78, 0.95], [0, 1]);
-    const outroY = useTransform(scrollYProgress, [0.78, 0.95], [18, 0]);
+    const fillOpacity = useTransform(scrollYProgress, [0.54, 0.6], [0, 1]);
+    const outroOpacity = useTransform(scrollYProgress, [0.8, 0.96], [0, 1]);
+    const outroY = useTransform(scrollYProgress, [0.8, 0.96], [18, 0]);
     useMotionValueEvent(scrollYProgress, "change", (value) =>
-        setOutroVisible(value >= 0.78),
+        setOutroVisible(value >= 0.8),
     );
     const visible = reduced || outroVisible;
 
