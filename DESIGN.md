@@ -101,6 +101,8 @@ Under `src/components/`: `TravelPortfolio.tsx`, `ExperienceReceipt.tsx`, `Scrapb
 - Do use keepsakes sparingly.
 - Don't add tiny license captions, motivational filler, borrowed branding, or shared selected state between stars.
 
-## Interests preview
+## Interests scrapbook
 
-At `/interests`, an open photo spread on flat cream with oversized cropped pastel stars. Four unevenly placed image placeholders, small sticker placeholders, plain category names, and factual personal notes. Native disclosures reveal remaining notes in place. No slogans, pinboard, strings, tape, cursor panning, or invented sticker artwork. The preview awaits personal images and stickers.
+At `/interests`, a compact collection of nine photographic stickers sits on the same cream paper as the home page. `TravelNav` supplies the identical wordmark, navigation, résumé button, and mobile behavior on both pages. A single Archivo heading and small Caveat subject labels replace slogans, discovery counters, and oversized lettering. The transparent sprite atlas remains at `public/interests/sticker-atlas.webp`, with its provenance sidecar.
+
+Clicking a sticker opens the shared `StarStory` paper note with existing personal copy and links. Selection belongs to one exact sticker. Outside-click dismisses; Close and Escape return focus; keyboard activation focuses the note. No per-frame position loop or cursor parallax. Stickers settle once with the home page's GSAP `power3.out` easing over 700ms; Rearrange uses GSAP Flip over 700ms to move between bounded composed slots. Hover affects only the artwork inside a stationary button. Reduced motion skips spatial entrance, rearrangement, and hover effects while retaining the same accessible notes. Desktop stays within one viewport; mobile uses a compact three-column arrangement.

@@ -94,7 +94,7 @@ export default function StarStory({
     >
       <button
         className="note-close"
-        aria-label="Close star story"
+        aria-label="Close note"
         onClick={close}
       >
         ×
