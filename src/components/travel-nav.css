@@ -1,0 +1,7 @@
+.travel-nav nav a[aria-current="page"] {
+  color: var(--rose-ink);
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .travel-nav .nav-resume { display: none; }
+}

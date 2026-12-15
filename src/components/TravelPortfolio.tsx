@@ -14,6 +14,7 @@ import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import type { Project } from "@/types";
 import TravelSignature from "./TravelSignature";
+import TravelNav from "./TravelNav";
 import StarStory from "./StarStory";
 import SignatureOutro from "./SignatureOutro";
 import { Star } from "./Star";
@@ -384,26 +385,7 @@ export default function TravelPortfolio() {
   }, [discovery]);
   return (
     <div ref={pageRef} className="travel-portfolio">
-      <header className="travel-nav">
-        <a className="wordmark" href="#home" aria-label="Olric Zeng home">
-          oz
-          <Star />
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <Link href="/interests">Interests</Link>
-          <a href="#contact">Say hello ↗</a>
-        </nav>
-        <a
-          className="nav-resume"
-          href={profile.resumeUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <ClothButton /> Résumé ↗
-        </a>
-      </header>
+      <TravelNav />
       <main id="main">
         <section id="home" className="id-section" aria-labelledby="id-heading">
           <div className="hero-stars">
