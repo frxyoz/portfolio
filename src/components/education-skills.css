@@ -5,14 +5,14 @@
   align-items: start;
   gap: 64px;
   padding-top: 0;
-  padding-bottom: 90px;
+  padding-bottom: var(--section-space);
 }
 .credentials-chapter {
   min-width: 0;
 }
 .credentials-chapter > h2 {
   margin-bottom: 32px;
-  font: 800 clamp(30px, 3vw, 38px)/1.15 var(--font-sign), sans-serif;
+  font: 700 var(--chapter-type)/1.15 var(--font-sign), sans-serif;
   letter-spacing: -0.035em;
   color: var(--ink);
 }
@@ -59,8 +59,8 @@
   .credentials-section.content-section { grid-template-columns: 1fr; gap: 48px; }
 }
 @media (max-width: 700px) {
-  .credentials-section.content-section { padding-bottom: 70px; }
-  .credentials-chapter > h2 { font-size: 30px; margin-bottom: 26px; }
+  .credentials-section.content-section { padding-bottom: var(--section-space); }
+  .credentials-chapter > h2 { font-size: var(--chapter-type); margin-bottom: 26px; }
   .education-summary { margin-bottom: 26px; gap: 16px; }
   .education-summary p { font-size: 15px; }
   .coursework-list li, .skills-list li { font-size: 15px; }

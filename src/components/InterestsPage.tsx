@@ -127,7 +127,7 @@ export default function InterestsPage() {
           <h1>INTERESTS<span className="heading-period">.</span></h1>
           <button className={styles.rearrange} type="button" onClick={rearrange} aria-label="Rearrange the stickers">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c2 0 4-2 5-4m2-2c2-3 3-4 5-4h3m-4-4 4 4-4 4" /></svg>
-            Rearrange
+            <span>Rearrange</span>
           </button>
         </header>
         <div ref={board} className={styles.board} aria-label="Interest stickers">

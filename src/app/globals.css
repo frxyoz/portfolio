@@ -21,6 +21,17 @@
   --color-enamel: #3d6265;
   --focus-ring: #99506a;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --rule: #c7b995;
+  --card-stock: #f1e7ca;
+  --page-width: 1280px;
+  --page-gutter: clamp(22px, 5vw, 64px);
+  --section-space: clamp(64px, 7vw, 96px);
+  --section-type: clamp(32px, 3.6vw, 48px);
+  --chapter-type: clamp(27px, 2.8vw, 34px);
+  --title-type: clamp(26px, 2.5vw, 32px);
+  --paper-shadow: 2px 8px 22px #352c2314;
+  --note-shadow: 3px 12px 25px #352c2320;
+  --nav-height: 92px;
 }
 *,
 *::before,
@@ -44,7 +55,7 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: 0.025;
   z-index: 50;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.8' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
 }
@@ -124,7 +135,7 @@ html {
   top: 10px;
 }
 .paper {
-  background-color: #f1e7ca;
+  background-color: var(--card-stock);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23846d37' filter='url(%23n)' opacity='.12' d='M0 0h200v200H0z'/%3E%3C/svg%3E");
 }
 .travel-nav {
@@ -212,7 +223,7 @@ html {
   width: min(340px, 90%);
   padding: 26px;
   border: 1px solid #a59572;
-  box-shadow: 3px 12px 25px #4f3b2120;
+  box-shadow: var(--note-shadow);
   transform: rotate(-2deg);
   animation: note-in 250ms var(--ease-out);
 }
@@ -264,9 +275,9 @@ html {
   }
 }
 .content-section {
-  max-width: 1240px;
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 70px 5%;
+  padding: var(--section-space) var(--page-gutter);
 }
 .section-heading {
   display: flex;
@@ -277,9 +288,9 @@ html {
 }
 .section-heading h2,
 .about-intro h2 {
-  font-size: clamp(32px, 4.2vw, 53px);
+  font-size: var(--section-type);
   font-weight: 800;
-  letter-spacing: -2px;
+  letter-spacing: -0.035em;
   line-height: 1.1;
 }
 .heading-period {
@@ -291,13 +302,13 @@ html {
 }
 .project-collection {
   display: grid;
-  gap: 65px;
+  gap: clamp(64px, 6vw, 88px);
 }
 .project-entry {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
   align-items: center;
-  gap: 50px;
+  gap: clamp(32px, 4.5vw, 64px);
 }
 .project-snapshot {
   position: relative;
@@ -321,6 +332,7 @@ html {
   align-items: center;
   overflow: hidden;
   background: #c9dbd5;
+  box-shadow: var(--paper-shadow);
   transform: rotate(-2deg);
 }
 .project-entry:nth-child(even) .project-art {
@@ -349,7 +361,7 @@ html {
   bottom: 10px;
   left: 15px;
   font:
-    9px var(--font-typewriter),
+    11px var(--font-typewriter),
     serif;
   letter-spacing: 1px;
 }
@@ -399,9 +411,10 @@ html {
   color: var(--muted);
 }
 .project-entry h3 {
-  font-size: 31px;
-  font-weight: 800;
-  letter-spacing: -1px;
+  font-size: var(--title-type);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
   margin: 0 0 8px;
 }
 .project-entry-copy > p {
@@ -416,9 +429,7 @@ html {
   display: flex;
   align-items: center;
   gap: 8px;
-  font:
-    13px/1.6 var(--font-typewriter),
-    serif;
+  font: 400 14px/1.65 var(--font-sign), sans-serif;
   color: #7c4660;
   margin-top: 14px;
 }
@@ -432,9 +443,7 @@ html {
   flex-wrap: wrap;
   gap: 8px 14px;
   margin-top: 16px;
-  font:
-    12px/1.6 var(--font-typewriter),
-    serif;
+  font: 400 13px/1.6 var(--font-sign), sans-serif;
   color: var(--muted);
 }
 .project-open {
@@ -447,9 +456,7 @@ html {
   padding: 0 0 7px;
   border: 0;
   border-bottom: 1px solid var(--ink);
-  font:
-    14px var(--font-typewriter),
-    serif;
+  font: 700 14px/1.4 var(--font-sign), sans-serif;
 }
 .project-open > span {
   font-size: 20px;
@@ -482,9 +489,7 @@ html {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font:
-    14px var(--font-typewriter),
-    serif;
+  font: 700 14px/1.4 var(--font-sign), sans-serif;
   text-decoration: underline;
 }
 .about-star {
@@ -499,25 +504,27 @@ html {
 }
 .contact-heading {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  gap: 30px;
-  margin-bottom: 50px;
+  gap: 16px;
+  margin-bottom: 40px;
 }
 .contact-heading h2 {
   font-weight: 800;
   font-size: clamp(34px, 5.5vw, 68px);
   line-height: 0.98;
-  letter-spacing: -2px;
-  text-align: center;
-  transform: rotate(-4deg);
+  letter-spacing: -0.035em;
+  text-align: left;
+  margin-right: auto;
+  order: -1;
+  transform: none;
 }
 .contact-heading h2 span {
   color: var(--rose-ink);
 }
 .contact-heading > svg {
-  width: 75px;
-  height: 75px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
   transform: rotate(-15deg);
 }
@@ -531,7 +538,7 @@ html {
   padding: 44px;
   border: 1px solid #b5a582;
   transform: rotate(1deg);
-  box-shadow: 2px 10px 25px #5a472012;
+  box-shadow: var(--paper-shadow);
 }
 .postcard-message {
   padding: 10px 0;
@@ -542,9 +549,7 @@ html {
     serif;
 }
 .postcard-message p {
-  font:
-    12px/1.8 var(--font-typewriter),
-    serif;
+  font: 400 14px/1.7 var(--font-sign), sans-serif;
   margin: 25px 0 20px;
 }
 .email-link {
@@ -556,9 +561,7 @@ html {
 .contact-socials {
   display: flex;
   gap: 25px;
-  font:
-    12px var(--font-typewriter),
-    serif;
+  font: 700 13px/1.5 var(--font-sign), sans-serif;
   margin-top: 18px;
 }
 .contact-socials a:hover {
@@ -601,9 +604,7 @@ html {
 .address-lines {
   display: grid;
   gap: 18px;
-  font:
-    14px var(--font-typewriter),
-    serif;
+  font: 700 14px/1.4 var(--font-sign), sans-serif;
 }
 .address-lines > span {
   padding-bottom: 9px;
@@ -615,9 +616,7 @@ html {
   padding: 13px 18px;
   margin-top: 8px;
   width: fit-content;
-  font:
-    12px var(--font-typewriter),
-    serif;
+  font: 700 13px/1.5 var(--font-sign), sans-serif;
 }
 .post-button:hover {
   background: var(--ink);
@@ -630,9 +629,7 @@ html {
 .postcard-address label {
   display: grid;
   gap: 8px;
-  font:
-    12px var(--font-typewriter),
-    serif;
+  font: 700 13px/1.5 var(--font-sign), sans-serif;
 }
 .postcard-address input,
 .postcard-address textarea {
@@ -701,9 +698,7 @@ html {
   font-weight: 800;
 }
 .project-subtitle {
-  font:
-    14px var(--font-typewriter),
-    serif;
+  font: 700 14px/1.4 var(--font-sign), sans-serif;
   margin: 12px 0 25px;
   color: var(--muted);
 }
@@ -770,9 +765,7 @@ html {
 .sheet-pagination button {
   min-height: 44px;
   border: 0;
-  font:
-    12px var(--font-typewriter),
-    serif;
+  font: 700 13px/1.5 var(--font-sign), sans-serif;
   padding: 12px 0;
 }
 /* Engineering field notes share the paper palette and retain their interactive diagrams. */
@@ -805,6 +798,7 @@ html {
   }
 }
 @media (max-width: 700px) {
+  :root { --nav-height: 80px; }
   html {
     scroll-padding-top: 25px;
   }
@@ -830,7 +824,7 @@ html {
     width: 90%;
   }
   .content-section {
-    padding: 50px 7%;
+    padding: var(--section-space) var(--page-gutter);
   }
   .section-heading {
     display: block;
@@ -933,6 +927,7 @@ html {
   }
 }
 @media (max-width: 360px) {
+  :root { --nav-height: 112px; }
   .travel-nav {
     font-size: 11px;
     gap: 12px;
@@ -941,7 +936,7 @@ html {
     gap: 13px;
   }
   .section-heading h2 {
-    font-size: 29px;
+    font-size: var(--section-type);
   }
   .email-link {
     font-size: 14px;
@@ -1016,9 +1011,7 @@ html {
   display: inline-block;
   margin-top: 10px;
   color: var(--rose-ink);
-  font:
-    12px var(--font-typewriter),
-    serif;
+  font: 700 13px/1.5 var(--font-sign), sans-serif;
   text-decoration: underline;
 }
 @media (max-width: 700px) {
@@ -1465,7 +1458,7 @@ html {
 }
 .contact-heading h2 {
   transform: none;
-  font-size: clamp(36px, 5vw, 56px);
+  font-size: var(--section-type);
 }
 .sewn-note {
   margin-bottom: 20px;
@@ -1532,9 +1525,7 @@ html {
 }
 .outro-content > p {
   color: #604c68;
-  font:
-    14px var(--font-typewriter),
-    serif;
+  font: 700 14px/1.4 var(--font-sign), sans-serif;
   letter-spacing: 1px;
 }
 @media (max-width: 700px) {

@@ -4,9 +4,10 @@
   background: var(--paper);
 }
 .content {
-  width: min(100% - 80px, 1040px);
+  width: 100%;
+  max-width: var(--page-width);
   margin: 60px auto 0;
-  padding-bottom: 60px;
+  padding: 0 var(--page-gutter) 60px;
 }
 .heading {
   display: flex;
@@ -15,7 +16,7 @@
   gap: 24px;
 }
 .heading h1 {
-  font: 800 clamp(36px, 4.1vw, 54px)/1.1 var(--font-sign), sans-serif;
+  font: 800 var(--section-type)/1.1 var(--font-sign), sans-serif;
   letter-spacing: -.035em;
 }
 .rearrange {
@@ -25,7 +26,7 @@
   min-height: 44px;
   border: 0;
   padding: 8px 0;
-  font: 14px/1.4 var(--font-typewriter), serif;
+  font: 700 14px/1.4 var(--font-sign), sans-serif;
   color: var(--muted);
   transition: color 180ms ease-out;
 }
@@ -41,8 +42,9 @@
 .board {
   position: relative;
   width: 100%;
+  max-width: 1040px;
   height: 550px;
-  margin-top: 40px;
+  margin: 40px auto 0;
   isolation: isolate;
 }
 .backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -55,7 +57,7 @@
 .sagePaper {
   left: 14%; top: 8%; width: 76%; height: 81%;
   rotate: 3deg; background: var(--green);
-  box-shadow: 2px 8px 18px #352c2320;
+  box-shadow: var(--paper-shadow);
 }
 .sagePaper::after { content: ""; position: absolute; inset: 16px; border: 1px solid #65785c35; }
 .gridPaper {
@@ -110,9 +112,9 @@
   .board { height: 490px; }
 }
 @media (max-width: 700px) {
-  .content { width: 90%; margin-top: 38px; padding-bottom: 35px; }
+  .content { margin-top: 38px; padding-bottom: 35px; }
   .heading { gap: 16px; }
-  .heading h1 { font-size: 36px; }
+  .heading h1 { font-size: var(--section-type); }
   .rearrange { font-size: 12px; gap: 7px; }
   .board { height: 560px; margin-top: 35px; }
   .underleaf { left: 5%; top: 7%; width: 90%; height: 84%; }
@@ -139,4 +141,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .rearrange { transition: none; }
+}
+
+@media (max-width: 380px) {
+  .rearrange { justify-content: center; min-width: 44px; }
+  .rearrange > span { display: none; }
 }
