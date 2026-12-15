@@ -128,6 +128,7 @@ function ProjectDialog({
     <dialog
       ref={ref}
       className="project-dialog"
+      data-lenis-prevent
       aria-labelledby="project-title"
       onCancel={close}
       onClick={(e) => {
