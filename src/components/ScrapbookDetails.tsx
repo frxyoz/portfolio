@@ -74,3 +74,31 @@ export function PaperFlower({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+export function CollectionTicket({ count, years }: { count: number; years: string }) {
+  return (
+    <div className="collection-ticket" aria-hidden="true">
+      <div><span>PROJECT COLLECTION</span><strong>{years}</strong></div>
+      <span className="collection-ticket-stub">{String(count).padStart(2, "0")}<small>PROJECTS</small></span>
+    </div>
+  );
+}
+
+export function StudyTag() {
+  return (
+    <div className="study-tag" aria-hidden="true">
+      <span className="tag-eyelet" />
+      <div className="study-tag-print">
+        <span>CORNELL UNIVERSITY</span>
+        <strong>Computer<br />Science</strong>
+        <span className="tag-name">Olric Zeng</span>
+      </div>
+      <svg className="tag-postmark" viewBox="0 0 92 92" fill="none">
+        <circle cx="46" cy="46" r="40" stroke="currentColor" strokeWidth="2" />
+        <circle cx="46" cy="46" r="34" stroke="currentColor" strokeDasharray="2 3" />
+        <path d="m46 20 6 17 18 1-14 11 4 18-14-10-14 10 4-18-14-11 18-1Z" fill="currentColor" />
+        <path d="M2 71h88M0 77h92" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    </div>
+  );
+}

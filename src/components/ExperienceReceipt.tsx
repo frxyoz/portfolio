@@ -30,41 +30,43 @@ export default function ExperienceReceipt() {
   return (
     <div className="receipt-machine">
       <div className="receipt-slot" aria-hidden="true" />
-      <article className="experience-receipt" aria-labelledby="receipt-heading">
-        <header className="receipt-header">
-          <h3 id="receipt-heading">OLRIC ZENG</h3>
-          <p>EXPERIENCE & EDUCATION</p>
-          <a href="https://olriczeng.com">olriczeng.com</a>
-          <div className="receipt-star-row" aria-hidden="true">
-            {["pink", "blue", "yellow", "green", "pink"].map((color, i) => (
-              <Star key={i} className={`star-${color}`} />
+      <div className="receipt-feed">
+        <article className="experience-receipt" aria-labelledby="receipt-heading">
+          <header className="receipt-header">
+            <h3 id="receipt-heading">OLRIC ZENG</h3>
+            <p>EXPERIENCE & EDUCATION</p>
+            <a href="https://olriczeng.com">olriczeng.com</a>
+            <div className="receipt-star-row" aria-hidden="true">
+              {["pink", "blue", "yellow", "green", "pink"].map((color, i) => (
+                <Star key={i} className={`star-${color}`} />
+              ))}
+            </div>
+          </header>
+          <div className="receipt-divider" aria-hidden="true" />
+          <ol className="receipt-items">
+            {profile.timeline.map((entry) => (
+              <li key={entry.org}>
+                <div className="receipt-item-line">
+                  <a href={entry.orgUrl} target="_blank" rel="noreferrer">
+                    {entry.org} <span aria-hidden="true">↗</span>
+                  </a>
+                  <span className="receipt-leader" aria-hidden="true" />
+                  <span className="receipt-period">{entry.period}</span>
+                </div>
+                <p>{entry.title}</p>
+              </li>
             ))}
+          </ol>
+          <div className="receipt-total">
+            <span>ENTRIES</span>
+            <strong>{String(profile.timeline.length).padStart(2, "0")}</strong>
           </div>
-        </header>
-        <div className="receipt-divider" aria-hidden="true" />
-        <ol className="receipt-items">
-          {profile.timeline.map((entry) => (
-            <li key={entry.org}>
-              <div className="receipt-item-line">
-                <a href={entry.orgUrl} target="_blank" rel="noreferrer">
-                  {entry.org} <span aria-hidden="true">↗</span>
-                </a>
-                <span className="receipt-leader" aria-hidden="true" />
-                <span className="receipt-period">{entry.period}</span>
-              </div>
-              <p>{entry.title}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="receipt-total">
-          <span>ENTRIES</span>
-          <strong>{String(profile.timeline.length).padStart(2, "0")}</strong>
-        </div>
-        <ReceiptBarcode />
-        <a className="receipt-email" href="mailto:olriczeng@gmail.com">
-          olriczeng@gmail.com
-        </a>
-      </article>
+          <ReceiptBarcode />
+          <a className="receipt-email" href="mailto:olriczeng@gmail.com">
+            olriczeng@gmail.com
+          </a>
+        </article>
+      </div>
     </div>
   );
 }

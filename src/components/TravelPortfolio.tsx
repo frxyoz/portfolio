@@ -11,14 +11,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { interests } from "@/data/interests";
 import type { Project } from "@/types";
 import TravelSignature from "./TravelSignature";
 import StarStory from "./StarStory";
 import SignatureOutro from "./SignatureOutro";
 import { Star } from "./Star";
 import ExperienceReceipt from "./ExperienceReceipt";
-import { ClothButton, PaperFlower } from "./ScrapbookDetails";
+import { ClothButton, CollectionTicket, PaperFlower, StudyTag } from "./ScrapbookDetails";
+
+const collectionYears = [...new Set(projects.map((project) => project.year))].sort();
+const collectionPeriod = collectionYears
+  .filter((_, index) => index === 0 || index === collectionYears.length - 1)
+  .join("—");
 
 function StarBorder() {
   return (
@@ -75,7 +79,7 @@ const discoveries = [
     title: "Off the clock",
     color: "pink",
     text: "Soccer since I was six, Spurs since 2019, piano, Pokémon, and a love of noodles. A few things you’ll find me doing away from the keyboard.",
-    link: "#interests",
+    link: "/interests",
     action: "Interests",
   },
 ];
@@ -90,10 +94,14 @@ function ProjectDialog({
   navigate: (direction: number) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const dialog = ref.current;
-    if (project) dialog?.showModal();
-    else dialog?.close();
+    if (project && dialog) {
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollTop = 0;
+      headingRef.current?.focus({ preventScroll: true });
+    } else dialog?.close();
   }, [project]);
   useEffect(() => {
     if (!project) return;
@@ -133,7 +141,7 @@ function ProjectDialog({
               Close <span aria-hidden="true">×</span>
             </button>
           </div>
-          <h2 id="project-title">{project.name}</h2>
+          <h2 ref={headingRef} id="project-title" tabIndex={-1}>{project.name}</h2>
           <p className="project-subtitle">{project.subtitle}</p>
           {project.award && (
             <p className="award">
@@ -306,6 +314,22 @@ function ContactPostcard() {
 }
 
 export default function TravelPortfolio() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-onscreen", entry.isIntersecting);
+        if (entry.isIntersecting) entry.target.classList.add("has-arrived");
+      });
+    }, { threshold: 0.12 });
+    root.querySelectorAll(".id-section, .project-entry, .receipt-machine, .contact-postcard, .contact-heading").forEach((element) => {
+      element.classList.add("motion-ready");
+      observer.observe(element);
+    });
+    return () => observer.disconnect();
+  }, []);
   const [discovery, setDiscovery] = useState<{
     index: number;
     anchor: HTMLButtonElement;
@@ -356,7 +380,7 @@ export default function TravelPortfolio() {
     };
   }, [discovery]);
   return (
-    <>
+    <div ref={pageRef} className="travel-portfolio">
       <header className="travel-nav">
         <a className="wordmark" href="#home" aria-label="Olric Zeng home">
           oz
@@ -365,6 +389,7 @@ export default function TravelPortfolio() {
         <nav aria-label="Main navigation">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
+          <Link href="/interests">Interests</Link>
           <a href="#contact">Say hello ↗</a>
         </nav>
         <a
@@ -406,6 +431,10 @@ export default function TravelPortfolio() {
                       "--y": `${y}%`,
                       "--size": `${size}px`,
                       "--delay": `${index * -1.7}s`,
+                      "--drift-duration": `${6 + (index % 4) * 0.8}s`,
+                      "--pop-delay": `${index * 35}ms`,
+                      "--launch-x": `${(50 - x) * 0.75}vw`,
+                      "--launch-y": `${(50 - y) * 0.6}svh`,
                       "--tilt": `${index % 2 === 0 ? -15 : 17}deg`,
                     } as CSSProperties
                   }
@@ -521,12 +550,18 @@ export default function TravelPortfolio() {
           className="projects-section content-section"
           aria-labelledby="projects-heading"
         >
+          <div className="collection-stars" aria-hidden="true">
+            <Star className="collection-star-blue" />
+            <Star className="collection-star-pink" />
+            <Star className="collection-star-yellow" />
+          </div>
           <div className="section-heading">
             <div>
               <h2 id="projects-heading">
                 THINGS I’VE MADE<span className="heading-period">.</span>
               </h2>
             </div>
+            <CollectionTicket count={projects.length} years={collectionPeriod} />
           </div>
           <div className="project-collection">
             {projects.map((project, i) => (
@@ -534,42 +569,55 @@ export default function TravelPortfolio() {
                 className={`project-entry project-entry-${i}`}
                 key={project.id}
               >
-                <div
-                  className={`project-art art-${project.id}`}
-                  aria-hidden="true"
-                >
-                  {project.mockImage ? (
-                    <Image
-                      src={project.mockImage}
-                      alt=""
-                      width={project.mockSize?.[0] ?? 1200}
-                      height={project.mockSize?.[1] ?? 700}
-                      sizes="(max-width: 700px) 80vw, 360px"
+                <div className="project-snapshot">
+                  {project.href ? (
+                    <Link
+                      className="snapshot-open"
+                      href={project.href}
+                      aria-label={`Read ${project.name} field notes`}
                     />
                   ) : (
-                    <div className="minddo-art">
-                      <Star />
-                      <span>
-                        an idea in.
-                        <br />a showcase out.
-                      </span>
-                      <div className="pipeline-dots">
-                        <i />
-                        <i />
-                        <i />
-                      </div>
-                    </div>
-                  )}
-                  {i % 2 === 0 && (
-                    <ClothButton
-                      className={`project-cloth-button button-color-${i}`}
+                    <button
+                      className="snapshot-open"
+                      onClick={() => openProject(project)}
+                      aria-label={`Take a closer look at ${project.name}`}
                     />
                   )}
-                  <span className="project-ticket">{project.year}</span>
+                  <div className={`project-art art-${project.id}`} aria-hidden="true">
+                    {project.mockImage ? (
+                      <Image
+                        src={project.mockImage}
+                        alt=""
+                        width={project.mockSize?.[0] ?? 1200}
+                        height={project.mockSize?.[1] ?? 700}
+                        sizes="(max-width: 700px) 80vw, 360px"
+                      />
+                    ) : (
+                      <div className="minddo-art">
+                        <Star />
+                        <span>
+                          an idea in.
+                          <br />a showcase out.
+                        </span>
+                        <div className="pipeline-dots">
+                          <i />
+                          <i />
+                          <i />
+                        </div>
+                      </div>
+                    )}
+                    {i % 2 === 0 && (
+                      <ClothButton
+                        className={`project-cloth-button button-color-${i}`}
+                      />
+                    )}
+                    {i % 2 === 1 && <span className="snapshot-tape" />}
+                    <span className="project-ticket">{project.year}</span>
+                  </div>
                 </div>
                 <div className="project-entry-copy">
-                  <span className="project-category">{project.subtitle}</span>
                   <h3>{project.name}</h3>
+                  <p className="project-category">{project.subtitle}</p>
                   <p>{project.desc}</p>
                   {project.award && (
                     <p className="award">
@@ -620,50 +668,10 @@ export default function TravelPortfolio() {
             >
               Résumé ↗
             </a>
+            <StudyTag />
             <PaperFlower className="about-flower" />
           </div>
           <ExperienceReceipt />
-        </section>
-        <section
-          id="interests"
-          className="interests-section content-section"
-          aria-labelledby="interests-heading"
-        >
-          <div className="section-heading">
-            <div>
-              <h2 id="interests-heading">
-                OFF THE CLOCK<span className="heading-period">.</span>
-              </h2>
-            </div>
-          </div>
-          <div className="interest-notes">
-            {interests.map((interest, index) => (
-              <details key={interest.name} className="interest-note">
-                <summary>
-                  <Star
-                    className={`star-${["blue", "pink", "yellow", "green"][index]}`}
-                  />
-                  <span>{interest.name}</span>
-                  <span className="interest-toggle" aria-hidden="true">
-                    +
-                  </span>
-                </summary>
-                <div className="interest-content">
-                  {interest.notes.map((note) => (
-                    <div key={note.title}>
-                      <h3>{note.title}</h3>
-                      <p>{note.text}</p>
-                      {"href" in note && (
-                        <a href={note.href} target="_blank" rel="noreferrer">
-                          {note.label} ↗
-                        </a>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </details>
-            ))}
-          </div>
         </section>
         <section
           id="contact"
@@ -684,6 +692,6 @@ export default function TravelPortfolio() {
         close={() => setSelected(null)}
         navigate={navigate}
       />
-    </>
+    </div>
   );
 }
