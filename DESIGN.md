@@ -71,7 +71,7 @@ A personal scrapbook of receipts, travel documents, postcards, stitched buttons,
 
 ## Typography
 
-Self-hosted Archivo: headings, body, navigation, actions, and form labels. Special Elite: printed artifact titles and document details. Share Tech Mono: receipt text. Main section titles use a shared 32–48px scale; secondary chapter headings use 27–34px; project titles use 26–32px. Source: `src/app/layout.tsx`.
+Self-hosted Archivo: headings, body, navigation, actions, and form labels. Special Elite: printed artifact titles and document details. Share Tech Mono: receipt text. Main section titles use a shared 32–48px scale; secondary chapter headings use 27–34px; project titles use 26–32px. Browser faces use losslessly compressed WOFF2; the receipt face is scoped to Experience. Font configuration: `src/app/layout.tsx`, `src/components/ExperienceSection.tsx`.
 
 ## Layout
 

@@ -3,11 +3,18 @@
 import { useState } from "react";
 import "./experience.css";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import localFont from "next/font/local";
+import { AnimatePresence, m } from "framer-motion";
 import { profile } from "@/data/profile";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import ExperienceReceipt from "./ExperienceReceipt";
 import { PaperFlower, StudyTag } from "./ScrapbookDetails";
+
+const receiptFont = localFont({
+  src: "../app/fonts/ShareTechMono-Regular.woff2",
+  variable: "--font-receipt",
+  display: "swap",
+});
 
 export default function ExperienceSection() {
   const [active, setActive] = useState<number | null>(null);
@@ -17,7 +24,7 @@ export default function ExperienceSection() {
   return (
     <section
       id="about"
-      className="about-section content-section"
+      className={`about-section content-section ${receiptFont.variable}`}
       aria-labelledby="about-heading"
       onPointerLeave={(event) => {
         if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) setActive(null);
@@ -32,7 +39,7 @@ export default function ExperienceSection() {
       <div className="experience-left">
         <h2 id="about-heading">EXPERIENCE<span className="heading-period">.</span></h2>
         <div className="experience-preview-stage" id="experience-preview" aria-live="polite" aria-atomic="true">
-          <motion.div
+          <m.div
             className="experience-preview-layer"
             initial={false}
             animate={{ opacity: entry ? 0 : 1 }}
@@ -45,10 +52,10 @@ export default function ExperienceSection() {
               <StudyTag />
               <PaperFlower className="about-flower" />
             </div>
-          </motion.div>
+          </m.div>
           <AnimatePresence initial={false}>
             {entry && (
-            <motion.div
+            <m.div
               className="experience-preview-layer"
               key={entry?.org ?? "introduction"}
               initial={{ opacity: 0, y: reduced ? 0 : 8 }}
@@ -60,7 +67,7 @@ export default function ExperienceSection() {
                   {[0, 1, 2].map((index) => {
                     const photo = entry.photos?.[index];
                     return (
-                      <motion.figure
+                      <m.figure
                         className={`experience-photo experience-photo-${index}`}
                         key={index}
                         initial={{ opacity: 0, y: reduced ? 0 : 14 }}
@@ -77,11 +84,11 @@ export default function ExperienceSection() {
                           )}
                         </div>
                         <figcaption>{index === 0 ? entry.org : index === 1 ? entry.period : entry.title}</figcaption>
-                      </motion.figure>
+                      </m.figure>
                     );
                   })}
                 </div>
-            </motion.div>
+            </m.div>
             )}
           </AnimatePresence>
         </div>

@@ -102,7 +102,7 @@ The current visual identity is Paper Trails: a personal scrapbook with a filled 
 cream paper, pastel stars, an experience receipt, cloth buttons, and cut-paper flowers.
 Gently moving hero stars reveal information on click. The user requires an independent
 identity without artist, album, or borrowed slogan references.
-The implemented visual system is recorded in `docs/THEME.md` and `src/design/tokens.ts`.
+The implemented visual system is recorded in `DESIGN.md` and `src/design/tokens.ts`.
 The signature artwork and factual-content commitments remain binding.
 
 **Voice.** First person, plain, specific. Measured claims with the caveats attached — the case

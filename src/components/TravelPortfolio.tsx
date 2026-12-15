@@ -9,6 +9,7 @@ import {
 } from "react";
 import { usePaperMotion } from "@/hooks/usePaperMotion";
 import Image from "next/image";
+import { LazyMotion, domAnimation } from "framer-motion";
 import Link from "next/link";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
@@ -384,6 +385,7 @@ export default function TravelPortfolio() {
     };
   }, [discovery]);
   return (
+    <LazyMotion features={domAnimation} strict>
     <div ref={pageRef} className="travel-portfolio">
       <TravelNav />
       <main id="main">
@@ -654,5 +656,6 @@ export default function TravelPortfolio() {
         navigate={navigate}
       />
     </div>
+    </LazyMotion>
   );
 }

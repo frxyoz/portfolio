@@ -3,6 +3,7 @@
 import { useLayoutEffect, type RefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { onSmoothScroll } from "@/lib/scroll-sync";
 
 /** Paper settles, stamps press, and the experience sheet feeds through its slot. */
 export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
@@ -10,6 +11,7 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
     const root = ref.current;
     if (!root) return;
     gsap.registerPlugin(ScrollTrigger);
+    const unsubscribe = onSmoothScroll(ScrollTrigger.update);
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const select = gsap.utils.selector(root);
@@ -85,7 +87,10 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
       });
     };
     root.addEventListener("focusin", revealFocus);
+    const refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => {
+      cancelAnimationFrame(refreshFrame);
+      unsubscribe();
       root.removeEventListener("focusin", revealFocus);
       media.revert();
     };

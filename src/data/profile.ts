@@ -6,7 +6,6 @@ export const profile: ProfileData = {
     education: {
         institution: 'Cornell University',
         degree: 'Bachelor of Science in Computer Science',
-        expectedGraduation: 'May 2028',
         coursework: [
             { code: 'CS 2110', name: 'Data Structures and OOP' },
             { code: 'CS 1998', name: 'Backend Development' },

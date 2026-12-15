@@ -8,22 +8,16 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const archivo = localFont({
   src: [
-    { path: "./fonts/Archivo-Regular.ttf", weight: "400" },
-    { path: "./fonts/Archivo-Bold.ttf", weight: "700" },
-    { path: "./fonts/Archivo-ExtraBold.ttf", weight: "800" },
+    { path: "./fonts/Archivo-Regular.woff2", weight: "400" },
+    { path: "./fonts/Archivo-Bold.woff2", weight: "700" },
+    { path: "./fonts/Archivo-ExtraBold.woff2", weight: "800" },
   ],
   variable: "--font-sign",
   display: "swap",
 });
 const typewriter = localFont({
-  src: "./fonts/SpecialElite-Regular.ttf",
+  src: "./fonts/SpecialElite-Regular.woff2",
   variable: "--font-typewriter",
-  display: "swap",
-});
-
-const receipt = localFont({
-  src: "./fonts/ShareTechMono-Regular.ttf",
-  variable: "--font-receipt",
   display: "swap",
 });
 
@@ -56,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${typewriter.variable} ${receipt.variable}`}
+      className={`${archivo.variable} ${typewriter.variable}`}
     >
       <body>
         <a className="skip-link" href="#main">

@@ -4,14 +4,13 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { updateScrollAnimations } from "@/lib/scroll-sync";
 
 /** One scroll clock for Lenis and scroll-triggered motion, across all routes. */
 export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const lenis = new Lenis({
@@ -22,7 +21,7 @@ export default function SmoothScroll() {
         prevent: (node) => node.matches("dialog, [data-lenis-prevent], .scroll-region"),
       });
       const tick = (seconds: number) => lenis.raf(seconds * 1000);
-      lenis.on("scroll", ScrollTrigger.update);
+      lenis.on("scroll", updateScrollAnimations);
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
 
@@ -38,13 +37,12 @@ export default function SmoothScroll() {
       const dialogObserver = new MutationObserver(syncLock);
       dialogObserver.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
       syncLock();
-      ScrollTrigger.refresh();
 
       return () => {
         observer.disconnect();
         dialogObserver.disconnect();
         gsap.ticker.remove(tick);
-        lenis.off("scroll", ScrollTrigger.update);
+        lenis.off("scroll", updateScrollAnimations);
         lenis.destroy();
       };
     });

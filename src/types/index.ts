@@ -50,7 +50,6 @@ export interface ProfileData {
     education: {
         institution: string;
         degree: string;
-        expectedGraduation: string;
         coursework: { code: string; name: string }[];
     };
     skills: { category: string; items: string[] }[];

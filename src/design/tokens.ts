@@ -38,7 +38,5 @@ export const TYPE = {
   META: "0.82rem",
   COPY: "0.9rem",
   BODY: "1.0rem",
-  LEDE: "1.14rem",
   TITLE: "1.32rem",
-  SUBHEAD: "1.5rem",
 } as const;

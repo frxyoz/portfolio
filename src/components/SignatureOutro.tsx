@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import {
-    motion,
+    m,
     useScroll,
     useTransform,
     useMotionValueEvent,
@@ -26,7 +26,7 @@ function SignatureStroke({
     const pathLength = useTransform(progress, [start, end], [0, 1]);
     const opacity = useTransform(progress, [start, start + 0.015], [0, 1]);
     return (
-        <motion.path
+        <m.path
             d={d}
             fill="none"
             stroke="currentColor"
@@ -111,11 +111,11 @@ export default function SignatureOutro() {
             tabIndex={0}
             aria-label="Closing signature and links"
         >
-            <motion.div
+            <m.div
                 className="outro-stage"
                 style={{ backgroundColor: reduced ? "#c9bfdc" : backgroundColor }}
             >
-                <motion.svg
+                <m.svg
                     className="outro-signature"
                     viewBox="0 65 842 465"
                     role="img"
@@ -137,15 +137,15 @@ export default function SignatureOutro() {
                                     progress={scrollYProgress}
                                 />
                             ))}
-                            <motion.path
+                            <m.path
                                 d={signaturePath}
                                 fill="currentColor"
                                 style={{ opacity: fillOpacity }}
                             />
                         </>
                     )}
-                </motion.svg>
-                <motion.footer
+                </m.svg>
+                <m.footer
                     className="outro-content"
                     style={{
                         opacity: reduced ? 1 : outroOpacity,
@@ -169,8 +169,8 @@ export default function SignatureOutro() {
                         ))}
                     </nav>
                     <p>Olric Zeng · {new Date().getFullYear()}</p>
-                </motion.footer>
-            </motion.div>
+                </m.footer>
+            </m.div>
         </section>
     );
 }
