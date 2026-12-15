@@ -1929,43 +1929,12 @@ html {
 /* Clip departing snapshots without creating a scroll container for the sticky outro. */
 .travel-portfolio { overflow-x: clip; }
 
-/* The stars arrive first; the license lands in the space they leave. */
-@keyframes star-pop {
-  0% { opacity: 0; transform: translate(var(--launch-x), var(--launch-y)) scale(0) rotate(-50deg); }
-  65% { opacity: 1; transform: translate(0, 0) scale(1.16) rotate(7deg); }
-  100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0); }
-}
-@keyframes license-land {
-  0% { opacity: 0; transform: translateY(90px) scale(.72) rotate(7deg); }
-  65% { opacity: 1; transform: translateY(-9px) scale(1.025) rotate(-2deg); }
-  100% { opacity: 1; transform: translateY(0) scale(1) rotate(-1deg); }
-}
-@keyframes stamp-press {
-  from { opacity: 0; transform: scale(1.65) rotate(-22deg); }
-  to { opacity: 1; transform: scale(1) rotate(-15deg); }
-}
-.hero-stars .discovery-star {
-  animation: star-pop 650ms var(--ease-out) var(--pop-delay) both;
-}
-.travel-id {
-  animation: license-land 850ms var(--ease-out) 750ms both;
-}
-.rubber-stamp { animation: stamp-press 350ms var(--ease-out) 1450ms both; }
+/* GSAP owns paper entrances; CSS owns interaction feedback. */
 .id-section.motion-ready:not(.is-onscreen) .discovery-star > svg {
   animation-play-state: paused;
 }
 .travel-nav a > svg { transition: rotate 350ms var(--ease-out); }
 .travel-nav a:hover > svg { rotate: 35deg; }
-.project-art {
-  transition: transform 700ms var(--ease-out), opacity 650ms var(--ease-out);
-}
-.project-entry.motion-ready:not(.has-arrived) .project-art {
-  opacity: 0;
-  transform: translateX(-45px) rotate(-7deg) scale(.94);
-}
-.project-entry:nth-child(even).motion-ready:not(.has-arrived) .project-art {
-  transform: translateX(45px) rotate(7deg) scale(.94);
-}
 .project-entry .project-art > img { transition: scale 500ms var(--ease-out); }
 .project-entry:has(.project-open:hover) .project-art > img { scale: 1.04; }
 .project-open > span { display: inline-block; transition: translate 220ms var(--ease-out); }
@@ -1977,27 +1946,6 @@ html {
 .experience-receipt {
   translate: 0 0;
 }
-.receipt-machine.has-arrived .experience-receipt {
-  transition: translate 4800ms linear(0, .22 22%, .22 26%, .56 57%, .56 61%, 1);
-}
-.receipt-machine.motion-ready:not(.has-arrived) .experience-receipt {
-  translate: 0 calc(-100% - 16px);
-}
-.about-flower { transition: rotate 800ms var(--ease-out); }
-.about-section:has(.receipt-machine.has-arrived) .about-flower { rotate: 45deg; }
-.contact-postcard {
-  transition: transform 850ms var(--ease-out), opacity 600ms var(--ease-out);
-}
-.contact-postcard.motion-ready:not(.has-arrived) {
-  opacity: 0;
-  transform: translateY(50px) rotate(5deg);
-}
-@keyframes contact-star-pop {
-  from { transform: scale(.2) rotate(-65deg); }
-  to { transform: scale(1) rotate(0); }
-}
-.contact-heading.has-arrived > svg { animation: contact-star-pop 700ms var(--ease-out) both; }
-.contact-heading.has-arrived > svg:last-child { animation-delay: 140ms; }
 .postage-stamp > svg { transition: rotate 500ms var(--ease-out); }
 .contact-postcard:focus-within .postage-stamp > svg,
 .contact-postcard:hover .postage-stamp > svg { rotate: 25deg; }
@@ -2008,11 +1956,6 @@ html {
 @media (max-width: 360px) {
   .travel-nav { flex-wrap: wrap; padding-block: 12px; gap: 0; }
   .travel-nav nav { width: 100%; justify-content: space-between; gap: 8px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .project-entry.motion-ready:not(.has-arrived) .project-art,
-  .contact-postcard.motion-ready:not(.has-arrived) { opacity: 1; transform: none; }
-  .receipt-machine.motion-ready:not(.has-arrived) .experience-receipt { translate: none; }
 }
 
 

@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type FormEvent,
 } from "react";
+import { usePaperMotion } from "@/hooks/usePaperMotion";
 import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/data/profile";
@@ -317,16 +318,16 @@ function ContactPostcard() {
 
 export default function TravelPortfolio() {
   const pageRef = useRef<HTMLDivElement>(null);
+  usePaperMotion(pageRef);
   useEffect(() => {
     const root = pageRef.current;
     if (!root) return;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         entry.target.classList.toggle("is-onscreen", entry.isIntersecting);
-        if (entry.isIntersecting) entry.target.classList.add("has-arrived");
       });
     }, { threshold: 0.12 });
-    root.querySelectorAll(".id-section, .project-entry, .receipt-machine, .contact-postcard, .contact-heading").forEach((element) => {
+    root.querySelectorAll(".id-section").forEach((element) => {
       element.classList.add("motion-ready");
       observer.observe(element);
     });
