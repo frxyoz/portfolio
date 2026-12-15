@@ -5,7 +5,9 @@ colors:
   paper: "#faf3df"
   card-stock: "#f1e7ca"
   receipt-paper: "#fffdf5"
-  outro: "#100e0d"
+  outro: "#c9bfdc"
+  plum-ink: "#493751"
+  muted-plum: "#604c68"
   ink: "#352c23"
   muted-ink: "#71634e"
   cloth-brown: "#76533e"
@@ -82,11 +84,11 @@ An 820px license anchors twelve interactive hero stars. Main container: 1240px. 
 
 ## Elevation & Depth
 
-Paper grain, subtle folds, soft offset shadows, slight rotation. Only hero stars move continuously. Scroll traces the ending signature, then fades to a dark outro. Reduced motion shows a static ending.
+Paper grain, subtle folds, soft offset shadows, slight rotation. Stars pop outward before the license lands and its stamp presses into place. Only visible hero stars move continuously. Project snapshots slide into place once, the straight, centered receipt feeds its full length through a fixed printer aperture over 4.8 seconds with two short pauses, and the contact postcard settles onto the page. Scroll traces the ending signature, then fades to a dusty lavender outro with plum ink. Reduced motion skips spatial entrances and shows a static ending.
 
 ## Shapes
 
-Rounded license; torn receipt; rectangular snapshots; circular sewn buttons; six-petal flowers.
+Rounded license; torn receipt; rectangular snapshots; circular sewn buttons; six-petal flowers. The license must remain unchanged. Keep added decoration outside the license and portrait. The home page adds a notched pink collection ticket derived from project years and count, two taped snapshots, and a sage study luggage tag with an original star postmark. Cropped pastel stars continue down the project margins. These keepsakes stay decorative and do not cover content or controls.
 
 ## Components
 
@@ -98,3 +100,7 @@ Under `src/components/`: `TravelPortfolio.tsx`, `ExperienceReceipt.tsx`, `Scrapb
 - Do preserve keyboard focus and reduced motion.
 - Do use keepsakes sparingly.
 - Don't add tiny license captions, motivational filler, borrowed branding, or shared selected state between stars.
+
+## Interests preview
+
+At `/interests`, an open photo spread on flat cream with oversized cropped pastel stars. Four unevenly placed image placeholders, small sticker placeholders, plain category names, and factual personal notes. Native disclosures reveal remaining notes in place. No slogans, pinboard, strings, tape, cursor panning, or invented sticker artwork. The preview awaits personal images and stickers.

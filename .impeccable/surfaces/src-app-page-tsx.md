@@ -12,13 +12,15 @@ Home page `/`. Mode: Experience. Serve recruiters skimming the work and engineer
 Paper Trails, pinned by the user's supplied references: compact filled travel license, moving pastel stars revealing stories, white experience receipt, stitched brown buttons, cut-paper flowers, travel snapshots, contact postcard. Use `DESIGN.md` for tokens and shared rules. Preserve factual data and original signature artwork. No artist or album naming and no borrowed slogans.
 
 ## Hero
-An 820px license with portrait, heading, three handwritten fields, a factual specialties line, stamp, and static signature. No tiny captions or serial numbers. Twelve background stars open five notes. Track the exact star index and anchor, so repeated content never selects several stars. Notes appear beside the clicked star with viewport clamping. Escape and Close restore focus; outside-click dismisses. Respect reduced motion.
+
+The user explicitly requires the license to remain unchanged. Do not add stickers, paperclips, or other decoration to the license or portrait.
+An 820px license with portrait, heading, three handwritten fields, a factual specialties line, stamp, and static signature. Pastel stars pop outward first, then the license lands and its stamp presses into place. No tiny captions or serial numbers. Twelve background stars open five notes. Track the exact star index and anchor, so repeated content never selects several stars. Notes appear beside the clicked star with viewport clamping. Escape and Close restore focus; outside-click dismisses. Respect reduced motion.
 
 ## Experience
 The section at `#about` contains introductory copy and `ExperienceReceipt`. Read all four dated entries from `profile.timeline`; retain organization links. Receipt includes dark brown printer slot, pale paper, dotted leaders, derived total, decorative barcode, email, and torn edge. Stack on mobile.
 
 ## Remaining surfaces
-Project snapshots open a native dialog except MindDo, which links to its case study. Original interests are in expandable notes. Contact retains configured Formspree delivery with email fallback. Maintain keyboard focus and modal navigation. Keep stitched buttons and flowers sparse.
+Project snapshots open a native dialog except MindDo, which links to its case study. Interests live at `/interests`, a separate photo spread with image and sticker placeholders linked from navigation and the Off the clock star. Contact retains configured Formspree delivery with email fallback. Maintain keyboard focus and modal navigation. Keep stitched buttons and flowers sparse.
 
 ## Ending and copy
-Remove auxiliary slogans and explanatory captions. Keep headings, facts, and functional feedback. After Contact, a 280svh scroll section pins a stage, transitions cream to near-black, slowly traces the original four signature paths, and crossfades to a simple greeting, social links, and author credit. The hero signature is static. Hidden outro links stay inert. Reduced motion skips the extended scroll and shows a static signature with the outro.
+Remove auxiliary slogans and explanatory captions. Keep headings, facts, and functional feedback. After Contact, a 280svh scroll section pins a stage, transitions cream to dusty lavender (#c9bfdc) with plum ink (#493751), slowly traces the original four signature paths, and crossfades to a simple greeting, social links, and author credit. The hero signature is static. Hidden outro links stay inert. Reduced motion skips the extended scroll and shows a static signature with the outro.
