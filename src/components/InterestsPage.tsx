@@ -8,6 +8,8 @@ import { interests } from "@/data/interests";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import TravelNav from "./TravelNav";
 import StarStory from "./StarStory";
+import { Star } from "./Star";
+import { ClothButton } from "./ScrapbookDetails";
 import styles from "./InterestsPage.module.css";
 
 const scraps = [
@@ -36,11 +38,15 @@ export default function InterestsPage() {
     gsap.registerPlugin(Flip);
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(board.current!.querySelectorAll('[data-scrap]'), {
-        y: 18, rotation: -3, opacity: 0, duration: 0.7,
-        stagger: { amount: 0.2 }, ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
+      gsap.timeline({ defaults: { ease: "power3.out" } })
+        .from(board.current!.querySelectorAll('[data-backing]'), {
+          y: 12, rotation: -3, opacity: 0, duration: 0.6,
+          stagger: 0.045, clearProps: "transform,opacity",
+        })
+        .from(board.current!.querySelectorAll('[data-scrap]'), {
+          y: 24, rotation: -5, opacity: 0, scale: 0.94, duration: 0.7,
+          stagger: { amount: 0.2 }, clearProps: "transform,opacity",
+        }, 0.18);
     }, board);
     return () => media.revert();
   }, []);
@@ -67,9 +73,20 @@ export default function InterestsPage() {
   useEffect(() => {
     const element = board.current;
     return () => {
-      if (element) Flip.killFlipsOf(element.querySelectorAll('[data-scrap]'));
+      if (element) {
+        Flip.killFlipsOf(element.querySelectorAll('[data-scrap]'));
+        gsap.killTweensOf(element.querySelectorAll('[data-sticker] > span'));
+      }
     };
   }, []);
+
+
+  useEffect(() => {
+    if (!reduced || !board.current) return;
+    const artwork = board.current.querySelectorAll('[data-sticker] > span');
+    gsap.killTweensOf(artwork);
+    gsap.set(artwork, { clearProps: "transform" });
+  }, [reduced]);
 
   function rearrange() {
     const elements = board.current!.querySelectorAll('[data-scrap]');
@@ -82,7 +99,19 @@ export default function InterestsPage() {
       setSelection(null);
       setSlots(previous => previous.map(slot => (slot + step) % scraps.length));
     });
-    if (before) Flip.from(before, { duration: 0.7, ease: "power3.out", scale: true });
+    if (before) Flip.from(before, {
+      duration: 0.75, ease: "power3.out", scale: true,
+      stagger: { amount: 0.08, from: "center" },
+    });
+  }
+
+  function lift(button: HTMLButtonElement, raised: boolean) {
+    gsap.to(button.firstElementChild, {
+      y: raised && !reduced ? -7 : 0,
+      scale: raised && !reduced ? 1.06 : 1,
+      rotation: raised && !reduced ? 3 : 0,
+      duration: reduced ? 0 : 0.35, ease: "power3.out", overwrite: true,
+    });
   }
 
   function closeNote() {
@@ -102,6 +131,16 @@ export default function InterestsPage() {
           </button>
         </header>
         <div ref={board} className={styles.board} aria-label="Interest stickers">
+          <div className={styles.backdrop} aria-hidden="true">
+            <div className={styles.underleaf} data-backing />
+            <div className={styles.sagePaper} data-backing />
+            <div className={styles.gridPaper} data-backing />
+            <div className={styles.rosePaper} data-backing />
+            <div className={styles.cornerButton} data-backing><ClothButton /></div>
+            <div className={styles.blueStar} data-backing><Star /></div>
+            <div className={styles.pinkStar} data-backing><Star /></div>
+            <div className={styles.yellowStar} data-backing><Star /></div>
+          </div>
           {scraps.map((scrap, index) => (
             <div
               key={scrap.id}
@@ -114,6 +153,10 @@ export default function InterestsPage() {
                 type="button"
                 data-sticker
                 aria-label={`Read about ${scrap.label}`}
+                onPointerEnter={(event) => { if (event.pointerType === "mouse") lift(event.currentTarget, true); }}
+                onPointerLeave={(event) => lift(event.currentTarget, false)}
+                onFocus={(event) => lift(event.currentTarget, true)}
+                onBlur={(event) => lift(event.currentTarget, false)}
                 aria-expanded={selection?.index === index}
                 aria-controls={selection?.index === index ? "interest-note" : undefined}
                 onClick={(event) => setSelection(selection?.index === index ? null : { index, anchor: event.currentTarget, keyboard: event.detail === 0 })}

@@ -71,7 +71,7 @@ A personal scrapbook of receipts, travel documents, postcards, stitched buttons,
 
 ## Typography
 
-Self-hosted Archivo: headings and body. Special Elite: printed documents. Source: `src/app/layout.tsx`.
+Self-hosted Archivo: headings and body. Special Elite: printed documents. Share Tech Mono: receipt text. Source: `src/app/layout.tsx`.
 
 ## Layout
 
@@ -98,6 +98,6 @@ Under `src/components/`: `TravelPortfolio.tsx`, `ExperienceReceipt.tsx`, `Scrapb
 
 ## Interests scrapbook
 
-At `/interests`, a compact collection of nine photographic stickers sits on the same cream paper as the home page. `TravelNav` supplies the identical wordmark, navigation, résumé button, and mobile behavior on both pages. A single Archivo heading and no visible sticker captions replace slogans, discovery counters, and oversized lettering. The transparent sprite atlas remains at `public/interests/sticker-atlas.webp`, with its provenance sidecar.
+At `/interests`, nine photographic stickers sit on overlapping sage and cream sheets, a blue grid scrap, and a rose torn-paper scrap. Sparse pastel stars and one cloth button use the same keepsakes as the home page. Shared TravelNav, cream page, brown ink, Archivo heading, and StarStory notes keep the experience within Paper Trails. No visible sticker captions, slogans, discovery counters, or cursive font. Accessible button names identify the objects; their notes retain the existing personal copy and links. The transparent sticker atlas and provenance sidecar live under `public/interests/`.
 
-Clicking a sticker opens the shared `StarStory` paper note with existing personal copy and links. Selection belongs to one exact sticker. Outside-click dismisses; Close and Escape return focus; keyboard activation focuses the note. No per-frame position loop or cursor parallax. Stickers settle once with the home page's GSAP `power3.out` easing over 700ms; Rearrange uses GSAP Flip over 700ms to move between bounded composed slots. Hover affects only the artwork inside a stationary button. Reduced motion skips spatial entrance, rearrangement, and hover effects while retaining the same accessible notes. Desktop stays within one viewport; mobile uses a compact three-column arrangement.
+GSAP sequences the backing papers before the stickers settle, with power3.out easing. GSAP hover/focus lifts only artwork within stationary controls; Flip smoothly rearranges the objects between composed slots. Close and Escape return focus, outside-click dismisses, and keyboard activation focuses the shared paper note. Reduced motion skips spatial entrance, hover, and rearrangement. The composition remains compact on desktop and mobile, with all nine objects accessible by touch and keyboard.
