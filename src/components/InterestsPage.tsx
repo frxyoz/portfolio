@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { interests } from "@/data/interests";
 import styles from "./InterestsPage.module.css";
 
@@ -34,7 +34,48 @@ export default function InterestsPage() {
     }
     setSlots(next);
   }
+  const [activeNote, setActiveNote] = useState<{ anchor: HTMLElement; panel: HTMLElement } | null>(null);
   const [visited, setVisited] = useState<string[]>([]);
+
+
+  useEffect(() => {
+    if (!activeNote) return;
+    const { anchor, panel } = activeNote;
+    let frame = 0;
+    function positionNote() {
+      const rect = anchor.getBoundingClientRect();
+      const width = panel.offsetWidth;
+      const height = panel.offsetHeight;
+      const gutter = 16;
+      const gap = 12;
+      const viewportWidth = document.documentElement.clientWidth;
+      const viewportHeight = window.innerHeight;
+      const clamp = (value: number, maximum: number) => Math.max(gutter, Math.min(value, maximum));
+      let left: number;
+      let top: number;
+
+      if (rect.right + gap + width <= viewportWidth - gutter) {
+        left = rect.right + gap;
+        top = rect.top + (rect.height - height) / 2;
+      } else if (rect.left - gap - width >= gutter) {
+        left = rect.left - gap - width;
+        top = rect.top + (rect.height - height) / 2;
+      } else {
+        left = rect.left + (rect.width - width) / 2;
+        top = rect.bottom + gap + height <= viewportHeight - gutter
+          ? rect.bottom + gap
+          : rect.top - gap - height;
+      }
+      const x = `${clamp(left, viewportWidth - width - gutter)}px`;
+      const y = `${clamp(top, viewportHeight - height - gutter)}px`;
+      if (panel.style.left !== x) panel.style.left = x;
+      if (panel.style.top !== y) panel.style.top = y;
+      // Keep the note attached through hover transforms, shuffle, and scrolling.
+      frame = requestAnimationFrame(positionNote);
+    }
+    positionNote();
+    return () => cancelAnimationFrame(frame);
+  }, [activeNote]);
 
   function move(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "mouse") return;
@@ -70,13 +111,20 @@ export default function InterestsPage() {
           const slot = scraps[slots[index]];
           return (
             <div key={scrap.id} className={`${styles.scrap} ${styles[slot.id]}`} style={{ "--rotation": `${slot.rotation}deg`, "--delay": `${index * 65}ms`, "--direction": index % 2 ? -1 : 1 } as CSSProperties}>
-              <button type="button" className={styles.sticker} popoverTarget={`note-${scrap.id}`} aria-label={`Read about ${scrap.label}`}>
+              <button id={`sticker-${scrap.id}`} type="button" className={styles.sticker} popoverTarget={`note-${scrap.id}`} aria-label={`Read about ${scrap.label}`}>
                 <Cutout cell={scrap.cell} />
                 <span className={styles.openHint} aria-hidden="true">+</span>
               </button>
               <span className={styles.caption}>{scrap.caption}</span>
               <div id={`note-${scrap.id}`} popover="auto" className={styles.note} onToggle={(event) => {
-                if (event.newState === "open") setVisited(previous => previous.includes(scrap.id) ? previous : [...previous, scrap.id]);
+                if (event.newState === "open") {
+                  const anchor = document.getElementById(`sticker-${scrap.id}`);
+                  if (anchor) setActiveNote({ anchor, panel: event.currentTarget });
+                  setVisited(previous => previous.includes(scrap.id) ? previous : [...previous, scrap.id]);
+                } else {
+                  const panel = event.currentTarget;
+                  setActiveNote(previous => previous?.panel === panel ? null : previous);
+                }
               }}>
                 <button type="button" popoverTarget={`note-${scrap.id}`} popoverTargetAction="hide" className={styles.close} aria-label="Close note">×</button>
                 <Cutout cell={scrap.cell} className={styles.noteArt} />
