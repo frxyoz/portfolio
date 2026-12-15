@@ -59,7 +59,7 @@ export interface ProfileData {
         institution: string;
         degree: string;
         expectedGraduation: string;
-        coursework: string[];
+        coursework: { code: string; name: string }[];
     };
     skills: { category: string; items: string[] }[];
     /** The short read for the hero panel. */

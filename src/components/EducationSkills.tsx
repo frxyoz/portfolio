@@ -1,4 +1,5 @@
 import { profile } from "@/data/profile";
+import SkillMark from "./SkillMark";
 import "./education-skills.css";
 
 export default function EducationSkills() {
@@ -18,7 +19,9 @@ export default function EducationSkills() {
           </div>
           <h3 className="credentials-label">Coursework</h3>
           <ul className="coursework-list">
-            {education.coursework.map(course => <li key={course}>{course}</li>)}
+            {education.coursework.map(course => (
+              <li key={course.code}><span className="course-code">{course.code}</span><span>{course.name}</span></li>
+            ))}
           </ul>
         </div>
       </article>
@@ -29,7 +32,7 @@ export default function EducationSkills() {
             <div className="skills-row" key={group.category}>
               <h3 className="credentials-label">{group.category}</h3>
               <ul className="skills-list">
-                {group.items.map(skill => <li key={skill}>{skill}</li>)}
+                {group.items.map(skill => <li key={skill}><SkillMark skill={skill} /><span>{skill}</span></li>)}
               </ul>
             </div>
           ))}

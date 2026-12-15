@@ -1,19 +1,20 @@
 import type { ProfileData } from '@/types';
 
 export const profile: ProfileData = {
-    // Education and technical skills from the résumé served at /resume.pdf.
+    // Names and skills from /resume.pdf; codes from the supplied transcript.
+    // CS 4320 (Databases) was confirmed directly by Olric.
     education: {
         institution: 'Cornell University',
         degree: 'Bachelor of Science in Computer Science',
         expectedGraduation: 'May 2028',
         coursework: [
-            'Data Structures and OOP',
-            'Backend Development',
-            'Databases',
-            'Computer System Organization',
-            'Mathematical Foundations of Computing',
-            'Functional Programming (OCaml)',
-            'Linear Algebra',
+            { code: 'CS 2110', name: 'Data Structures and OOP' },
+            { code: 'CS 1998', name: 'Backend Development' },
+            { code: 'CS 4320', name: 'Databases' },
+            { code: 'CS 3410', name: 'Computer System Organization' },
+            { code: 'CS 2800', name: 'Mathematical Foundations of Computing' },
+            { code: 'CS 3110', name: 'Functional Programming (OCaml)' },
+            { code: 'MATH 2940', name: 'Linear Algebra' },
         ],
     },
     skills: [
