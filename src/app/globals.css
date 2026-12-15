@@ -12,6 +12,8 @@
   --green: #bdd4ae;
   --yellow: #dfb64e;
   --rose-ink: #99506a;
+  --lavender: #c9bfdc;
+  --plum-ink: #493751;
   --color-signal: #dfb64e;
   --color-steel: #352c23;
   --color-sign-white: #faf3df;
@@ -1818,13 +1820,13 @@ html {
   display: grid;
   place-items: center;
   overflow: hidden;
-  color: #faf3df;
+  color: var(--plum-ink);
 }
 .outro-signature {
   position: absolute;
   width: min(75vw, 760px);
   height: auto;
-  color: #faf3df;
+  color: var(--plum-ink);
   pointer-events: none;
 }
 .outro-content {
@@ -1859,15 +1861,15 @@ html {
   height: 36px;
 }
 .outro-socials a:hover {
-  color: var(--pink);
+  color: var(--rose-ink);
   transform: translateY(-3px);
 }
 .outro-socials a:focus-visible {
-  outline-color: var(--pink);
+  outline-color: var(--plum-ink);
   outline-offset: 7px;
 }
 .outro-content > p {
-  color: #b7aea1;
+  color: #604c68;
   font:
     14px var(--font-typewriter),
     serif;
@@ -1893,7 +1895,7 @@ html {
   .outro-section {
     height: auto;
     min-height: 100svh;
-    background: #100e0d;
+    background: var(--lavender);
   }
   .outro-stage {
     position: relative;
@@ -1904,7 +1906,7 @@ html {
     justify-content: center;
     gap: 30px;
     padding: 70px 0;
-    background: #100e0d !important;
+    background: var(--lavender) !important;
   }
   .outro-signature {
     position: relative;

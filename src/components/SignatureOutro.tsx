@@ -87,7 +87,7 @@ export default function SignatureOutro() {
     const backgroundColor = useTransform(
         scrollYProgress,
         [0, 0.18],
-        ["#faf3df", "#100e0d"],
+        ["#faf3df", "#c9bfdc"],
     );
     const signatureOpacity = useTransform(
         scrollYProgress,
@@ -113,7 +113,7 @@ export default function SignatureOutro() {
         >
             <motion.div
                 className="outro-stage"
-                style={{ backgroundColor: reduced ? "#100e0d" : backgroundColor }}
+                style={{ backgroundColor: reduced ? "#c9bfdc" : backgroundColor }}
             >
                 <motion.svg
                     className="outro-signature"
