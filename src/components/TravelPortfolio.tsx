@@ -507,15 +507,15 @@ export default function TravelPortfolio() {
               </div>
               <div className="signature-row">
                 <a
-                  className="rubber-stamp resume-stamp"
+                  className="license-resume"
                   href={profile.resumeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  data-sound="stamp"
+                  data-sound="paper"
                   aria-label="Open résumé (PDF, new tab)"
                 >
-                  RÉSUMÉ
-                  <span>VIEW PDF <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" strokeWidth="1.5" /></svg></span>
+                  Résumé
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" strokeWidth="1.5" /></svg>
                 </a>
                 <TravelSignature />
               </div>

@@ -17,7 +17,6 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
       const orbit = root.querySelector(".intro-orbit")!;
       const aperture = root.querySelector(".intro-aperture")!;
       const license = root.querySelector(".travel-id")!;
-      const stamp = root.querySelector(".rubber-stamp")!;
       let timeline: gsap.core.Timeline | null = null;
       let playing = false;
       let scrollAtStart = 0;
@@ -26,7 +25,7 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
         root.classList.remove("intro-is-playing");
         curtain.style.removeProperty("visibility");
         stars.forEach((star) => star.removeAttribute("inert"));
-        gsap.set([...stars, license, stamp], { clearProps: "transform,opacity,visibility" });
+        gsap.set([...stars, license], { clearProps: "transform,opacity,visibility" });
       };
       const start = () => {
         timeline?.kill();
@@ -51,7 +50,6 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
         gsap.set(satellites, { svgOrigin: "0 0", x: 0, y: 0, scale: 0, opacity: 1 });
         gsap.set(stars, { x: (i) => offsets[i].x, y: (i) => offsets[i].y, scale: 0, rotation: -100, opacity: 0 });
         gsap.set(license, { opacity: 0, scale: .9, rotation: 5, y: 35 });
-        gsap.set(stamp, { scale: 1.6, opacity: 0 });
         timeline = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: finish });
         // A falling star finds its weight; the others gather around it.
         timeline.to(lead, { x: 0, y: 0, rotation: -15, duration: .65, ease: "power2.in" })
@@ -82,8 +80,7 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
             attr: { transform: "scale(38) rotate(40)" }, duration: 1.3, ease: "power2.inOut", immediateRender: false,
           }, 1.8)
           .to(license, { opacity: 1, scale: 1, rotation: -1, y: 0, duration: .9 }, 1.85)
-          .to(stars, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, duration: 1, stagger: { amount: .16, from: "center" } }, 1.85)
-          .to(stamp, { scale: 1, opacity: 1, duration: .22, ease: "power2.in" }, 2.8);
+          .to(stars, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, duration: 1, stagger: { amount: .16, from: "center" } }, 1.85);
       };
       const skip = () => { if (playing) { timeline?.kill(); finish(); } };
       const key = (event: KeyboardEvent) => {
