@@ -2,6 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { m } from "framer-motion";
+import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import type { Project } from "@/types";
 import { Star } from "./Star";
 import "./closing-motion.css";
@@ -15,6 +17,7 @@ export default function ProjectDialog({
   close: () => void;
   navigate: (direction: number) => void;
 }) {
+  const reduced = useReducedMotionSafe();
   const ref = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const closingRef = useRef(false);
@@ -95,7 +98,11 @@ export default function ProjectDialog({
       }}
     >
       {project && (
-        <article key={project.id} className={`project-sheet paper sheet-direction-${direction < 0 ? "previous" : "next"}`}>
+        <m.article key={project.id} className={`project-sheet physics-sheet paper sheet-direction-${direction < 0 ? "previous" : "next"}`}
+          initial={reduced ? false : { x: direction * 110, y: 42, rotate: direction * 4, scale: .94 }}
+          animate={{ x: 0, y: 0, rotate: 0, scale: 1 }}
+          transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 155, damping: 18, mass: 1.1 }}>
+
           <div className="sheet-controls">
             <span>Project · {project.year}</span>
             <button onClick={requestClose} className="text-button">
@@ -161,7 +168,7 @@ export default function ProjectDialog({
             <button onClick={() => changeProject(-1)}>← Previous project</button>
             <button onClick={() => changeProject(1)}>Next project →</button>
           </div>
-        </article>
+        </m.article>
       )}
     </dialog>
   );

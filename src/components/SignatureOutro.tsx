@@ -4,14 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import {
     m,
     useScroll,
+    useSpring,
     useTransform,
     useMotionValueEvent,
     type MotionValue,
+    type MotionStyle,
 } from "framer-motion";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { signaturePath, signatureStrokes } from "@/data/signature";
 import { profile } from "@/data/profile";
 import "./closing-motion.css";
+import { Star } from "./Star";
 
 function SignatureStroke({
     d,
@@ -37,6 +40,42 @@ function SignatureStroke({
             style={{ pathLength, opacity }}
         />
     );
+}
+
+/** Scroll, rather than a timer, sends the paper constellation through the closing frame. */
+function ClosingStar({ progress, index }: { progress: MotionValue<number>; index: number }) {
+    const angle = index / 20 * Math.PI * 2;
+    const farX = Math.cos(angle) * (index % 3 === 0 ? 58 : 43);
+    const farY = Math.sin(angle) * 46;
+    const x = useTransform(progress, [0, .18, .57, .86, 1], [`${farX * 1.6}vw`, `${farX}vw`, `${farX * .84}vw`, `${farX * 1.15}vw`, `${farX}vw`]);
+    const y = useTransform(progress, [0, .2, .6, 1], [`${farY * 1.6}vh`, `${farY}vh`, `${farY * .8}vh`, `${farY}vh`]);
+    const rotate = useTransform(progress, [0, 1], [index * 31, index * 31 + (index % 2 ? 240 : -240)]);
+    const scale = useTransform(progress, [0, .13, .56, .8, 1], [0, .8, 1, .55, .7]);
+    const opacity = useTransform(progress, [0, .12, .65, 1], [0, .7, .85, .45]);
+    return <m.span className={`closing-star star-${["pink", "blue", "yellow", "green"][index % 4]}`} style={{ x, y, rotate, scale, opacity, "--closing-size": `${18 + index % 4 * 13}px` } as MotionStyle}><Star /></m.span>;
+}
+
+function ClosingSocial({ progress, index, children }: { progress: MotionValue<number>; index: number; children: React.ReactNode }) {
+    const start = .79 + index * .035;
+    const y = useTransform(progress, [start, start + .1], [36, 0]);
+    const rotate = useTransform(progress, [start, start + .1], [index % 2 ? 18 : -18, 0]);
+    const opacity = useTransform(progress, [start, start + .08], [0, 1]);
+    return <m.span className="outro-social-arrival" style={{ y, rotate, opacity }}>{children}</m.span>;
+}
+
+function MagneticInk({ children }: { children: React.ReactNode }) {
+    const x = useSpring(0, { stiffness: 180, damping: 11, mass: .7 });
+    const y = useSpring(0, { stiffness: 180, damping: 11, mass: .7 });
+    const rotate = useTransform(x, [-14, 14], [-16, 16]);
+    return <m.span className="outro-magnetic-ink" style={{ x, y, rotate }}
+        onPointerMove={(event) => {
+            if (event.pointerType !== "mouse") return;
+            const box = event.currentTarget.parentElement!.getBoundingClientRect();
+            x.set(Math.max(-14, Math.min(14, (event.clientX - box.left - box.width / 2) * .5)));
+            y.set(Math.max(-14, Math.min(14, (event.clientY - box.top - box.height / 2) * .5)));
+        }} onPointerLeave={() => { x.set(0); y.set(0); }}>
+        {children}
+    </m.span>;
 }
 
 function SocialMark({ name }: { name: string }) {
@@ -112,7 +151,10 @@ export default function SignatureOutro() {
     const sceneWash = useTransform(scrollYProgress, [0, 0.28, 0.73, 1], [0, 0.32, 0.5, 0]);
     const greetingMask = useTransform(scrollYProgress, [0.77, 0.94], ["inset(0 100% 0 0)", "inset(0 0% 0 0)"]);
     const outroOpacity = useTransform(scrollYProgress, [0.8, 0.96], [0, 1]);
-    const outroY = useTransform(scrollYProgress, [0.8, 0.96], [18, 0]);
+    const outroY = useTransform(scrollYProgress, [0.8, 0.96], [32, 0]);
+    const trailLength = useTransform(scrollYProgress, [.05, .55], [0, 1]);
+    const trailOpacity = useTransform(scrollYProgress, [0, .15, .5, .78], [0, .25, .3, 0]);
+    const trailRotate = useTransform(scrollYProgress, [0, 1], [-30, 40]);
     useMotionValueEvent(scrollYProgress, "change", (value) =>
         setOutroVisible(value >= 0.8),
     );
@@ -130,6 +172,12 @@ export default function SignatureOutro() {
                 className="outro-stage"
                 style={{ backgroundColor: reduced ? "#c9bfdc" : backgroundColor }}
             >
+                {!reduced && <div className="closing-constellation" aria-hidden="true">
+                    {Array.from({ length: 20 }, (_, index) => <ClosingStar key={index} index={index} progress={scrollYProgress} />)}
+                    <m.svg className="closing-orbit-lines" viewBox="0 0 1000 700" style={{ opacity: trailOpacity, rotate: trailRotate }}>
+                        {[0, 1, 2].map(index => <m.ellipse key={index} cx="500" cy="350" rx={350 + index * 40} ry={180 + index * 28} transform={`rotate(${index * 30 - 30} 500 350)`} style={{ pathLength: trailLength }} />)}
+                    </m.svg>
+                </div>}
                 <m.div aria-hidden="true" className="outro-paper-light" style={{ opacity: reduced ? 0 : sceneWash }} />
                 <m.svg
                     className="outro-signature"
@@ -174,7 +222,7 @@ export default function SignatureOutro() {
                 >
                     <m.h2 style={{ clipPath: reduced ? "none" : greetingMask }}>contact me if you get lost :)</m.h2>
                     <nav className="outro-socials" aria-label="Social links">
-                        {profile.socialLinks.map((link) => (
+                        {profile.socialLinks.map((link, index) => (
                             <a
                                 key={link.label}
                                 href={link.href}
@@ -182,7 +230,7 @@ export default function SignatureOutro() {
                                 target={link.href.startsWith("mailto:") ? undefined : "_blank"}
                                 rel={link.href.startsWith("mailto:") ? undefined : "noreferrer"}
                             >
-                                <span className="outro-social-ink"><SocialMark name={link.label} /></span>
+                                {reduced ? <span className="outro-social-ink"><SocialMark name={link.label} /></span> : <ClosingSocial progress={scrollYProgress} index={index}><MagneticInk><span className="outro-social-ink"><SocialMark name={link.label} /></span></MagneticInk></ClosingSocial>}
                             </a>
                         ))}
                     </nav>

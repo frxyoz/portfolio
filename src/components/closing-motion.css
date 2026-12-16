@@ -59,3 +59,37 @@
   .outro-socials a:active .outro-social-ink { transform: none; }
   .outro-content h2 { clip-path: none !important; }
 }
+
+/* A scroll-conducted constellation gathers around the handwritten final scene. */
+.closing-constellation { position: absolute; inset: 0; pointer-events: none; overflow: clip; }
+.closing-star { position: absolute; left: 50%; top: 50%; width: var(--closing-size); height: var(--closing-size); margin: calc(var(--closing-size) / -2); filter: drop-shadow(2px 6px 4px #49375118); }
+.closing-star > svg { display: block; width: 100%; height: 100%; }
+.closing-orbit-lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--plum-ink); stroke-width: .75; }
+.outro-content { position: relative; }
+.outro-social-arrival { display: grid; place-items: center; }
+.outro-socials a { position: relative; }
+.outro-socials a::before { content: ""; position: absolute; inset: -7px; border: 1px solid currentColor; border-radius: 50%; opacity: 0; scale: .6; transition: scale 500ms cubic-bezier(.16,1,.3,1), opacity 300ms; pointer-events: none; }
+.outro-socials a:is(:hover,:focus-visible)::before { opacity: .35; scale: 1; }
+.project-dialog .project-sheet > :is(h2,.project-subtitle,.award,.project-overview,.project-links) { animation: sheet-ink-arrive 720ms cubic-bezier(.16,1,.3,1) both; }
+.project-dialog .project-sheet > h2 { animation-delay: 70ms; }
+.project-dialog .project-sheet > .project-subtitle { animation-delay: 110ms; }
+.project-dialog .project-sheet > .project-overview { animation-delay: 150ms; }
+.project-dialog .project-sheet > .project-links { animation-delay: 190ms; }
+.project-dialog .project-preview { transform-origin: 50% 70%; animation: collection-image-unfold 1000ms cubic-bezier(.16,1,.3,1) both; }
+.project-dialog .sheet-direction-next { --sheet-arrival: 75px; --sheet-angle: 2.5deg; }
+.project-dialog .sheet-direction-previous { --sheet-arrival: -75px; --sheet-angle: -2.5deg; }
+.project-dialog .project-links a { position: relative; background-image: linear-gradient(var(--rose-ink),var(--rose-ink)); background-size: 0% 1px; background-repeat: no-repeat; background-position: left bottom; transition: background-size 350ms cubic-bezier(.16,1,.3,1), color 180ms; }
+.project-dialog .project-links a:is(:hover,:focus-visible) { background-size: 100% 1px; }
+@keyframes sheet-ink-arrive { from { opacity: .3; translate: 0 18px; clip-path: inset(0 0 100% 0); } to { opacity: 1; translate: 0 0; clip-path: inset(0); } }
+@keyframes collection-image-unfold { from { opacity: .2; transform: perspective(1200px) rotateX(8deg) scale(.96); clip-path: inset(0 0 70% 0); filter: saturate(.4); } to { opacity: 1; transform: perspective(1200px) rotateX(0deg) scale(1); clip-path: inset(0); filter: saturate(1); } }
+@media (max-width: 700px) { .closing-star { width: calc(var(--closing-size) * .65); height: calc(var(--closing-size) * .65); } }
+@media (prefers-reduced-motion: reduce) {
+  .closing-constellation { display: none; }
+  .project-dialog .project-sheet > :is(h2,.project-subtitle,.award,.project-overview,.project-links), .project-dialog .project-preview { animation: none; }
+  .outro-socials a::before { transition: opacity 120ms; scale: 1; }
+}
+
+/* Motion owns the sprung sheet and magnetic ink; the link hit area stays fixed. */
+.project-dialog .project-sheet.physics-sheet { animation: none; }
+.outro-magnetic-ink { display: grid; place-items: center; padding: 8px; margin: -8px; }
+@media (prefers-reduced-motion: reduce) { .outro-magnetic-ink { transform: none !important; } }
