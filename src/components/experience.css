@@ -137,7 +137,6 @@
   .receipt-period { font-size: 14px; }
   .receipt-role { font-size: 17px; }
   .receipt-email { font-size: 16px; }
-  .nav-resume { display: none; }
 }
 @media (max-width: 380px) {
   .experience-receipt { padding-inline: 17px; }

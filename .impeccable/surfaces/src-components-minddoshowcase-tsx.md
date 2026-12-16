@@ -18,3 +18,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Constraints
 Keep all technical claims and content. Preserve keyboard diagram interaction, fullscreen focus trapping and restoration, semantic tables, sliders, demo embeds, reduced motion, and mobile horizontal scrolling within figures. Do not restore the transit-sign aesthetic. Global DESIGN.md remains authoritative; refresh only its sidecar as requested.
+
+## Navigation override
+No top navigation bars. Remove shared TravelNav. Any mobile case-study contents disclosure stays in document flow rather than sticking to the top of the viewport.

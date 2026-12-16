@@ -25,7 +25,6 @@
   --title-type: clamp(26px, 2.5vw, 32px);
   --paper-shadow: 2px 8px 22px #352c2314;
   --note-shadow: 3px 12px 25px #352c2320;
-  --nav-height: 92px;
 }
 *,
 *::before,
@@ -34,7 +33,7 @@
 }
 html {
   position: relative;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 24px;
 }
 body {
   margin: 0;
@@ -131,46 +130,6 @@ html {
 .paper {
   background-color: var(--card-stock);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23846d37' filter='url(%23n)' opacity='.12' d='M0 0h200v200H0z'/%3E%3C/svg%3E");
-}
-.travel-nav {
-  max-width: 1380px;
-  min-height: 92px;
-  margin: auto;
-  padding: 0 5%;
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  font-family: var(--font-typewriter), serif;
-  font-size: 14px;
-}
-.wordmark {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-right: auto;
-  font-family: var(--font-sign), sans-serif;
-  font-size: 35px;
-  font-weight: 800;
-  letter-spacing: -3px;
-}
-.wordmark svg {
-  width: 21px;
-  color: var(--rose-ink);
-  transform: rotate(15deg);
-}
-.travel-nav nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  white-space: nowrap;
-}
-.travel-nav nav {
-  display: flex;
-  gap: 35px;
-}
-.travel-nav nav a:hover {
-  color: var(--rose-ink);
-  text-decoration: underline;
 }
 .star-blue {
   color: var(--blue);
@@ -799,24 +758,8 @@ html {
   }
 }
 @media (max-width: 700px) {
-  :root { --nav-height: 80px; }
   html {
     scroll-padding-top: 25px;
-  }
-  .travel-nav {
-    padding: 0 6%;
-    min-height: 80px;
-    gap: 20px;
-    font-size: 12px;
-  }
-  .travel-nav nav {
-    gap: 18px;
-  }
-  .nav-resume {
-    display: none;
-  }
-  .wordmark {
-    font-size: 30px;
   }
 
   .discovery-note {
@@ -915,14 +858,6 @@ html {
   .sheet-pagination button { font-size: 12px; }
 }
 @media (max-width: 360px) {
-  :root { --nav-height: 112px; }
-  .travel-nav {
-    font-size: 11px;
-    gap: 12px;
-  }
-  .travel-nav nav {
-    gap: 13px;
-  }
   .section-heading h2 {
     font-size: var(--section-type);
   }
@@ -957,27 +892,26 @@ html {
 .intro-is-pending .intro-orbit { visibility: hidden; }
 .intro-is-playing .star-intro { pointer-events: auto; }
 .intro-is-playing .hero-stars { pointer-events: none; }
-.intro-is-playing .star-drawing > svg { animation-play-state: paused; }
-.intro-replay {
-  position: absolute;
-  bottom: 26px;
-  left: 50%;
-  translate: -50% 0;
-  display: inline-flex;
+.intro-is-playing .star-drawing > svg,
+.intro-is-loading .star-drawing > svg { animation-play-state: paused; }
+.intro-loader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 101;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border: 0;
-  background: transparent;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--paper);
   color: var(--muted);
-  font: inherit;
-  font-size: 13px;
+  font: 400 13px/1.5 var(--font-sign), sans-serif;
+  pointer-events: auto;
 }
-.intro-replay svg { width: 17px; height: 17px; color: var(--rose-ink); }
-.intro-replay:hover { color: var(--ink); }
-.intro-is-playing .intro-replay { visibility: hidden; }
+.intro-is-pending .intro-loader, .intro-is-loading .intro-loader { display: flex; }
+.intro-loader > svg { width: clamp(180px, 25vw, 300px); height: auto; aspect-ratio: 1; color: var(--yellow); }
 @media (prefers-reduced-motion: reduce) {
-  .star-intro, .intro-replay { display: none; }
+  .star-intro, .intro-loader { display: none; }
 }
 .id-section {
   position: relative;
@@ -1572,8 +1506,6 @@ html {
 .page-is-hidden .star-drawing > svg {
   animation-play-state: paused;
 }
-.travel-nav a > svg { transition: rotate 350ms var(--ease-out); }
-.travel-nav a:hover > svg { rotate: 35deg; }
 .project-entry .project-art > img { transition: scale 500ms var(--ease-out); }
 .project-entry:has(.project-open:hover) .project-art > img { scale: 1.04; }
 .project-open > span { display: inline-block; transition: translate 220ms var(--ease-out); }
@@ -1589,12 +1521,8 @@ html {
 .contact-postcard:focus-within .postage-stamp > svg,
 .contact-postcard:hover .postage-stamp > svg { rotate: 25deg; }
 @media (max-width: 480px) {
-  .travel-nav { padding-inline: 5%; gap: 12px; }
-  .travel-nav nav { gap: 12px; font-size: 12px; }
 }
 @media (max-width: 360px) {
-  .travel-nav { flex-wrap: wrap; padding-block: 12px; gap: 0; }
-  .travel-nav nav { width: 100%; justify-content: space-between; gap: 8px; }
 }
 
 

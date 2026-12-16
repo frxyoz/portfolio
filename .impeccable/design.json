@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T22:56:09.831681+00:00",
+  "generatedAt": "2026-12-16T00:08:18.109413+00:00",
   "title": "Design System: Paper Trails",
   "extensions": {
     "colorMeta": {
@@ -367,13 +367,6 @@
       "description": "Labeled writing line.",
       "html": "<label class=\"ds-label\">Your email<input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\"></label>",
       "css": ".ds-label{display:grid;gap:8px;font:700 13px/1.5 var(--font-sign, Archivo), sans-serif;color:var(--ink,#352c23)}.ds-input{padding:8px 0;min-height:32px;width:100%;background:transparent;border:0;border-bottom:1px solid #a49372;font:16px var(--font-sign, Archivo), sans-serif;color:var(--ink,#352c23);caret-color:var(--rose-ink,#99506a)}.ds-input:focus-visible{outline:3px solid var(--rose-ink,#99506a);outline-offset:5px}"
-    },
-    {
-      "name": "Travel navigation",
-      "kind": "nav",
-      "description": "Main destinations include Interests; navigation links have 44px minimum height. The outlined résumé link opens the document.",
-      "html": "<header class=\"ds-travel-nav\"><a class=\"ds-wordmark\" href=\"/#home\" aria-label=\"Olric Zeng home\">oz</a><nav aria-label=\"Main navigation\"><a href=\"/#about\">About</a><a href=\"/#projects\">Projects</a><a href=\"/interests\">Interests</a><a href=\"/#contact\">Say hello ↗</a></nav><a class=\"ds-resume\" href=\"/resume.pdf\">Résumé ↗</a></header>",
-      "css": ".ds-travel-nav{display:flex;align-items:center;flex-wrap:wrap;gap:24px;max-width:1280px;min-height:var(--nav-height,92px);margin:auto;padding:0 var(--page-gutter,clamp(22px,5vw,64px));background:var(--paper,#faf3df);color:var(--ink,#352c23);font:400 14px/1.4 var(--font-sign, Archivo), sans-serif}.ds-travel-nav nav{display:flex;flex-wrap:wrap;gap:35px}.ds-travel-nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.ds-wordmark{margin-right:auto;font:800 35px var(--font-sign, Archivo), sans-serif;letter-spacing:-3px}.ds-resume{border:1px solid #a09171;padding:12px 16px}.ds-travel-nav a:hover{color:var(--rose-ink,#99506a);text-decoration:underline}.ds-travel-nav a:focus-visible{outline:3px solid var(--rose-ink,#99506a);outline-offset:5px}@media(max-width:480px){.ds-travel-nav{gap:12px}.ds-travel-nav nav{gap:12px;font-size:12px}} .ds-travel-nav a[aria-current=\"page\"]{color:var(--rose-ink,#99506a);text-decoration:underline}@media(max-width:700px){.ds-resume{display:none}}"
     },
     {
       "name": "Project stack label",

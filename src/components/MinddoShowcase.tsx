@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import './minddo/case-study.css';
-import TravelNav from './TravelNav';
 import { useState, useEffect } from 'react';
 import { T, FONT, MONO, PLATE, MICRO_PLATE, CONTROL, H2, H3, P, C, Note, Table, Video } from './minddo/ui';
 import Pictogram from './minddo/Pictogram';
@@ -91,9 +90,6 @@ export default function MinddoShowcase() {
 
     return (
         <div className="minddo-study">
-            <div className="minddo-header">
-                <TravelNav current="case-study" />
-            </div>
             <section className="minddo-introduction" aria-labelledby="minddo-title">
                 <h1 id="minddo-title">{minddo.name}</h1>
                 <p className="minddo-subtitle">{minddo.subtitle}</p>

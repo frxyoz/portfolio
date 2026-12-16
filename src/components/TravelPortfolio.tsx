@@ -10,7 +10,7 @@ import {
 import { usePaperMotion } from "@/hooks/usePaperMotion";
 import { useStarPlay } from "@/hooks/useStarPlay";
 import { useStarIntro } from "@/hooks/useStarIntro";
-import StarIntro, { StarIntroReplay } from "./StarIntro";
+import StarIntro from "./StarIntro";
 import Image from "next/image";
 import { LazyMotion, domAnimation } from "framer-motion";
 import Link from "next/link";
@@ -397,7 +397,6 @@ export default function TravelPortfolio() {
       <StarIntro />
       <main id="main">
         <section id="home" className="id-section" aria-labelledby="id-heading">
-          <StarIntroReplay />
           <div className="hero-stars">
             {Array.from({ length: 12 }, (_, index) => {
               const item = discoveries[index % discoveries.length];

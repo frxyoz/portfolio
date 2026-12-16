@@ -104,17 +104,17 @@ Outlined rectangular actions invert brown ink and paper on hover; padding is 13p
 
 ### Receipt and navigation
 
-The receipt uses Share Tech Mono at 18px/1.4, an italic Archivo heading, a torn edge, and 40px 28px 42px padding. Its maximum width is 490px; mobile padding becomes 36px 22px 38px. Hover, focus, or activation of a receipt row previews photographs; organization links remain separate. Shared navigation uses Archivo with 44px minimum-height destination links; the active Interests link is rose and underlined, and the résumé control hides below 700px. Sources: `src/components/experience.css`, `src/components/travel-nav.css`.
+The receipt uses Share Tech Mono at 18px/1.4, an italic Archivo heading, a torn edge, and 40px 28px 42px padding. Its maximum width is 490px; mobile padding becomes 36px 22px 38px. Hover, focus, or activation of a receipt row previews photographs; organization links remain separate. No top navigation bars appear on any route. Sources: `src/components/experience.css`.
 
 ### Interests scrapbook
 
-At `/interests`, nine photographic stickers sit on overlapping sage and cream sheets, a blue grid scrap, and a rose torn-paper scrap. Sparse pastel stars and one cloth button use the same keepsakes as the home page. Shared TravelNav, cream page, brown ink, Archivo heading, and StarStory notes keep the experience within Paper Trails. No visible sticker captions, slogans, discovery counters, or cursive font. Accessible button names identify the objects; their notes retain the existing personal copy and links. The transparent sticker atlas and provenance sidecar live under `public/interests/`.
+At `/interests`, nine photographic stickers sit on overlapping sage and cream sheets, a blue grid scrap, and a rose torn-paper scrap. Sparse pastel stars and one cloth button use the same keepsakes as the home page. Cream page, brown ink, Archivo heading, and StarStory notes keep the experience within Paper Trails. No visible sticker captions, slogans, discovery counters, or cursive font. Accessible button names identify the objects; their notes retain the existing personal copy and links. The transparent sticker atlas and provenance sidecar live under `public/interests/`.
 
 GSAP sequences the backing papers before the stickers settle, with power3.out easing. GSAP hover/focus lifts only artwork within stationary controls; Flip smoothly rearranges the objects between composed slots. Close and Escape return focus, outside-click dismisses, and keyboard activation focuses the shared paper note. Reduced motion skips spatial entrance, hover, and rearrangement. The composition remains compact on desktop and mobile, with all nine objects accessible by touch and keyboard.
 
 ### Shared composition and controls
 
-Layout, type scales, rule color, paper elevations, and navigation height are centralized in `globals.css`. `TravelNav` serves home, interests, and the MindDo reading page; the case study retains its sticky contents and reader-specific layout. Utility links, navigation and form labels use Archivo, while printed keepsakes retain their document fonts. Contact aligns its heading with other sections and groups its two pastel stars as an accent. The smallest interests layout uses an accessible icon control for rearrangement. Preserve the hero's authored star burst and ID/stamp sequence, receipt feed, photo-preview crossfades, sticker Flip rearrangement, and signature ending.
+Layout, type scales, rule color, paper elevations, and navigation height are centralized in `globals.css`. The home, interests and MindDo pages have no top navigation bars; the case study retains its desktop contents rail and an in-flow mobile contents disclosure. Utility links, navigation and form labels use Archivo, while printed keepsakes retain their document fonts. Contact aligns its heading with other sections and groups its two pastel stars as an accent. The smallest interests layout uses an accessible icon control for rearrangement. Preserve the hero's authored star burst and ID/stamp sequence, receipt feed, photo-preview crossfades, sticker Flip rearrangement, and signature ending.
 
 ## Do's and Don'ts
 

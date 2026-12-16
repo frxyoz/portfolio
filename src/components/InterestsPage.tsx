@@ -6,7 +6,6 @@ import { gsap } from "gsap";
 import { Flip } from "gsap/Flip";
 import { interests } from "@/data/interests";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
-import TravelNav from "./TravelNav";
 import StarStory from "./StarStory";
 import { Star } from "./Star";
 import { ClothButton } from "./ScrapbookDetails";
@@ -121,7 +120,6 @@ export default function InterestsPage() {
 
   return (
     <div className={styles.page}>
-      <TravelNav current="interests" />
       <main id="main" className={styles.content}>
         <header className={styles.heading}>
           <h1>INTERESTS<span className="heading-period">.</span></h1>

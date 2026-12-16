@@ -1,5 +1,3 @@
-import { Star } from "./Star";
-
 const silhouette = "M0-48 12-15 48-14 20 8 29 44 0 23-30 44-21 8-48-14-12-15Z";
 
 /** A paper curtain with a star-shaped aperture, animated by useStarIntro. */
@@ -12,17 +10,30 @@ export default function StarIntro() {
         if (!window.location.hash && window.scrollY < 100 &&
             window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
           document.documentElement.classList.add('intro-is-pending');
+          setTimeout(function () {
+            document.documentElement.classList.remove('intro-is-pending');
+            document.querySelector('.travel-portfolio')?.classList.remove('intro-is-loading', 'intro-is-playing');
+          }, 6000);
         }
       ` }} />
+      <div className="intro-loader" role="progressbar" aria-label="Loading portfolio" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}>
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <clipPath id="intro-loading-star"><path d="M50 2 62 35 98 36 70 58 79 94 50 73 20 94 29 58 2 36 38 35Z" /></clipPath>
+          </defs>
+          <rect className="intro-loading-fill" x="0" y="0" width="0" height="100" fill="currentColor" clipPath="url(#intro-loading-star)" />
+          <path d="M50 2 62 35 98 36 70 58 79 94 50 73 20 94 29 58 2 36 38 35Z" fill="none" stroke="currentColor" strokeWidth="1" />
+        </svg>
+      </div>
       <div className="star-intro" aria-hidden="true">
         <svg className="star-intro-stage" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice">
           <defs>
-            <mask id="intro-star-aperture" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="4000" height="4000" style={{ maskType: "luminance" }}>
-              <rect x="-2000" y="-2000" width="4000" height="4000" fill="white" />
+            <mask id="intro-star-aperture" maskUnits="userSpaceOnUse" x="-500" y="-500" width="1000" height="1000" style={{ maskType: "luminance" }}>
+              <rect x="-500" y="-500" width="1000" height="1000" fill="white" />
               <path className="intro-aperture" d={silhouette} fill="black" transform="scale(0) rotate(-15)" />
             </mask>
           </defs>
-          <rect x="-2000" y="-2000" width="4000" height="4000" fill="var(--paper)" mask="url(#intro-star-aperture)" />
+          <rect x="-500" y="-500" width="1000" height="1000" fill="var(--paper)" mask="url(#intro-star-aperture)" />
           <g className="intro-orbit">
             {Array.from({ length: 11 }, (_, index) => (
               <g className={`intro-satellite star-${["blue", "pink", "green", "yellow"][index % 4]}`} key={index}>
@@ -34,13 +45,5 @@ export default function StarIntro() {
         </svg>
       </div>
     </>
-  );
-}
-
-export function StarIntroReplay() {
-  return (
-    <button className="intro-replay" onClick={() => window.dispatchEvent(new Event("stars:replay"))}>
-      <Star /> Replay intro
-    </button>
   );
 }
