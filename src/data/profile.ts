@@ -43,8 +43,8 @@ export const profile: ProfileData = {
             org: 'SiteFit',
             orgUrl: 'https://www.linkedin.com/in/sitefit-ai-48b2183b9',
             photos: [
-                { src: '/experience/sitefit-medical-office.webp', alt: 'SiteFit medical office site plan with parking and landscaping' },
-                { src: '/experience/sitefit-zoning.webp', alt: 'SiteFit site plan with zoning requirements and compliance results' },
+                { src: '/experience/sitefit-medical-office.webp', caption: 'Medical office site plan', alt: 'SiteFit medical office site plan with parking and landscaping' },
+                { src: '/experience/sitefit-zoning.webp', caption: 'Zoning & compliance checks', alt: 'SiteFit site plan with zoning requirements and compliance results' },
             ],
         },
         {
@@ -54,9 +54,9 @@ export const profile: ProfileData = {
             orgUrl: 'https://www.cornellh4i.org/',
             photoLayout: 'portrait',
             photos: [
-                { src: '/experience/hack4impact-team.webp', alt: 'Cornell Hack4Impact team gathered on a staircase', aspectRatio: 1400 / 1750 },
-                { src: '/experience/hack4impact-mavuno-user-ai-chat.webp', alt: 'Mavuno user app AI conversation with a recorded cassava question and audio response', aspectRatio: 412 / 917 },
-                { src: '/experience/hack4impact-mavuno-user-chats.webp', alt: 'Mavuno user app chat list with favorites, support status filters, and bottom navigation', aspectRatio: 412 / 917 },
+                { src: '/experience/hack4impact-team.webp', caption: 'Cornell Hack4Impact team', alt: 'Cornell Hack4Impact team gathered on a staircase', aspectRatio: 1400 / 1750 },
+                { src: '/experience/hack4impact-mavuno-user-ai-chat.webp', caption: 'Mavuno · Voice Q&A', alt: 'Mavuno user app AI conversation with a recorded cassava question and audio response', aspectRatio: 412 / 917 },
+                { src: '/experience/hack4impact-mavuno-user-chats.webp', caption: 'Mavuno · Chat history', alt: 'Mavuno user app chat list with favorites, support status filters, and bottom navigation', aspectRatio: 412 / 917 },
             ],
         },
         {
@@ -72,8 +72,8 @@ export const profile: ProfileData = {
             org: 'Coding Mind',
             orgUrl: 'https://codingmind.com/',
             photos: [
-                { src: '/experience/coding-mind-nutrition-avocado.webp', alt: 'AI-generated nutrition app UI concept showing avocado nutrient estimates' },
-                { src: '/experience/coding-mind-nutrition-blueberries.webp', alt: 'AI-generated nutrition app UI concept showing blueberry nutrient estimates' },
+                { src: '/experience/coding-mind-nutrition-avocado.webp', caption: 'Nutrition UI concept · Avocado', alt: 'AI-generated nutrition app UI concept showing avocado nutrient estimates' },
+                { src: '/experience/coding-mind-nutrition-blueberries.webp', caption: 'Nutrition UI concept · Blueberries', alt: 'AI-generated nutrition app UI concept showing blueberry nutrient estimates' },
             ],
         },
     ],

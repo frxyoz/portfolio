@@ -34,8 +34,6 @@
 .email-link:is(:hover, :focus-visible), .contact-socials a:is(:hover, :focus-visible) { color: var(--rose-ink); background-size: 100% 1px; text-decoration: none; }
 .postcard-address input, .postcard-address textarea { transition: border-color 220ms, background-color 220ms; }
 .postcard-address :is(input, textarea):focus { border-color: var(--rose-ink); background: #faf3df88; }
-.coursework-list li { transition: background-color 220ms; }
-.coursework-list li:hover { background-color: #bdd4ae80; }
 @media (prefers-reduced-motion: no-preference) {
   .skills-list .skill-mark { transition: transform 420ms var(--ease-out); }
   .skills-list li:hover .skill-mark { transform: rotate(-7deg) scale(1.12); }

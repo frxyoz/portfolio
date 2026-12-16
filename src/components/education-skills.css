@@ -68,7 +68,6 @@
 
 /* Current study is distinct in both color and text. */
 .coursework-list li.course-current { background: #edb9c159; }
-.coursework-list li.course-current:hover { background: #edb9c180; }
 .course-current .course-code { color: var(--rose-ink); }
 .course-status { color: var(--rose-ink); font-size: 12px; font-weight: 700; white-space: nowrap; }
 
@@ -76,10 +75,6 @@
 .skill-orbit { display: inline-flex; }
 .skill-name { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
- .course-paper-surface { transition: translate 550ms cubic-bezier(.16,1,.3,1), rotate 550ms cubic-bezier(.16,1,.3,1); }
- .coursework-list li:hover .course-paper-surface { translate: 0 -3px; rotate: -1deg; }
- .course-status { display: inline-block; transition: transform 500ms cubic-bezier(.16,1,.3,1); }
- .coursework-list li:hover .course-status { transform: translateX(3px); }
  .skills-list .skill-mark { transition: transform 650ms cubic-bezier(.16,1,.3,1); }
  .skills-list li:hover .skill-mark { transform: translateY(-5px) rotate(-18deg) scale(1.25); }
  .skill-name { transition: transform 450ms cubic-bezier(.16,1,.3,1), color 200ms; }

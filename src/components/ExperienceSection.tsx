@@ -185,7 +185,7 @@ export default function ExperienceSection() {
                             </div>
                           )}
                         </div>
-                        <figcaption>{index === 0 ? entry.org : index === 1 ? entry.period : entry.title}</figcaption>
+                        <figcaption>{photo?.caption ?? entry.org}</figcaption>
                         </LoosePhoto>
                       </m.figure>
                     );
