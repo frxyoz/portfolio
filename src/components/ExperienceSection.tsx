@@ -158,7 +158,7 @@ export default function ExperienceSection() {
               exit={{ opacity: 0 }}
               transition={{ duration: reduced ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
             >
-                <div className="experience-photo-spread">
+                <div className={`experience-photo-spread${entry.photoLayout === 'portrait' ? ' experience-photo-spread-portrait' : ''}`}>
                   <svg className="photo-flight-route" viewBox="0 0 500 560" fill="none" aria-hidden="true">
                     <m.path d="M40 90C450-20 520 180 165 230S-35 485 425 455" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 9" initial={{ pathLength: reduced ? 1 : 0, opacity: 0 }} animate={{ pathLength: 1, opacity: [0, .65, .25] }} transition={{ duration: reduced ? 0 : 1.6 }} />
                   </svg>
@@ -176,7 +176,7 @@ export default function ExperienceSection() {
                         transition={{ duration: reduced ? 0.12 : 1, delay: reduced ? 0 : index * 0.1, ease: [0.16, 1, 0.3, 1] }}
                       >
                         <LoosePhoto reduced={reduced}>
-                        <div className="experience-photo-window">
+                        <div className="experience-photo-window" style={photo?.aspectRatio ? { aspectRatio: photo.aspectRatio } : undefined}>
                           {photo ? <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 55vw, 280px" /> : (
                             <div className="experience-photo-placeholder">
                               <svg viewBox="0 0 48 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="34" rx="1" /><circle cx="33" cy="11" r="4" /><path d="m2 29 12-13 13 15 7-8 12 11" /></svg>

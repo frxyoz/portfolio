@@ -7,7 +7,7 @@
 }
 .experience-left { min-width: 0; position: sticky; top: 32px; }
 .experience-left > h2 { font: 800 var(--section-type)/1.1 var(--font-sign), sans-serif; letter-spacing: -.035em; margin-bottom: 30px; }
-.experience-preview-stage { --spread-height: 560px; display: grid; min-height: var(--spread-height); isolation: isolate; }
+.experience-preview-stage { --spread-height: 560px; display: grid; min-height: var(--spread-height); isolation: isolate; container-type: inline-size; }
 .experience-preview-layer { grid-area: 1 / 1; min-width: 0; }
 .experience-projects { padding: 24px 12px 0; }
 .experience-projects .collection-ticket { width: fit-content; margin: 0 0 32px; }
@@ -41,6 +41,13 @@
 .experience-photo-1 .experience-photo-window { background: #e8e0d5; }
 .experience-photo-2 .experience-photo-window { background: #e0e9e8; }
 .experience-photo-window img { object-fit: contain; }
+/* Portrait prints follow the source proportions, with room for the two app screens. */
+.experience-photo-spread-portrait { height: calc(128cqw + 60px); container-type: inline-size; }
+.experience-photo-spread-portrait .experience-photo-0 { width: 56%; left: 3%; top: 10px; rotate: -6deg; }
+.experience-photo-spread-portrait .experience-photo-1 { width: 36%; right: 1%; top: 10cqw; rotate: 5deg; }
+.experience-photo-spread-portrait .experience-photo-2 { width: 36%; left: 10%; top: 48cqw; rotate: -4deg; }
+.experience-photo-spread-portrait .photo-physical-paper { padding: 7px 7px 0; }
+.experience-photo-spread-portrait figcaption { font-size: 12px; padding-block: 9px 11px; }
 .experience-photo-placeholder { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #5b6555; font: 13px/1.25 var(--font-receipt), monospace; }
 .experience-photo-placeholder svg { width: 38px; height: 30px; stroke: currentColor; stroke-width: 1; opacity: .65; }
 .experience-photo-placeholder > span:last-child { font-size: 11px; }
@@ -152,6 +159,7 @@
   .experience-preview-stage { --spread-height: 560px; }
   .experience-photo-2 { top: 280px; }
   .experience-photo-spread { max-width: 430px; margin-inline: auto; }
+  .experience-photo-spread-portrait { width: 100%; height: calc(min(128cqw, 550.4px) + 60px); }
   .experience-receipt { padding: 36px 22px 38px; }
   .receipt-header h3 { font-size: 36px; }
   .receipt-organization { font-size: 21px; }

@@ -1,0 +1,34 @@
+{
+  "tool": "Built-in image_gen",
+  "sources": {
+    "nutrition": "https://github.com/frxyoz/nutrition-app",
+    "mavuno": "https://www.figma.com/design/G64t6BKY3ahV7bnaLe1w8X/-FA26--Design-Template---Mavuno?node-id=14094-2",
+    "team": "User-provided original photo, resized without cropping"
+  },
+  "assets": [
+    {
+      "file": "coding-mind-nutrition-avocado.webp",
+      "kind": "AI-generated UI concept for backend food lookup API",
+      "prompt": "Use case: ui-mockup. Create a polished nutrition food lookup desktop app UI concept image for a developer portfolio. Flat straight-on screenshot, landscape 3:2, fill image with interface, no laptop or phone, no promotional headings or captions. App name 'Nutrition'. Light ivory background, muted sage accents, dark green typography, crisp restrained contemporary UI. Narrow sidebar with simple leaf symbol and 'Food search'. Main panel heading 'Food search', a search input containing 'Avocado' and green 'Search' button. Large food result card with a beautiful natural photograph of one halved avocado on a pale surface on left and heading 'Avocado', small 'Per 100 g', prominent '160 kcal' on right. Underneath three compact nutrient cards 'Carbohydrates' '8.5 g', 'Protein' '2 g', 'Fat' '14.7 g'. Bottom two small cards 'Vitamins' with 'K · E · C · B6', and 'Minerals' with 'Potassium · Magnesium'. Modest exact label 'AI estimate' near result. Spacious readable layout, subtle dividers and soft rounded corners, no gradients or marketing copy. This is an AI-generated visualization of an existing API's food analysis capability; do not add tracking, meal planning, health scoring or invented features."
+    },
+    {
+      "file": "coding-mind-nutrition-blueberries.webp",
+      "kind": "AI-generated UI concept for backend food lookup API",
+      "prompt": "Use case: ui-mockup. Create second screenshot concept of the Nutrition food lookup app for developer portfolio. Flat straight-on desktop app UI, landscape 3:2, no device, fill canvas with interface. Match a restrained ivory and sage green app, dark forest green crisp typography, slim left sidebar with leaf icon, 'Nutrition', single selected 'Food search'. Main heading 'Food search', rounded input 'Blueberries' and 'Search' button. Main results card featuring a beautiful natural closeup photo of fresh blueberries in a small white bowl, alongside heading 'Blueberries', badge 'AI estimate', 'Per 100 g', '57 kcal'. Beneath photo and result, three aligned cards 'Carbohydrates' '14.5 g', 'Protein' '0.7 g', 'Fat' '0.3 g'. Bottom 'Vitamins' 'C · K' and 'Minerals' 'Manganese · Potassium'. Carefully aligned readable UI with generous spacing and subtle borders. No marketing prose, no tracking dashboards, no meal plans, no invented functionality. This is a visual concept for an AI food analysis API."
+    },
+    {
+      "file": "hack4impact-mavuno-user-ai-chat.webp",
+      "kind": "Original Figma export of farmer-facing mobile user app",
+      "figmaNode": "15001:1361"
+    },
+    {
+      "file": "hack4impact-mavuno-user-chats.webp",
+      "kind": "Original Figma export of farmer-facing mobile user app",
+      "figmaNode": "15005:2574"
+    },
+    {
+      "file": "hack4impact-team.webp",
+      "kind": "Original team photo"
+    }
+  ]
+}

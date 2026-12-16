@@ -24,7 +24,8 @@ export interface Project {
 
 export interface TimelineEntry {
     /** Preview photos; omit for three placeholders, or use an empty array to hide the preview. */
-    photos?: { src: string; alt: string }[];
+    photos?: { src: string; alt: string; aspectRatio?: number }[];
+    photoLayout?: 'portrait';
     period: string;
     title: string;
     org: string;

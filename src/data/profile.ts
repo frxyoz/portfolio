@@ -52,6 +52,12 @@ export const profile: ProfileData = {
             title: 'Software Developer',
             org: 'Hack4Impact',
             orgUrl: 'https://www.cornellh4i.org/',
+            photoLayout: 'portrait',
+            photos: [
+                { src: '/experience/hack4impact-team.webp', alt: 'Cornell Hack4Impact team gathered on a staircase', aspectRatio: 1400 / 1750 },
+                { src: '/experience/hack4impact-mavuno-user-ai-chat.webp', alt: 'Mavuno user app AI conversation with a recorded cassava question and audio response', aspectRatio: 412 / 917 },
+                { src: '/experience/hack4impact-mavuno-user-chats.webp', alt: 'Mavuno user app chat list with favorites, support status filters, and bottom navigation', aspectRatio: 412 / 917 },
+            ],
         },
         {
             period: '2025 — present',
@@ -65,6 +71,10 @@ export const profile: ProfileData = {
             title: 'Software Engineering Intern',
             org: 'Coding Mind',
             orgUrl: 'https://codingmind.com/',
+            photos: [
+                { src: '/experience/coding-mind-nutrition-avocado.webp', alt: 'AI-generated nutrition app UI concept showing avocado nutrient estimates' },
+                { src: '/experience/coding-mind-nutrition-blueberries.webp', alt: 'AI-generated nutrition app UI concept showing blueberry nutrient estimates' },
+            ],
         },
     ],
     socialLinks: [
