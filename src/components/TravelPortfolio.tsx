@@ -23,12 +23,7 @@ import SignatureOutro from "./SignatureOutro";
 import { Star } from "./Star";
 import ExperienceSection from "./ExperienceSection";
 import EducationSkills from "./EducationSkills";
-import { ClothButton, CollectionTicket, Paperclip } from "./ScrapbookDetails";
-
-const collectionYears = [...new Set(projects.map((project) => project.year))].sort();
-const collectionPeriod = collectionYears
-  .filter((_, index) => index === 0 || index === collectionYears.length - 1)
-  .join("—");
+import { ClothButton, Paperclip } from "./ScrapbookDetails";
 
 function StarBorder() {
   return (
@@ -548,6 +543,7 @@ export default function TravelPortfolio() {
             </StarStory>
           )}
         </section>
+        <ExperienceSection onOpenProject={openProject} />
         <section
           id="projects"
           className="projects-section content-section"
@@ -564,7 +560,6 @@ export default function TravelPortfolio() {
                 THINGS I’VE MADE<span className="heading-period">.</span>
               </h2>
             </div>
-            <CollectionTicket count={projects.length} years={collectionPeriod} />
           </div>
           <div className="project-collection">
             {projects.map((project, i) => (
@@ -654,7 +649,6 @@ export default function TravelPortfolio() {
             ))}
           </div>
         </section>
-        <ExperienceSection />
         <EducationSkills />
         <section
           id="contact"
