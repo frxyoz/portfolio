@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
     m,
     useScroll,
@@ -80,6 +80,16 @@ export default function SignatureOutro() {
     const ref = useRef<HTMLElement>(null);
     const reduced = useReducedMotionSafe();
     const [outroVisible, setOutroVisible] = useState(false);
+    const [stageInView, setStageInView] = useState(false);
+    useEffect(() => {
+        const stage = ref.current?.querySelector(".outro-stage");
+        if (!stage) return;
+        const observer = new IntersectionObserver(([entry]) => {
+            setStageInView(entry.isIntersecting && entry.intersectionRatio >= 0.6);
+        }, { threshold: [0, 0.6] });
+        observer.observe(stage);
+        return () => observer.disconnect();
+    }, []);
     const { scrollYProgress } = useScroll({
         target: ref,
         offset: ["start start", "end end"],
@@ -106,7 +116,7 @@ export default function SignatureOutro() {
     return (
         <section
             ref={ref}
-            className="outro-section"
+            className={`outro-section${stageInView ? " outro-in-view" : ""}`}
             id="outro"
             tabIndex={0}
             aria-label="Closing signature and links"

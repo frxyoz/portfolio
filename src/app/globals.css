@@ -1162,6 +1162,11 @@ html {
   box-shadow: 1px 3px 8px #352c2310;
   color: var(--muted);
   font: 400 12px/1.4 var(--font-sign), sans-serif;
+  transition: opacity 350ms var(--ease-out);
+}
+body:has(.outro-in-view) .sound-toggle:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
 }
 .sound-toggle svg { width: 18px; height: 18px; }
 .sound-toggle:hover, .sound-toggle[aria-pressed="true"] { color: var(--ink); }

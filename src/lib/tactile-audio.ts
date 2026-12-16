@@ -21,12 +21,12 @@ export function createTactileAudio() {
     // A soft rubbery body with a quick, bright lip; four subtle pitch variations.
     const pitch = [1, 0.96, 1.04, 1.01][popIndex++ % 4];
     const duration = hover ? 0.09 : 0.15;
-    const volume = hover ? 0.09 : 0.38;
+    const volume = hover ? 0.07 : 0.38;
     const body = context.createOscillator();
     const bodyGain = context.createGain();
     body.type = "sine";
-    body.frequency.setValueAtTime(820 * pitch, now);
-    body.frequency.exponentialRampToValueAtTime(310 * pitch, now + 0.025);
+    body.frequency.setValueAtTime((hover ? 520 : 820) * pitch, now);
+    body.frequency.exponentialRampToValueAtTime((hover ? 260 : 310) * pitch, now + 0.025);
     body.frequency.exponentialRampToValueAtTime(135 * pitch, now + duration);
     bodyGain.gain.setValueAtTime(0.0001, now);
     bodyGain.gain.exponentialRampToValueAtTime(volume, now + 0.003);
@@ -36,6 +36,9 @@ export function createTactileAudio() {
     body.start(now);
     body.stop(now + duration);
     body.onended = () => { body.disconnect(); bodyGain.disconnect(); };
+
+    // Hover uses only the rounded body, without the brighter click transient.
+    if (hover) return;
 
     const lip = context.createOscillator();
     const lipGain = context.createGain();
