@@ -53,6 +53,9 @@ export default function ExperienceReceipt({ active, onPreview }: {
                 onPointerEnter={(event) => {
                   if (event.pointerType === "mouse") onPreview(index);
                 }}
+                onPointerLeave={(event) => {
+                  if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) onPreview(null);
+                }}
                 onFocus={() => onPreview(index)}
               >
                 <button
