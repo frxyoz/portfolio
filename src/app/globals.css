@@ -503,7 +503,7 @@ html {
   gap: 45px;
   padding: 44px;
   border: 1px solid #b5a582;
-  transform: rotate(1deg);
+  transform: none;
   box-shadow: var(--paper-shadow);
 }
 .postcard-message {

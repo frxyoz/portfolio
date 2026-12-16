@@ -117,7 +117,7 @@ function ContactPostcard() {
     }
   }
   return (
-    <div className="contact-postcard paper">
+    <div className="contact-postcard paper" data-delivery={status}>
       <div className="postcard-message">
         <h3>Olric Zeng</h3>
         <p>For projects and opportunities.</p>

@@ -50,8 +50,19 @@
 .motion-word { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
 .motion-letter { display: inline-block; }
 @media (max-width: 480px) { .hero-license-scene { max-width: 340px; } }
+@media (prefers-reduced-motion: no-preference) {
+
+ .contact-postcard[data-delivery="sending"] .postage-stamp > svg { animation: postage-dispatch 1100ms ease-in-out 2; }
+ .contact-postcard[data-delivery="sent"] .postage-stamp { animation: postage-delivered 750ms var(--ease-out) both; }
+}
+@keyframes postage-dispatch { 50% { transform: translate(0,-10px) rotate(85deg) scale(.8); } }
+@keyframes postage-delivered { 30% { transform: scale(1.16) rotate(-10deg); } 65% { transform: scale(.95) rotate(3deg); } to { transform: none; } }
 .contact-heading h2 .motion-word, .contact-heading h2 .motion-letter { color: inherit; }
 
 /* Arrival is one uninterrupted glide, independent of hover feedback. */
 .experience-project-card[data-entrance-active] .experience-project-surface { translate: 0 0; rotate: 0deg; transform: none; }
+
+
 @media (prefers-reduced-motion: no-preference) { .experience-project-card { translate: 0 var(--card-arrival-y, 0px); } }
+/* Contact remains front-facing through its entire fade-in. */
+.travel-portfolio .contact-postcard { transform: none; translate: none; rotate: none; }

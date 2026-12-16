@@ -129,22 +129,25 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
           defaults: { ease: "expo.out" },
         })
           .from(postcard, {
-            y: 65, rotation: -5, rotationX: 14, transformPerspective: 1100,
-            transformOrigin: "50% 100%", duration: 1.15, clearProps: "transform,transformOrigin",
+            opacity: .55, duration: .8, clearProps: "opacity",
           })
           .from(select(".contact-heading > svg"), {
-            scale: 0.65, rotation: -65, duration: 0.8, stagger: 0.12, clearProps: "transform",
+            opacity: .4, duration: .65, stagger: .08, clearProps: "opacity",
           }, 0.12)
           .from(postcard.querySelector(".postcard-message"), {
-            clipPath: "inset(0 100% 0 0)", duration: 0.8, clearProps: "clipPath",
+            opacity: .55, duration: .65, clearProps: "opacity",
           }, 0.22)
           .from(postcard.querySelector(".postage-stamp"), {
-            scale: 1.35, rotation: 12, opacity: 0, duration: 0.5,
-            ease: "power3.out", clearProps: "transform,opacity",
+            opacity: .3, duration: .5,
+            ease: "power2.out", clearProps: "opacity",
           }, 0.38)
           .from(postcard.querySelectorAll(".postmark path, .postmark circle"), {
             strokeDashoffset: 1, duration: 0.65, stagger: 0.07, clearProps: "strokeDashoffset",
-          }, 0.62);
+          }, 0.62)
+          .from(postcard.querySelectorAll(".postcard-address label, .address-lines > *, .contact-socials > a"), {
+            opacity: .55, duration: .5, stagger: .04,
+            clearProps: "opacity",
+          }, .45);
       }
       return () => { restoreHeadings.forEach(restore => restore()); select("[data-entrance-active]").forEach((element: HTMLElement) => element.removeAttribute("data-entrance-active")); };
     }, root);
