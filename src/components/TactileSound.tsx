@@ -1,14 +1,31 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createTactileAudio, type Material } from "@/lib/tactile-audio";
 
-/** Explicit opt-in stays active across routes; nothing plays on page load. */
+/** Sound starts enabled; audio unlocks on interaction and stays quiet on page load. */
 export default function TactileSound() {
-  const [enabled, setEnabled] = useState(false);
+  const [enabled, setEnabled] = useState(true);
   const [unavailable, setUnavailable] = useState(false);
   const audio = useRef<ReturnType<typeof createTactileAudio> | null>(null);
-  const enabledRef = useRef(false);
+  const enabledRef = useRef(true);
+
+  const enableAudio = useCallback(async () => {
+    try {
+      audio.current ??= createTactileAudio();
+      const current = audio.current;
+      await current.enable();
+      // Muting or unmounting while resume is pending must not start playback.
+      return enabledRef.current && audio.current === current ? current : null;
+    } catch {
+      enabledRef.current = false;
+      audio.current?.dispose();
+      audio.current = null;
+      setEnabled(false);
+      setUnavailable(true);
+      return null;
+    }
+  }, []);
 
   async function toggle() {
     if (enabledRef.current) {
@@ -17,19 +34,10 @@ export default function TactileSound() {
       setEnabled(false);
       return;
     }
-    try {
-      audio.current ??= createTactileAudio();
-      await audio.current.enable();
-      enabledRef.current = true;
-      setEnabled(true);
-      audio.current.play("paper");
-    } catch {
-      enabledRef.current = false;
-      audio.current?.dispose();
-      audio.current = null;
-      setEnabled(false);
-      setUnavailable(true);
-    }
+    enabledRef.current = true;
+    setEnabled(true);
+    const current = await enableAudio();
+    current?.play("paper");
   }
 
   useEffect(() => {
@@ -41,9 +49,16 @@ export default function TactileSound() {
       if (material !== "paper" && material !== "metal" && material !== "stamp") return null;
       return { element, material: material as Material };
     };
-    const click = (event: MouseEvent) => {
+    const unlock = (event: Event) => {
+      if (!enabledRef.current || document.hidden) return;
+      if (event.target instanceof Element && event.target.closest(".sound-toggle")) return;
+      void enableAudio();
+    };
+    const click = async (event: MouseEvent) => {
       const hit = target(event);
-      if (hit) audio.current?.play(hit.material);
+      if (!hit) return;
+      const current = await enableAudio();
+      current?.play(hit.material);
     };
     const hover = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
@@ -55,17 +70,21 @@ export default function TactileSound() {
       const hit = target(event);
       if (hit?.element.matches(":focus-visible")) audio.current?.play(hit.material, true);
     };
+    document.addEventListener("pointerdown", unlock, true);
+    document.addEventListener("keydown", unlock, true);
     document.addEventListener("click", click);
     document.addEventListener("pointerover", hover);
     document.addEventListener("focusin", focus);
     return () => {
+      document.removeEventListener("pointerdown", unlock, true);
+      document.removeEventListener("keydown", unlock, true);
       document.removeEventListener("click", click);
       document.removeEventListener("pointerover", hover);
       document.removeEventListener("focusin", focus);
       audio.current?.dispose();
       audio.current = null;
     };
-  }, []);
+  }, [enableAudio]);
 
   return (
     <button className="sound-toggle" type="button" onClick={toggle}

@@ -74,7 +74,7 @@ export function useStarPlay(ref: RefObject<HTMLDivElement | null>) {
         const svg = button.querySelector("svg")!;
         for (let i = 0; i < 8; i++) {
           const chip = document.createElement("span");
-          chip.className = `star-chip star-${["blue", "pink", "yellow", "green"][i % 4]}`;
+          chip.className = "star-chip";
           chip.append(svg.cloneNode(true));
           layer.append(chip);
           const angle = i / 8 * Math.PI * 2 - Math.PI / 2;
@@ -93,25 +93,6 @@ export function useStarPlay(ref: RefObject<HTMLDivElement | null>) {
         root.classList.toggle("page-is-hidden", document.hidden);
         if (document.hidden) reset();
       };
-      const cards = Array.from(root.querySelectorAll<HTMLElement>(".project-snapshot"));
-      const tiltCard = (event: PointerEvent) => {
-        if (event.pointerType !== "mouse") return;
-        const card = event.currentTarget as HTMLElement;
-        const box = card.getBoundingClientRect();
-        const x = (event.clientX - box.left) / box.width - .5;
-        const y = (event.clientY - box.top) / box.height - .5;
-        card.style.setProperty("--card-rx", `${-y * 9}deg`);
-        card.style.setProperty("--card-ry", `${x * 9}deg`);
-      };
-      const settleCard = (event: PointerEvent) => {
-        const card = event.currentTarget as HTMLElement;
-        card.style.removeProperty("--card-rx");
-        card.style.removeProperty("--card-ry");
-      };
-      cards.forEach((card) => {
-        card.addEventListener("pointermove", tiltCard);
-        card.addEventListener("pointerleave", settleCard);
-      });
       visibility();
       hero.addEventListener("pointermove", move);
       hero.addEventListener("pointerleave", reset);
@@ -119,12 +100,6 @@ export function useStarPlay(ref: RefObject<HTMLDivElement | null>) {
       document.addEventListener("visibilitychange", visibility);
       return () => {
         cancelAnimationFrame(pointerFrame);
-        cards.forEach((card) => {
-          card.removeEventListener("pointermove", tiltCard);
-          card.removeEventListener("pointerleave", settleCard);
-          card.style.removeProperty("--card-rx");
-          card.style.removeProperty("--card-ry");
-        });
         hero.removeEventListener("pointermove", move);
         hero.removeEventListener("pointerleave", reset);
         hero.removeEventListener("click", burst);

@@ -15,18 +15,6 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const select = gsap.utils.selector(root);
-      select(".project-entry").forEach((entry: HTMLElement, index: number) => {
-        gsap.timeline({
-          scrollTrigger: { trigger: entry, start: "top 88%", toggleActions: "play none none none" },
-          defaults: { ease: "power3.out", duration: 0.75, clearProps: "all" },
-        }).from(entry.querySelector(".project-art"), {
-          x: index % 2 ? 32 : -32, y: 18, rotation: index % 2 ? 6 : -6,
-          opacity: 0, scale: 0.97,
-        }).from(entry.querySelector(".project-entry-copy"), {
-          y: 16, opacity: 0, duration: 0.55,
-        }, 0.12);
-      });
-
       gsap.from(select(".experience-receipt"), {
         yPercent: -105, duration: 2.2, ease: "power1.inOut", clearProps: "all",
         scrollTrigger: { trigger: select(".receipt-machine")[0], start: "top 85%", toggleActions: "play none none none" },
@@ -50,7 +38,7 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
     // Keyboard navigation never waits for an offscreen entrance to finish.
     const revealFocus = (event: FocusEvent) => {
       if (!(event.target instanceof Element)) return;
-      const section = event.target.closest(".project-entry, .receipt-machine, .credentials-chapter, .contact-section");
+      const section = event.target.closest(".receipt-machine, .credentials-chapter, .contact-section");
       if (!section) return;
       ScrollTrigger.getAll().forEach((trigger) => {
         if (trigger.trigger && section.contains(trigger.trigger)) trigger.animation?.progress(1);

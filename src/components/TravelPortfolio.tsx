@@ -13,7 +13,6 @@ import { useStarIntro } from "@/hooks/useStarIntro";
 import StarIntro from "./StarIntro";
 import Image from "next/image";
 import { LazyMotion, domAnimation } from "framer-motion";
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
@@ -24,7 +23,6 @@ import SignatureOutro from "./SignatureOutro";
 import { Star } from "./Star";
 import ExperienceSection from "./ExperienceSection";
 import EducationSkills from "./EducationSkills";
-import { ClothButton, Paperclip } from "./ScrapbookDetails";
 
 const ProjectDialog = dynamic(() => import("./ProjectDialog"));
 
@@ -34,7 +32,7 @@ function StarBorder() {
       {(["top", "bottom", "left", "right"] as const).map((side) => (
         <div className={`star-border-${side}`} key={side}>
           {Array.from(
-            { length: side === "top" || side === "bottom" ? 17 : 8 },
+            { length: side === "top" || side === "bottom" ? 17 : 14 },
             (_, i) => (
               <Star key={i} />
             ),
@@ -424,111 +422,6 @@ export default function TravelPortfolio() {
           )}
         </section>
         <ExperienceSection onOpenProject={openProject} />
-        <section
-          id="projects"
-          className="projects-section content-section"
-          aria-labelledby="projects-heading"
-        >
-          <div className="collection-stars" aria-hidden="true">
-            <Star className="collection-star-blue" />
-            <Star className="collection-star-pink" />
-            <Star className="collection-star-yellow" />
-          </div>
-          <div className="section-heading">
-            <div>
-              <h2 id="projects-heading">
-                THINGS I’VE MADE<span className="heading-period">.</span>
-              </h2>
-            </div>
-          </div>
-          <div className="project-collection">
-            {projects.map((project, i) => (
-              <article
-                className={`project-entry project-entry-${i}`}
-                key={project.id}
-              >
-                <div className="project-snapshot">
-                  {project.href ? (
-                    <Link
-                      className="snapshot-open"
-                      data-sound={i === 0 ? "metal" : "paper"}
-                      href={project.href}
-                      aria-label={`Read ${project.name} field notes`}
-                    />
-                  ) : (
-                    <button
-                      className="snapshot-open"
-                      data-sound={i === 0 ? "metal" : "paper"}
-                      onClick={() => openProject(project)}
-                      aria-label={`Take a closer look at ${project.name}`}
-                    />
-                  )}
-                  <div className={`project-art art-${project.id}`} aria-hidden="true">
-                    <Star className={`snapshot-star star-${["yellow", "blue", "pink", "green"][i % 4]}`} />
-                    {project.mockImage ? (
-                      <Image
-                        src={project.mockImage}
-                        alt=""
-                        width={project.mockSize?.[0] ?? 1200}
-                        height={project.mockSize?.[1] ?? 700}
-                        sizes="(max-width: 700px) 80vw, 360px"
-                      />
-                    ) : (
-                      <div className="minddo-art">
-                        <Star />
-                        <span>
-                          an idea in.
-                          <br />a showcase out.
-                        </span>
-                        <div className="pipeline-dots">
-                          <i />
-                          <i />
-                          <i />
-                        </div>
-                      </div>
-                    )}
-                    {i === 0 && <Paperclip />}
-                    {i === 2 && (
-                      <ClothButton
-                        className={`project-cloth-button button-color-${i}`}
-                      />
-                    )}
-                    {i === 1 && <span className="snapshot-tape" />}
-                    <span className="project-ticket">{project.year}</span>
-                  </div>
-                </div>
-                <div className="project-entry-copy">
-                  <h3>{project.name}</h3>
-                  <p className="project-category">{project.subtitle}</p>
-                  <p>{project.desc}</p>
-                  {project.award && (
-                    <p className="award">
-                      <Star />
-                      {project.award}
-                    </p>
-                  )}
-                  <div className="project-tags">
-                    {project.stack.slice(0, 4).map((item) => (
-                      <span key={item.name}>{item.name}</span>
-                    ))}
-                  </div>
-                  {project.href ? (
-                    <Link className="project-open" href={project.href}>
-                      Read the field notes <span aria-hidden="true">↗</span>
-                    </Link>
-                  ) : (
-                    <button
-                      className="project-open"
-                      onClick={() => openProject(project)}
-                    >
-                      Take a closer look <span aria-hidden="true">↗</span>
-                    </button>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
         <EducationSkills />
         <section
           id="contact"

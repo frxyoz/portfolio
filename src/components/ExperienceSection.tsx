@@ -58,7 +58,7 @@ export default function ExperienceSection({ onOpenProject }: { onOpenProject: (p
             inert={!!entry}
           >
             <CollectionTicket count={projects.length} years={collectionPeriod} />
-            <ul className="experience-project-cards" aria-label="Project collection">
+            <ul id="projects" className="experience-project-cards" aria-label="Project collection">
               {projects.map((project) => {
                 const label = (
                   <>

@@ -1046,6 +1046,10 @@ html {
   width: 24px;
   flex-direction: column;
 }
+.star-border-left svg:nth-child(n + 9),
+.star-border-right svg:nth-child(n + 9) {
+  display: none;
+}
 .star-border-left {
   left: 0;
 }
@@ -1217,18 +1221,26 @@ html {
     inset: 10px;
   }
   .star-border svg {
-    width: 18px;
-    height: 18px;
+    width: 14px;
+    height: 14px;
+  }
+  .star-border-top svg:nth-child(n + 12),
+  .star-border-bottom svg:nth-child(n + 12) {
+    display: none;
+  }
+  .star-border-left svg:nth-child(n + 9),
+  .star-border-right svg:nth-child(n + 9) {
+    display: block;
   }
   .star-border-top,
-.star-border-bottom {
-    height: 18px;
+  .star-border-bottom {
+    height: 14px;
   }
   .star-border-left,
-.star-border-right {
-    width: 18px;
-    top: 27px;
-    bottom: 27px;
+  .star-border-right {
+    width: 14px;
+    top: 26px;
+    bottom: 26px;
   }
   .portrait-ground {
     min-height: 300px;
@@ -1264,6 +1276,10 @@ html {
   }
 }
 @media (max-width: 480px) {
+  .star-border-top svg:nth-child(n + 10),
+  .star-border-bottom svg:nth-child(n + 10) {
+    display: none;
+  }
   .id-section {
     min-height: max(740px, 100svh);
     padding: 70px 36px 75px;
