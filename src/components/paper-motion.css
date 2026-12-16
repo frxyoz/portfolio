@@ -44,3 +44,10 @@
 @media (prefers-reduced-motion: reduce) {
   .post-button::before { transition: none; }
 }
+
+/* Scroll layers have their own coordinate systems, apart from entrances and hover. */
+.hero-license-scene { width: 100%; max-width: 820px; perspective: 1400px; }
+.motion-word { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.motion-letter { display: inline-block; }
+@media (max-width: 480px) { .hero-license-scene { max-width: 340px; } }
+.contact-heading h2 .motion-word, .contact-heading h2 .motion-letter { color: inherit; }

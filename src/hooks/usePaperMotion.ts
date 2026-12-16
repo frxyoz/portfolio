@@ -15,6 +15,55 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const select = gsap.utils.selector(root);
+      // Distinct scroll layers keep interaction and entrance transforms independent.
+      const hero = select(".id-section")[0];
+      if (hero) {
+        gsap.to(select(".hero-license-scene"), {
+          y: 135, scale: .86, rotation: -7, ease: "none",
+          scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: .65 },
+        });
+        gsap.to(select(".hero-stars"), {
+          yPercent: -22, scale: 1.22, rotation: 13, ease: "none",
+          scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: .9 },
+        });
+      }
+
+      const restoreHeadings: (() => void)[] = [];
+      select(".experience-left > h2, .credentials-chapter > h2, .contact-heading > h2").forEach((heading: HTMLElement) => {
+        const originalLabel = heading.getAttribute("aria-label");
+        heading.setAttribute("aria-label", heading.textContent ?? "");
+        const replacements: { source: Text; nodes: Node[] }[] = [];
+        Array.from(heading.childNodes).forEach((source) => {
+          if (!(source instanceof Text)) return;
+          const fragment = document.createDocumentFragment();
+          const nodes: Node[] = [];
+          (source.textContent ?? "").split(/(\s+)/).forEach((word) => {
+            if (/^\s+$/.test(word)) {
+              const space = document.createTextNode(word); nodes.push(space); fragment.append(space); return;
+            }
+            if (!word) return;
+            const wrapper = document.createElement("span");
+            wrapper.className = "motion-word"; wrapper.setAttribute("aria-hidden", "true");
+            Array.from(word).forEach((letter) => {
+              const glyph = document.createElement("span"); glyph.className = "motion-letter";
+              glyph.textContent = letter; wrapper.append(glyph);
+            });
+            nodes.push(wrapper); fragment.append(wrapper);
+          });
+          replacements.push({ source, nodes }); source.replaceWith(fragment);
+        });
+        gsap.from(heading.querySelectorAll(".motion-letter"), {
+          yPercent: 115, rotation: (i: number) => i % 2 ? 16 : -16,
+          transformOrigin: "50% 100%", duration: 1.05,
+          stagger: { amount: .38 }, ease: "expo.out", clearProps: "transform,transformOrigin",
+          scrollTrigger: { trigger: heading, start: "top 91%", once: true },
+        });
+        restoreHeadings.push(() => {
+          replacements.forEach(({ source, nodes }) => { if (nodes[0]?.parentNode) nodes[0].parentNode.replaceChild(source, nodes[0]); nodes.slice(1).forEach(node => node.parentNode?.removeChild(node)); });
+          if (originalLabel === null) heading.removeAttribute("aria-label"); else heading.setAttribute("aria-label", originalLabel);
+        });
+      });
+
       const machine = select(".receipt-machine")[0];
       const receipt = select(".experience-receipt");
       if (machine) {
@@ -98,6 +147,7 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
             strokeDashoffset: 1, duration: 0.65, stagger: 0.07, clearProps: "strokeDashoffset",
           }, 0.62);
       }
+      return () => restoreHeadings.forEach(restore => restore());
     }, root);
 
     // Keyboard users never wait for an entrance to finish before reaching its controls.

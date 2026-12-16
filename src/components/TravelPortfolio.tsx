@@ -341,6 +341,7 @@ export default function TravelPortfolio() {
               );
             })}
           </div>
+          <div className="hero-license-scene">
           <article className="travel-id paper">
             <StarBorder />
             <figure className="id-photo">
@@ -396,6 +397,7 @@ export default function TravelPortfolio() {
               </div>
             </div>
           </article>
+          </div>
           {HERO_STAR_STORIES_ENABLED && active && discovery !== null && (
             <StarStory
               key={discovery.index}
