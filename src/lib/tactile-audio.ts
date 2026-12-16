@@ -1,4 +1,4 @@
-export type Material = "paper" | "metal" | "stamp";
+export type Material = "paper" | "metal" | "stamp" | "pop";
 
 /** A small, dry material palette; no downloads, music, or ambient playback. */
 export function createTactileAudio() {
@@ -15,16 +15,57 @@ export function createTactileAudio() {
   }
   let lastClick = -Infinity;
   let lastHover = -Infinity;
+  let popIndex = 0;
+
+  function pop(now: number, hover: boolean) {
+    // A soft rubbery body with a quick, bright lip; four subtle pitch variations.
+    const pitch = [1, 0.96, 1.04, 1.01][popIndex++ % 4];
+    const duration = hover ? 0.09 : 0.15;
+    const volume = hover ? 0.09 : 0.38;
+    const body = context.createOscillator();
+    const bodyGain = context.createGain();
+    body.type = "sine";
+    body.frequency.setValueAtTime(820 * pitch, now);
+    body.frequency.exponentialRampToValueAtTime(310 * pitch, now + 0.025);
+    body.frequency.exponentialRampToValueAtTime(135 * pitch, now + duration);
+    bodyGain.gain.setValueAtTime(0.0001, now);
+    bodyGain.gain.exponentialRampToValueAtTime(volume, now + 0.003);
+    bodyGain.gain.exponentialRampToValueAtTime(volume * 0.45, now + 0.028);
+    bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    body.connect(bodyGain).connect(output);
+    body.start(now);
+    body.stop(now + duration);
+    body.onended = () => { body.disconnect(); bodyGain.disconnect(); };
+
+    const lip = context.createOscillator();
+    const lipGain = context.createGain();
+    lip.type = "triangle";
+    lip.frequency.setValueAtTime(1500 * pitch, now);
+    lip.frequency.exponentialRampToValueAtTime(480 * pitch, now + 0.025);
+    lipGain.gain.setValueAtTime(0.0001, now);
+    lipGain.gain.exponentialRampToValueAtTime(volume * 0.12, now + 0.002);
+    lipGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+    lip.connect(lipGain).connect(output);
+    lip.start(now);
+    lip.stop(now + 0.04);
+    lip.onended = () => { lip.disconnect(); lipGain.disconnect(); };
+  }
 
   function play(material: Material, hover = false) {
     if (context.state !== "running") return;
     const now = context.currentTime;
+    // Interaction cooldowns keep advancing while the audio clock is suspended.
+    const eventTime = performance.now() / 1000;
     if (hover) {
-      if (now - lastHover < 0.24 || now - lastClick < 0.12) return;
-      lastHover = now;
+      if (eventTime - lastHover < 0.24 || eventTime - lastClick < 0.12) return;
+      lastHover = eventTime;
     } else {
-      if (now - lastClick < 0.08) return;
-      lastClick = now;
+      if (eventTime - lastClick < 0.08) return;
+      lastClick = eventTime;
+    }
+    if (material === "pop") {
+      pop(now, hover);
+      return;
     }
     const duration = hover ? 0.055 : material === "paper" ? 0.14 : 0.11;
     const gain = context.createGain();

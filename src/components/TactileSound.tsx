@@ -46,7 +46,7 @@ export default function TactileSound() {
       const element = event.target.closest<HTMLElement>("[data-sound]");
       if (!element || element.closest('[inert], [aria-disabled="true"], :disabled')) return null;
       const material = element.dataset.sound;
-      if (material !== "paper" && material !== "metal" && material !== "stamp") return null;
+      if (material !== "paper" && material !== "metal" && material !== "stamp" && material !== "pop") return null;
       return { element, material: material as Material };
     };
     const unlock = (event: Event) => {
@@ -64,11 +64,11 @@ export default function TactileSound() {
       if (event.pointerType !== "mouse") return;
       const hit = target(event);
       if (!hit || (event.relatedTarget instanceof Node && hit.element.contains(event.relatedTarget))) return;
-      audio.current?.play(hit.material, true);
+      audio.current?.play(hit.material === "pop" ? "paper" : hit.material, true);
     };
     const focus = (event: FocusEvent) => {
       const hit = target(event);
-      if (hit?.element.matches(":focus-visible")) audio.current?.play(hit.material, true);
+      if (hit?.element.matches(":focus-visible")) audio.current?.play(hit.material === "pop" ? "paper" : hit.material, true);
     };
     document.addEventListener("pointerdown", unlock, true);
     document.addEventListener("keydown", unlock, true);

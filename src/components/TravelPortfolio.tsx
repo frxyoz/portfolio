@@ -291,7 +291,7 @@ export default function TravelPortfolio() {
               return (
                 <button
                   key={index}
-                  data-sound="paper"
+                  data-sound="pop"
                   className={`discovery-star star-${["blue", "pink", "yellow", "green"][index % 4]}`}
                   style={
                     {
