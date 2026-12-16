@@ -12,7 +12,7 @@ export default function SmoothScroll() {
 
   useEffect(() => {
     const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
+    media.add("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)", () => {
       const lenis = new Lenis({
         lerp: 0.1,
         smoothWheel: true,
@@ -23,7 +23,6 @@ export default function SmoothScroll() {
       const tick = (seconds: number) => lenis.raf(seconds * 1000);
       lenis.on("scroll", updateScrollAnimations);
       gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
 
       // Modal wheel events stay native; background inertia stops immediately.
       const syncLock = () => {

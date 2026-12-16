@@ -22,16 +22,31 @@ export function useStarPlay(ref: RefObject<HTMLDivElement | null>) {
           rotation: gsap.quickTo(artwork, "rotation", { duration: .7, ease: "power3.out" }),
         };
       });
-      const reset = () => followers.forEach(({ x, y, rotation }) => { x(0); y(0); rotation(0); });
-      const move = (event: PointerEvent) => {
-        if (event.pointerType !== "mouse" || document.hidden) return;
-        followers.forEach(({ button, x, y, rotation }) => {
-          const box = button.getBoundingClientRect();
-          const dx = event.clientX - box.left - box.width / 2;
-          const dy = event.clientY - box.top - box.height / 2;
+      let pointerFrame = 0;
+      let pointerX = 0;
+      let pointerY = 0;
+      const reset = () => {
+        cancelAnimationFrame(pointerFrame);
+        pointerFrame = 0;
+        followers.forEach(({ x, y, rotation }) => { x(0); y(0); rotation(0); });
+      };
+      const updateFollowers = () => {
+        pointerFrame = 0;
+        // Read geometry together before GSAP writes transforms.
+        const bounds = followers.map(({ button }) => button.getBoundingClientRect());
+        followers.forEach(({ x, y, rotation }, index) => {
+          const box = bounds[index];
+          const dx = pointerX - box.left - box.width / 2;
+          const dy = pointerY - box.top - box.height / 2;
           const reach = Math.max(0, 1 - Math.hypot(dx, dy) / 240);
           x(dx * reach * .24); y(dy * reach * .24); rotation(dx * reach * .12);
         });
+      };
+      const move = (event: PointerEvent) => {
+        if (event.pointerType !== "mouse" || document.hidden) return;
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        if (!pointerFrame) pointerFrame = requestAnimationFrame(updateFollowers);
       };
       const play = (element: HTMLElement, frames: Keyframe[], options: KeyframeAnimationOptions) => {
         const animation = element.animate(frames, options);
@@ -103,6 +118,7 @@ export function useStarPlay(ref: RefObject<HTMLDivElement | null>) {
       hero.addEventListener("click", burst);
       document.addEventListener("visibilitychange", visibility);
       return () => {
+        cancelAnimationFrame(pointerFrame);
         cards.forEach((card) => {
           card.removeEventListener("pointermove", tiltCard);
           card.removeEventListener("pointerleave", settleCard);

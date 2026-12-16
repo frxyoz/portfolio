@@ -37,8 +37,8 @@ export const profile: ProfileData = {
             org: 'SiteFit',
             orgUrl: 'https://www.linkedin.com/in/sitefit-ai-48b2183b9',
             photos: [
-                { src: '/experience/sitefit-medical-office.png', alt: 'SiteFit medical office site plan with parking and landscaping' },
-                { src: '/experience/sitefit-zoning.png', alt: 'SiteFit site plan with zoning requirements and compliance results' },
+                { src: '/experience/sitefit-medical-office.webp', alt: 'SiteFit medical office site plan with parking and landscaping' },
+                { src: '/experience/sitefit-zoning.webp', alt: 'SiteFit site plan with zoning requirements and compliance results' },
             ],
         },
         {
