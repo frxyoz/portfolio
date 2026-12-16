@@ -18,7 +18,8 @@ const receiptFont = localFont({
 export default function ExperienceSection() {
   const [active, setActive] = useState<number | null>(null);
   const reduced = useReducedMotionSafe();
-  const entry = active === null ? null : profile.timeline[active];
+  const selectedEntry = active === null ? null : profile.timeline[active];
+  const entry = selectedEntry?.photos?.length === 0 ? null : selectedEntry;
   const introduction = `${profile.tagline.split(". ").slice(0, 2).join(". ")}.`;
 
   return (
@@ -60,8 +61,7 @@ export default function ExperienceSection() {
               transition={{ duration: reduced ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
             >
                 <div className="experience-photo-spread">
-                  {[0, 1, 2].map((index) => {
-                    const photo = entry.photos?.[index];
+                  {(entry.photos ?? [null, null, null]).map((photo, index) => {
                     return (
                       <m.figure
                         className={`experience-photo experience-photo-${index}`}

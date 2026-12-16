@@ -19,7 +19,7 @@
 .experience-photo-window { position: relative; aspect-ratio: 1.45; overflow: hidden; background: #e4e9df; }
 .experience-photo-1 .experience-photo-window { background: #e8e0d5; }
 .experience-photo-2 .experience-photo-window { background: #e0e9e8; }
-.experience-photo-window img { object-fit: cover; }
+.experience-photo-window img { object-fit: contain; }
 .experience-photo-placeholder { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #5b6555; font: 13px/1.25 var(--font-receipt), monospace; }
 .experience-photo-placeholder svg { width: 38px; height: 30px; stroke: currentColor; stroke-width: 1; opacity: .65; }
 .experience-photo-placeholder > span:last-child { font-size: 11px; }

@@ -29,12 +29,17 @@ export const profile: ProfileData = {
             title: 'Software Development Intern',
             org: 'Amazon Web Services',
             orgUrl: 'https://aws.amazon.com/',
+            photos: [],
         },
         {
             period: '2026',
             title: 'Software Engineering Intern',
             org: 'SiteFit',
             orgUrl: 'https://www.linkedin.com/in/sitefit-ai-48b2183b9',
+            photos: [
+                { src: '/experience/sitefit-medical-office.png', alt: 'SiteFit medical office site plan with parking and landscaping' },
+                { src: '/experience/sitefit-zoning.png', alt: 'SiteFit site plan with zoning requirements and compliance results' },
+            ],
         },
         {
             period: '2025 — present',
@@ -47,6 +52,7 @@ export const profile: ProfileData = {
             title: 'B.S. Computer Science',
             org: 'Cornell University',
             orgUrl: 'https://www.cs.cornell.edu/',
+            photos: [],
         },
         {
             period: '2024',

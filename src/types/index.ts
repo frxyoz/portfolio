@@ -33,7 +33,7 @@ export interface Project {
 }
 
 export interface TimelineEntry {
-    /** Two or three personal photos for the receipt preview; empty slots are labeled. */
+    /** Preview photos; omit for three placeholders, or use an empty array to hide the preview. */
     photos?: { src: string; alt: string }[];
     period: string;
     title: string;
