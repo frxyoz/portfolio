@@ -51,3 +51,7 @@
 .motion-letter { display: inline-block; }
 @media (max-width: 480px) { .hero-license-scene { max-width: 340px; } }
 .contact-heading h2 .motion-word, .contact-heading h2 .motion-letter { color: inherit; }
+
+/* Arrival is one uninterrupted glide, independent of hover feedback. */
+.experience-project-card[data-entrance-active] .experience-project-surface { translate: 0 0; rotate: 0deg; transform: none; }
+@media (prefers-reduced-motion: no-preference) { .experience-project-card { translate: 0 var(--card-arrival-y, 0px); } }

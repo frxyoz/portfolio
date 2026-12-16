@@ -64,6 +64,17 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
         });
       });
 
+      // One translation per card: no opposing drift, scale or 3D pivot at arrival.
+      select(".experience-project-card").forEach((card: HTMLElement, index: number) => {
+        card.setAttribute("data-entrance-active", "true");
+        gsap.fromTo(card, { "--card-arrival-y": "38px" }, {
+          "--card-arrival-y": "0px", duration: 1.15, delay: index > 0 && index % 2 === 0 ? .055 : 0,
+          ease: "power2.out", clearProps: "--card-arrival-y,willChange",
+          onStart: () => { card.style.willChange = "translate"; },
+          onComplete: () => { card.removeAttribute("data-entrance-active"); },
+          scrollTrigger: { trigger: card, start: "top 94%", once: true },
+        });
+      });
       const machine = select(".receipt-machine")[0];
       const receipt = select(".experience-receipt");
       if (machine) {
@@ -77,22 +88,10 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
 
       const collection = select(".experience-projects")[0];
       if (collection) {
-        gsap.timeline({
-          scrollTrigger: { trigger: collection, start: "top 88%", once: true },
-          defaults: { ease: "expo.out" },
-        })
-          .from(collection.querySelector(".collection-ticket"), {
-            x: -45, rotation: -16, duration: 0.9, clearProps: "transform",
-          })
-          .from(collection.querySelectorAll(".experience-project-card"), {
-            x: (index: number) => index % 2 ? -32 : 32,
-            y: (index: number) => 45 + index * 8,
-            rotation: (index: number) => index % 2 ? -9 : 9,
-            scale: 0.93,
-            duration: 0.95,
-            stagger: 0.1,
-            clearProps: "transform",
-          }, 0.12);
+        gsap.from(collection.querySelector(".collection-ticket"), {
+          x: -28, rotation: -6, duration: 1.1, ease: "power2.out", clearProps: "transform",
+          scrollTrigger: { trigger: collection, start: "top 92%", once: true },
+        });
       }
 
       select(".credentials-chapter").forEach((chapter: HTMLElement, index: number) => {
@@ -147,7 +146,7 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
             strokeDashoffset: 1, duration: 0.65, stagger: 0.07, clearProps: "strokeDashoffset",
           }, 0.62);
       }
-      return () => restoreHeadings.forEach(restore => restore());
+      return () => { restoreHeadings.forEach(restore => restore()); select("[data-entrance-active]").forEach((element: HTMLElement) => element.removeAttribute("data-entrance-active")); };
     }, root);
 
     // Keyboard users never wait for an entrance to finish before reaching its controls.
