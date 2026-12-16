@@ -89,7 +89,12 @@ export default function MinddoShowcase() {
     const active = useActiveSection();
 
     return (
-        <div className="minddo-study">
+        <main id="main" className="minddo-study">
+            <nav className="minddo-breadcrumb" aria-label="Breadcrumb">
+                <Link href="/#projects">← All projects</Link>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">MindDo</span>
+            </nav>
             <section className="minddo-introduction" aria-labelledby="minddo-title">
                 <h1 id="minddo-title">{minddo.name}</h1>
                 <p className="minddo-subtitle">{minddo.subtitle}</p>
@@ -120,7 +125,7 @@ export default function MinddoShowcase() {
                         <a className="minddo-back-top" href="#minddo-title">Back to top</a>
                     </nav>
                 </aside>
-                <main id="main" className="minddo-main">
+                <div className="minddo-main">
                     {/* output */}
                     <section id="output" style={{ marginBottom: 56 }}>
                         <H2 id="output-h">What it produces</H2>
@@ -422,7 +427,7 @@ export default function MinddoShowcase() {
                         </Note>
                     </section>
 
-                </main>
+                </div>
             </div>
 
             {/* Conclusions and onward links. */}
@@ -498,6 +503,6 @@ export default function MinddoShowcase() {
             </section>
 
 
-        </div>
+        </main>
     );
 }

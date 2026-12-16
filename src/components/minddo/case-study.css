@@ -87,3 +87,16 @@
 .minddo-recorded-results dl > div { padding: 12px 0; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.6; }
 .minddo-recorded-results dt { color: var(--muted); margin-bottom: 4px; }
 .minddo-recorded-results p { margin-top: 4px; color: var(--muted); }
+
+/* Keep the case study understandable when it is the visitor's entry point. */
+.minddo-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; max-width: var(--page-width); margin: auto; padding: 18px var(--page-gutter) 0; font-size: 14px; color: var(--muted); }
+.minddo-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; color: var(--ink); }
+.minddo-expanded-dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: clamp(12px, 3vw, 40px); border: 0; background: transparent; color: var(--ink); overflow: auto; }
+.minddo-expanded-dialog[open] { display: flex; align-items: safe center; justify-content: center; }
+.minddo-expanded-dialog::backdrop { background: rgba(13, 13, 13, .72); }
+.minddo-expanded-content { width: 100%; max-width: 1500px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.minddo-expanded-content .scroll-region { overscroll-behavior-x: contain; }
+@media (max-width: 1050px) {
+  .minddo-mobile-contents { position: sticky; top: 0; z-index: 20; }
+  .minddo-main > section { scroll-margin-top: 80px; }
+}

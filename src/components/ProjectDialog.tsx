@@ -5,8 +5,12 @@ import Image from "next/image";
 import { m } from "framer-motion";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import type { Project } from "@/types";
+import { projects } from "@/data/projects";
 import { Star } from "./Star";
 import "./closing-motion.css";
+import "./project-dialog.css";
+
+const collection = projects.filter((item) => !item.href);
 
 export default function ProjectDialog({
   project,
@@ -21,6 +25,10 @@ export default function ProjectDialog({
   const ref = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const closingRef = useRef(false);
+  const backdropPressRef = useRef(false);
+  const projectIndex = collection.findIndex((item) => item.id === project?.id);
+  const previousProject = collection[(projectIndex - 1 + collection.length) % collection.length];
+  const nextProject = collection[(projectIndex + 1) % collection.length];
   const [direction, setDirection] = useState(1);
   const changeProject = (direction: number) => {
     if (closingRef.current) return;
@@ -67,6 +75,7 @@ export default function ProjectDialog({
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement ||
         e.target instanceof HTMLIFrameElement
       )
         return;
@@ -92,9 +101,14 @@ export default function ProjectDialog({
       className="project-dialog"
       data-lenis-prevent
       aria-labelledby="project-title"
+      aria-describedby="project-subtitle"
       onCancel={(event) => { event.preventDefault(); requestClose(); }}
+      onPointerDown={(event) => {
+        backdropPressRef.current = event.target === event.currentTarget;
+      }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) requestClose();
+        if (e.target === e.currentTarget && backdropPressRef.current) requestClose();
+        backdropPressRef.current = false;
       }}
     >
       {project && (
@@ -104,13 +118,13 @@ export default function ProjectDialog({
           transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 155, damping: 18, mass: 1.1 }}>
 
           <div className="sheet-controls">
-            <span>Project · {project.year}</span>
-            <button onClick={requestClose} className="text-button">
+            <span>Project {projectIndex + 1} of {collection.length} · {project.year}</span>
+            <button type="button" onClick={requestClose} className="text-button" aria-label={`Close ${project.name} project`}>
               Close <span aria-hidden="true">×</span>
             </button>
           </div>
           <h2 ref={headingRef} id="project-title" tabIndex={-1}>{project.name}</h2>
-          <p className="project-subtitle">{project.subtitle}</p>
+          <p id="project-subtitle" className="project-subtitle">{project.subtitle}</p>
           {project.award && (
             <p className="award">
               <Star />
@@ -164,10 +178,17 @@ export default function ProjectDialog({
               </div>
             ))}
           </dl>
-          <div className="sheet-pagination">
-            <button onClick={() => changeProject(-1)}>← Previous project</button>
-            <button onClick={() => changeProject(1)}>Next project →</button>
-          </div>
+          <nav className="sheet-pagination" aria-label="Browse projects">
+            <button type="button" onClick={() => changeProject(-1)} aria-label={`Previous project: ${previousProject?.name}`}>
+              <span>← Previous project</span>
+              <small>{previousProject?.name}</small>
+            </button>
+            <button type="button" onClick={() => changeProject(1)} aria-label={`Next project: ${nextProject?.name}`}>
+              <span>Next project →</span>
+              <small>{nextProject?.name}</small>
+            </button>
+          </nav>
+          <p className="project-keyboard-hint">Use ← / → to browse · Esc to close</p>
         </m.article>
       )}
     </dialog>

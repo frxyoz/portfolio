@@ -215,7 +215,7 @@ export function Figure({
     minWidth?: number;
 }) {
     const [full, setFull] = useState(false);
-    const dialogRef = useRef<HTMLDivElement>(null);
+    const dialogRef = useRef<HTMLDialogElement>(null);
     const expandRef = useRef<HTMLButtonElement>(null);
     const returnFocusTo = useRef<HTMLElement | null>(null);
 
@@ -230,29 +230,15 @@ export function Figure({
         }
         returnFocusTo.current = document.activeElement as HTMLElement;
 
-        const fn = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') { setFull(false); return; }
-            if (e.key !== 'Tab') return;
-            // Keep Tab inside the dialog: without this the visitor tabs out into
-            // the page behind an opaque overlay and cannot see where they are.
-            const focusables = dialogRef.current?.querySelectorAll<HTMLElement>(
-                'a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])',
-            );
-            if (!focusables?.length) return;
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        };
-
-        window.addEventListener('keydown', fn);
+        const dialog = dialogRef.current;
+        const previousOverflow = document.body.style.overflow;
+        dialog?.showModal();
         document.body.style.overflow = 'hidden';
-        // Move focus in, so the dialog is where the keyboard already is.
-        dialogRef.current?.querySelector<HTMLElement>('button')?.focus();
+        dialog?.querySelector<HTMLElement>('button')?.focus();
 
         return () => {
-            window.removeEventListener('keydown', fn);
-            document.body.style.overflow = '';
+            dialog?.close();
+            document.body.style.overflow = previousOverflow;
         };
     }, [full]);
 
@@ -310,20 +296,16 @@ export function Figure({
     return (
         <figure className="minddo-bleed" style={{ marginTop: 22, marginBottom: 26 }}>
             {full ? (
-                <div
-                    role="dialog"
-                    aria-modal="true"
+                <dialog
+                    ref={dialogRef}
+                    className="minddo-expanded-dialog"
                     aria-label={`${title} — expanded`}
-                    style={{
-                        position: 'fixed', inset: 0, zIndex: 500, background: 'rgba(13,13,13,0.72)',
-                        padding: 'clamp(12px, 3vw, 40px)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    }}
-                    onClick={e => { if (e.target === e.currentTarget) setFull(false); }}
+                    data-lenis-prevent
+                    onCancel={event => { event.preventDefault(); setFull(false); }}
+                    onClick={event => { if (event.target === event.currentTarget) setFull(false); }}
                 >
-                    <div ref={dialogRef} style={{ width: '100%', maxWidth: 1500, maxHeight: '94vh', overflowY: 'auto' }}>
-                        {frame}
-                    </div>
-                </div>
+                    <div className="minddo-expanded-content">{frame}</div>
+                </dialog>
             ) : frame}
 
             {!full && caption && (

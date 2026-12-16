@@ -1,12 +1,46 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createTactileAudio, type Material } from "@/lib/tactile-audio";
 
-/** Sound starts enabled; audio unlocks on interaction and stays quiet on page load. */
+const SOUND_KEY = "portfolio-sound";
+const SOUND_CHANGE = "portfolio-sound-change";
+
+function subscribePreference(notify: () => void) {
+  const storage = (event: StorageEvent) => {
+    if (event.key === SOUND_KEY || event.key === null) {
+      fallbackEnabled = undefined;
+      notify();
+    }
+  };
+  window.addEventListener("storage", storage);
+  window.addEventListener(SOUND_CHANGE, notify);
+  return () => {
+    window.removeEventListener("storage", storage);
+    window.removeEventListener(SOUND_CHANGE, notify);
+  };
+}
+
+// Storage may be blocked; the control still works for the current visit.
+let fallbackEnabled: boolean | undefined;
+function readPreference() {
+  if (fallbackEnabled !== undefined) return fallbackEnabled;
+  try { return localStorage.getItem(SOUND_KEY) !== "off"; }
+  catch { return true; }
+}
+function savePreference(enabled: boolean) {
+  try {
+    localStorage.setItem(SOUND_KEY, enabled ? "on" : "off");
+    fallbackEnabled = undefined;
+  } catch { fallbackEnabled = enabled; }
+  window.dispatchEvent(new Event(SOUND_CHANGE));
+}
+
+/** Sound defaults on and remembers the visitor's choice across visits. */
 export default function TactileSound() {
-  const [enabled, setEnabled] = useState(true);
+  const preference = useSyncExternalStore(subscribePreference, readPreference, () => true);
   const [unavailable, setUnavailable] = useState(false);
+  const enabled = preference && !unavailable;
   const audio = useRef<ReturnType<typeof createTactileAudio> | null>(null);
   const enabledRef = useRef(true);
 
@@ -21,7 +55,6 @@ export default function TactileSound() {
       enabledRef.current = false;
       audio.current?.dispose();
       audio.current = null;
-      setEnabled(false);
       setUnavailable(true);
       return null;
     }
@@ -31,14 +64,19 @@ export default function TactileSound() {
     if (enabledRef.current) {
       enabledRef.current = false;
       audio.current?.mute();
-      setEnabled(false);
+      savePreference(false);
       return;
     }
     enabledRef.current = true;
-    setEnabled(true);
+    savePreference(true);
     const current = await enableAudio();
     current?.play("paper");
   }
+
+  useEffect(() => {
+    enabledRef.current = enabled;
+    if (!enabled) audio.current?.mute();
+  }, [enabled]);
 
   useEffect(() => {
     const target = (event: Event) => {
@@ -50,8 +88,7 @@ export default function TactileSound() {
       return { element, material: material as Material };
     };
     const unlock = (event: Event) => {
-      if (!enabledRef.current || document.hidden) return;
-      if (event.target instanceof Element && event.target.closest(".sound-toggle")) return;
+      if (!target(event)) return;
       void enableAudio();
     };
     const click = async (event: MouseEvent) => {

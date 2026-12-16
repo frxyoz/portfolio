@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
+import Link from "next/link";
 import { gsap } from "gsap";
 import { Flip } from "gsap/Flip";
 import { interests } from "@/data/interests";
@@ -29,6 +30,7 @@ export default function InterestsPage() {
   const board = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotionSafe();
   const [slots, setSlots] = useState(() => scraps.map((_, index) => index));
+  const [arrangements, setArrangements] = useState(0);
   const [selection, setSelection] = useState<Selection | null>(null);
   const selected = selection === null ? null : scraps[selection.index];
   const note = selected ? interests[selected.group].notes[selected.note] : null;
@@ -97,6 +99,7 @@ export default function InterestsPage() {
     flushSync(() => {
       setSelection(null);
       setSlots(previous => previous.map(slot => (slot + step) % scraps.length));
+      setArrangements(previous => previous + 1);
     });
     if (before) Flip.from(before, {
       duration: 0.75, ease: "power3.out", scale: true,
@@ -121,6 +124,9 @@ export default function InterestsPage() {
   return (
     <div className={styles.page}>
       <main id="main" className={styles.content}>
+        <Link href="/" className={styles.backLink}>
+          <span aria-hidden="true">←</span> Back to portfolio
+        </Link>
         <header className={styles.heading}>
           <h1>INTERESTS<span className="heading-period">.</span></h1>
           <button className={styles.rearrange} type="button" onClick={rearrange} aria-label="Rearrange the stickers">
@@ -128,7 +134,10 @@ export default function InterestsPage() {
             <span>Rearrange</span>
           </button>
         </header>
-        <div ref={board} className={styles.board} aria-label="Interest stickers">
+        <p role="status" className={styles.status}>
+          {arrangements > 0 ? "Stickers rearranged." : ""}
+        </p>
+        <div ref={board} className={styles.board} role="group" aria-label="Interest stickers">
           <div className={styles.backdrop} aria-hidden="true">
             <div className={styles.underleaf} data-backing />
             <div className={styles.sagePaper} data-backing />
@@ -161,6 +170,7 @@ export default function InterestsPage() {
                 onClick={(event) => setSelection(selection?.index === index ? null : { index, anchor: event.currentTarget, keyboard: event.detail === 0 })}
               >
                 <span className={styles.cutout} aria-hidden="true" style={{ backgroundPosition: `${(scrap.cell % 3) * 50}% ${Math.floor(scrap.cell / 3) * 50}%` }} />
+                <span className={styles.stickerLabel} aria-hidden="true">{scrap.label}</span>
               </button>
             </div>
           ))}
