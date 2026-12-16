@@ -1,0 +1,34 @@
+{
+  "method": "Built-in image_gen edits using source application screens. gz-metro uses a direct Playwright screenshot of its live deployment because the generated map altered factual details.",
+  "images": [
+    {
+      "path": "public/projects/foxy-scout.webp",
+      "method": "Built-in image_gen",
+      "prompt": "Use case: compositing. Asset type: landscape portfolio project thumbnail, 1.8:1 aspect ratio. Create a crisp close-up composition of the actual Foxy Scout desktop app from this reference. Preserve its real interface, orange fox mark, white and warm gray surfaces, player attributes and pitch position graphic. Enlarge the useful player report area so it reads at 240px wide. Flat screen print on a muted warm clay backdrop with a narrow margin, front-on, no laptop hardware. Focus on player name, colored attribute numbers and football pitch. No new features, no captions, no slogans, no extra headings outside the app, no decorative props, no gradients. Keep the real app recognizable.",
+      "source": "https://github.com/frxyoz/Foxy-Scout/blob/main/assets/screenshot-report.png"
+    },
+    {
+      "path": "public/projects/gzmetro.webp",
+      "method": "Live deployment screenshot",
+      "source": "https://gzmetro.olriczeng.com"
+    },
+    {
+      "path": "public/projects/luminary.webp",
+      "method": "Built-in image_gen",
+      "prompt": "Use case: compositing. Asset type: landscape portfolio project thumbnail, 1.8:1 aspect ratio. Compose these two real Luminary study app screenshots as two flat mobile screen prints side by side, large and tightly framed on a plain muted lavender background. Preserve real violet and lilac app screens: the Big Dipper constellation study progress from image 1 and the ringed planet study timer from image 2. Crop unneeded system status bars, retain original screen art and interface, no redesign. Screens may extend slightly past the bottom edge to maximize legibility at 240px thumbnail width. Straight-on, narrow spacing, no 3D perspective, no phone hardware, no invented app features, no added captions or titles or slogans, no props.",
+      "source": "https://github.com/tnt07-t/luminary-backend/tree/main/images"
+    },
+    {
+      "path": "public/projects/noteform.webp",
+      "method": "Built-in image_gen",
+      "prompt": "Use case: compositing. Asset type: landscape portfolio project thumbnail, 1.8:1 aspect ratio. Compose the two real NoteForm app screenshots into a clear close-up project preview. Dominant left two-thirds: real photograph from image 1 of a single naturally shaped hand playing the piano, preserve the actual hand anatomy and keys. Right third: a tightly cropped flat panel from the session stats in image 2, preserve actual labels and values. Pale blue background, front-on flat screen prints, small narrow margins. Focus on piano posture monitoring. No invented interface features, no landmark overlay, no 3D phone hardware, no captions, no slogans or marketing, no decorative props.",
+      "source": "https://github.com/frxyoz/noteform/tree/master/assets"
+    },
+    {
+      "path": "public/projects/minddo.webp",
+      "method": "Built-in image_gen",
+      "prompt": "Use case: compositing. Asset type: MindDo AI portfolio thumbnail, landscape 2:1 aspect ratio, designed to remain recognizable at 240 by 120 pixels. Input reference is a screenshot from a video: use the website interface only, remove ALL video playback overlays, center play button, dark dimming layer, subtitles, progress controls and cursor. Polish the real website presentation: warm ivory background, crisp black sans-serif typography, small mustard-yellow accents, clean alignment and generous but thumbnail-appropriate spacing. Preserve the reference's identity and visual structure: small MindDo AI wordmark at top left, bold headline on left, right-hand showcase project cards for Orbit Academy, Pixel Quest Arcade and FlyerQuick, with their small project preview images. Recompose into a balanced compact horizontal crop with legible bold type and enlarged project cards, no huge wasted space, no desktop hardware or browser chrome. Headline text verbatim: 'Every student project deserves a launch.' Keep the mustard highlight behind 'launch.' The small header may read 'MindDo AI'. Omit long body copy and navigation to prioritize thumbnail readability. A flat polished screen presentation, no added marketing claims, slogans, badges, decorative props or invented functionality. Keep all main content inside the frame with a small safe margin.",
+      "source": "User-provided MindDo UI screenshot"
+    }
+  ]
+}

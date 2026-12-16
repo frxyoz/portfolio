@@ -11,7 +11,6 @@ import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import ExperienceReceipt from "./ExperienceReceipt";
 import { CollectionTicket } from "./ScrapbookDetails";
 import { projects } from "@/data/projects";
-import type { Project } from "@/types";
 import { Star } from "./Star";
 
 const collectionYears = [...new Set(projects.map((project) => project.year))].sort();
@@ -62,7 +61,7 @@ function LoosePhoto({ children, reduced }: { children: React.ReactNode; reduced:
   );
 }
 
-export default function ExperienceSection({ onOpenProject }: { onOpenProject: (project: Project) => void }) {
+export default function ExperienceSection() {
   const [active, setActive] = useState<number | null>(null);
   const reduced = useReducedMotionSafe();
   const previewHovered = useRef(false);
@@ -143,7 +142,7 @@ export default function ExperienceSection({ onOpenProject }: { onOpenProject: (p
                 );
                 return (
                   <li className={`experience-project-card experience-project-card-${project.id}`} key={project.id} onPointerMove={followPaper} onPointerLeave={releasePaper}>
-                    {project.href ? <Link href={project.href} data-sound="paper"><span className="experience-project-surface">{label}</span></Link> : <button type="button" data-sound="paper" onClick={() => onOpenProject(project)}><span className="experience-project-surface">{label}</span></button>}
+                    {project.href ? <Link href={project.href} data-sound="paper"><span className="experience-project-surface">{label}</span></Link> : <a href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`${project.name} on GitHub`} data-sound="paper"><span className="experience-project-surface">{label}</span></a>}
                   </li>
                 );
               })}

@@ -15,7 +15,7 @@
 .experience-project-card { min-width: 0; --project-paper: var(--green); rotate: -2deg; perspective: 900px; }
 .experience-project-card:nth-child(odd) { rotate: 2deg; }
 .experience-project-card-luminary { --project-paper: var(--pink); }
-.experience-project-card-boroughs { --project-paper: var(--yellow); }
+.experience-project-card-foxy-scout { --project-paper: var(--yellow); }
 .experience-project-card-noteform { --project-paper: var(--blue); }
 .experience-project-card-minddo { grid-column: 1 / -1; --project-paper: var(--card-stock); }
 .experience-project-card a, .experience-project-card button { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink); text-align: left; font: inherit; cursor: pointer; }

@@ -13,10 +13,8 @@ import { useStarIntro } from "@/hooks/useStarIntro";
 import StarIntro from "./StarIntro";
 import Image from "next/image";
 import { LazyMotion, domMax } from "framer-motion";
-import dynamic from "next/dynamic";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
-import type { Project } from "@/types";
 import TravelSignature from "./TravelSignature";
 import StarStory from "./StarStory";
 import SignatureOutro from "./SignatureOutro";
@@ -24,8 +22,6 @@ import { Star } from "./Star";
 import ExperienceSection from "./ExperienceSection";
 import EducationSkills from "./EducationSkills";
 import "./paper-motion.css";
-
-const ProjectDialog = dynamic(() => import("./ProjectDialog"));
 
 function StarBorder() {
   return (
@@ -227,7 +223,6 @@ export default function TravelPortfolio() {
     anchor: HTMLButtonElement;
     keyboard: boolean;
   } | null>(null);
-  const [selected, setSelected] = useState<Project | null>(null);
   const active =
     discovery === null
       ? null
@@ -235,18 +230,6 @@ export default function TravelPortfolio() {
   function closeStar() {
     setDiscovery(null);
     discovery?.anchor.focus({ preventScroll: true });
-  }
-  function openProject(project: Project) {
-    setSelected(project);
-  }
-  function navigate(direction: number) {
-    setSelected((current) => {
-      const collection = projects.filter((p) => !p.href);
-      const index = collection.findIndex((p) => p.id === current?.id);
-      return collection[
-        (index + direction + collection.length) % collection.length
-      ];
-    });
   }
   useEffect(() => {
     if (discovery === null) return;
@@ -420,7 +403,7 @@ export default function TravelPortfolio() {
                     const project = projects.find(
                       (p) => p.id === active.project,
                     );
-                    if (project) openProject(project);
+                    if (project) window.open(project.href || project.githubUrl, "_blank", "noopener,noreferrer");
                     setDiscovery(null);
                   }}
                 >
@@ -430,7 +413,7 @@ export default function TravelPortfolio() {
             </StarStory>
           )}
         </section>
-        <ExperienceSection onOpenProject={openProject} />
+        <ExperienceSection />
         <EducationSkills />
         <section
           id="contact"
@@ -446,11 +429,6 @@ export default function TravelPortfolio() {
         </section>
         <SignatureOutro />
       </main>
-      {selected && <ProjectDialog
-        project={selected}
-        close={() => setSelected(null)}
-        navigate={navigate}
-      />}
     </div>
     </LazyMotion>
   );
