@@ -478,8 +478,6 @@ export default function TravelPortfolio() {
             <div className="id-information">
               <h1 id="id-heading">
                 PERMANENT LICENSE
-                <br />
-                TO CREATE
               </h1>
               <dl className="id-fields">
                 <div>
