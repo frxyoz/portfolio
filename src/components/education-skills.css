@@ -65,3 +65,9 @@
   .education-summary p { font-size: 15px; }
   .coursework-list li, .skills-list li { font-size: 15px; }
 }
+
+/* Current study is distinct in both color and text. */
+.coursework-list li.course-current { background: #edb9c159; }
+.coursework-list li.course-current:hover { background: #edb9c180; }
+.course-current .course-code { color: var(--rose-ink); }
+.course-status { color: var(--rose-ink); font-size: 12px; font-weight: 700; white-space: nowrap; }

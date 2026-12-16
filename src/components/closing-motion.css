@@ -1,0 +1,61 @@
+/* A page lifted from the collection, then laid gently back down. */
+.project-dialog[open]::backdrop {
+  animation: collection-backdrop-in 360ms ease-out both;
+}
+.project-dialog.is-closing::backdrop {
+  animation: collection-backdrop-out 180ms ease-in both;
+}
+.project-dialog .project-sheet {
+  transform-origin: 50% 18%;
+  animation: collection-sheet-in 620ms cubic-bezier(.16,1,.3,1) both;
+  box-shadow: 0 24px 70px #352c2326;
+}
+.project-dialog .sheet-direction-previous { --sheet-arrival: -22px; --sheet-angle: -1.1deg; }
+.project-dialog .sheet-direction-next { --sheet-arrival: 22px; --sheet-angle: 1.1deg; }
+.project-dialog .project-preview {
+  animation: collection-image-develop 800ms cubic-bezier(.16,1,.3,1) both;
+}
+.project-dialog .project-links a,
+.project-dialog .sheet-pagination button {
+  text-underline-offset: .25em;
+  transition: color 180ms ease-out, background-color 180ms ease-out;
+}
+.project-dialog .project-links a:hover,
+.project-dialog .sheet-pagination button:hover { color: var(--rose-ink); }
+.outro-paper-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, transparent 15%, #fffdf580 45%, transparent 72%);
+}
+.outro-content h2 { width: fit-content; margin-inline: auto; }
+.outro-socials a:hover { transform: none; }
+.outro-social-ink {
+  display: grid;
+  place-items: center;
+  transition: transform 380ms cubic-bezier(.16,1,.3,1), color 180ms ease-out;
+}
+.outro-socials a:hover .outro-social-ink,
+.outro-socials a:focus-visible .outro-social-ink { transform: translateY(-5px) rotate(-5deg); }
+.outro-socials a:active .outro-social-ink { transform: translateY(1px) scale(.91); }
+@keyframes collection-sheet-in {
+  from { opacity: 0; transform: perspective(1400px) translate(var(--sheet-arrival, 22px), 32px) rotateX(5deg) rotate(var(--sheet-angle, 1deg)); clip-path: inset(0 0 4% 0); }
+  to { opacity: 1; transform: perspective(1400px) translate(0,0) rotateX(0) rotate(0); clip-path: inset(0); }
+}
+@keyframes collection-image-develop {
+  from { filter: saturate(.5); }
+  to { filter: saturate(1); }
+}
+@keyframes collection-backdrop-in { from { background-color: #352c2300; backdrop-filter: blur(0); } to { background-color: #352c2377; backdrop-filter: blur(3px); } }
+@keyframes collection-backdrop-out { from { background-color: #352c2377; } to { background-color: #352c2300; } }
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog[open]::backdrop,
+  .project-dialog.is-closing::backdrop,
+  .project-dialog .project-sheet,
+  .project-dialog .project-preview { animation: none; }
+  .outro-social-ink { transition: color 120ms ease-out; }
+  .outro-socials a:hover .outro-social-ink,
+  .outro-socials a:focus-visible .outro-social-ink,
+  .outro-socials a:active .outro-social-ink { transform: none; }
+  .outro-content h2 { clip-path: none !important; }
+}

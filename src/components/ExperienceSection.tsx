@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type PointerEvent } from "react";
 import "./experience.css";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,6 +28,19 @@ const receiptFont = localFont({
 export default function ExperienceSection({ onOpenProject }: { onOpenProject: (project: Project) => void }) {
   const [active, setActive] = useState<number | null>(null);
   const reduced = useReducedMotionSafe();
+  function followPaper(event: PointerEvent<HTMLLIElement>) {
+    if (reduced || event.pointerType !== "mouse") return;
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    event.currentTarget.style.setProperty("--paper-x", `${x * 5}deg`);
+    event.currentTarget.style.setProperty("--paper-y", `${-y * 5}deg`);
+    event.currentTarget.style.setProperty("--image-x", `${x * -6}px`);
+    event.currentTarget.style.setProperty("--image-y", `${y * -6}px`);
+  }
+  function releasePaper(event: PointerEvent<HTMLLIElement>) {
+    ["--paper-x", "--paper-y", "--image-x", "--image-y"].forEach(name => event.currentTarget.style.removeProperty(name));
+  }
   const selectedEntry = active === null ? null : profile.timeline[active];
   const entry = selectedEntry?.photos?.length === 0 ? null : selectedEntry;
 
@@ -52,8 +65,8 @@ export default function ExperienceSection({ onOpenProject }: { onOpenProject: (p
           <m.div
             className="experience-preview-layer experience-projects"
             initial={false}
-            animate={{ opacity: entry ? 0 : 1 }}
-            transition={{ duration: reduced ? 0.12 : 0.2 }}
+            animate={{ opacity: entry ? 0 : 1, scale: reduced ? 1 : entry ? 0.96 : 1, filter: reduced ? "none" : entry ? "blur(3px)" : "blur(0px)" }}
+            transition={{ duration: reduced ? 0.12 : 0.35 }}
             aria-hidden={!!entry}
             inert={!!entry}
           >
@@ -79,8 +92,8 @@ export default function ExperienceSection({ onOpenProject }: { onOpenProject: (p
                   </>
                 );
                 return (
-                  <li className={`experience-project-card experience-project-card-${project.id}`} key={project.id}>
-                    {project.href ? <Link href={project.href} data-sound="paper">{label}</Link> : <button type="button" data-sound="paper" onClick={() => onOpenProject(project)}>{label}</button>}
+                  <li className={`experience-project-card experience-project-card-${project.id}`} key={project.id} onPointerMove={followPaper} onPointerLeave={releasePaper}>
+                    {project.href ? <Link href={project.href} data-sound="paper"><span className="experience-project-surface">{label}</span></Link> : <button type="button" data-sound="paper" onClick={() => onOpenProject(project)}><span className="experience-project-surface">{label}</span></button>}
                   </li>
                 );
               })}
@@ -91,9 +104,9 @@ export default function ExperienceSection({ onOpenProject }: { onOpenProject: (p
             <m.div
               className="experience-preview-layer"
               key={entry.org}
-              initial={{ opacity: 0, y: reduced ? 0 : 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: reduced ? 0 : -5 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               transition={{ duration: reduced ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
             >
                 <div className="experience-photo-spread">
@@ -102,9 +115,10 @@ export default function ExperienceSection({ onOpenProject }: { onOpenProject: (p
                       <m.figure
                         className={`experience-photo experience-photo-${index}`}
                         key={index}
-                        initial={{ opacity: 0, y: reduced ? 0 : 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: reduced ? 0.12 : 0.45, delay: reduced ? 0 : index * 0.055, ease: [0.22, 1, 0.36, 1] }}
+                        initial={{ opacity: 0, x: reduced ? 0 : [42, -48, 26][index], y: reduced ? 0 : [-18, -90, -140][index], rotate: reduced ? 0 : [12, -15, 9][index], scale: reduced ? 1 : 0.88 }}
+                        animate={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: reduced ? 0 : -12, transition: { duration: 0.16 } }}
+                        transition={{ duration: reduced ? 0.12 : 0.72, delay: reduced ? 0 : index * 0.075, ease: [0.16, 1, 0.3, 1] }}
                       >
                         <div className="experience-photo-window">
                           {photo ? <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 55vw, 280px" /> : (

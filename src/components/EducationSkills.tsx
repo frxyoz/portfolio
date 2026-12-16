@@ -19,7 +19,11 @@ export default function EducationSkills() {
           <h3 className="credentials-label">Coursework</h3>
           <ul className="coursework-list">
             {education.coursework.map(course => (
-              <li key={course.code}><span className="course-code">{course.code}</span><span>{course.name}</span></li>
+              <li key={course.code} className={course.current ? "course-current" : undefined}>
+                <span className="course-code">{course.code}</span>
+                <span>{course.name}</span>
+                {course.current && <span className="course-status">Taking now</span>}
+              </li>
             ))}
           </ul>
         </div>

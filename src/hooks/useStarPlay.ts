@@ -43,7 +43,7 @@ export function useStarPlay(ref: RefObject<HTMLDivElement | null>) {
         });
       };
       const move = (event: PointerEvent) => {
-        if (event.pointerType !== "mouse" || document.hidden) return;
+        if (event.pointerType !== "mouse" || document.hidden || root.classList.contains("intro-is-playing") || root.classList.contains("intro-is-loading")) return;
         pointerX = event.clientX;
         pointerY = event.clientY;
         if (!pointerFrame) pointerFrame = requestAnimationFrame(updateFollowers);
@@ -58,6 +58,25 @@ export function useStarPlay(ref: RefObject<HTMLDivElement | null>) {
         const button = (event.target as Element).closest<HTMLElement>(".discovery-star");
         if (!button) return;
         const drawing = button.querySelector<HTMLElement>(".star-drawing")!;
+        // A touched paper star sends a small wave through the surrounding constellation.
+        // Animate artwork, never the buttons, so every pointer target stays put.
+        const origin = button.getBoundingClientRect();
+        stars.forEach((neighbor) => {
+          if (neighbor === button) return;
+          const box = neighbor.getBoundingClientRect();
+          const dx = box.left - origin.left, dy = box.top - origin.top;
+          const distance = Math.hypot(dx, dy);
+          if (distance > 650) return;
+          const surface = neighbor.querySelector<HTMLElement>(".star-drawing")!;
+          surface.getAnimations().forEach((animation) => { animation.cancel(); animations.delete(animation); });
+          const force = (1 - distance / 800) * 19;
+          const angle = Math.atan2(dy, dx);
+          play(surface, [
+            { transform: "translate(0, 0) rotate(0deg)" },
+            { transform: `translate(${Math.cos(angle) * force}px, ${Math.sin(angle) * force}px) rotate(${dx > 0 ? 9 : -9}deg)`, offset: .32 },
+            { transform: "translate(0, 0) rotate(0deg)" },
+          ], { duration: 780, delay: distance * .28, easing: "cubic-bezier(.16,1,.3,1)" });
+        });
         drawing.getAnimations().forEach((animation) => { animation.cancel(); animations.delete(animation); });
         play(drawing, [
           { transform: "scale(1) rotate(0deg)" },
@@ -76,8 +95,9 @@ export function useStarPlay(ref: RefObject<HTMLDivElement | null>) {
           const chip = document.createElement("span");
           chip.className = "star-chip";
           chip.append(svg.cloneNode(true));
+          chip.style.color = getComputedStyle(stars[(stars.indexOf(button) + i) % stars.length]).color;
           layer.append(chip);
-          const angle = i / 8 * Math.PI * 2 - Math.PI / 2;
+          const angle = i / 8 * Math.PI * 2 - Math.PI / 2 + (stars.indexOf(button) % 3) * .2;
           const distance = 44 + button.clientWidth * .45 + (i % 3) * 13;
           const x = Math.cos(angle) * distance, y = Math.sin(angle) * distance;
           const animation = play(chip, [

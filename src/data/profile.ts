@@ -6,7 +6,13 @@ export const profile: ProfileData = {
     education: {
         institution: 'Cornell University',
         degree: 'Bachelor of Science in Computer Science',
+        // Current enrollment confirmed by Olric's supplied course selection screenshot.
         coursework: [
+            { code: 'CS 4230', name: 'Applied HPC and Parallel Computing', current: true },
+            { code: 'CS 4410', name: 'Operating Systems', current: true },
+            { code: 'CS 4820', name: 'Introduction to Analysis of Algorithms', current: true },
+            { code: 'CS 5150', name: 'Software Engineering', current: true },
+            { code: 'ORIE 3320', name: 'Optimization for AI', current: true },
             { code: 'CS 2110', name: 'Data Structures and OOP' },
             { code: 'CS 1998', name: 'Backend Development' },
             { code: 'CS 4320', name: 'Databases' },

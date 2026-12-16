@@ -14,6 +14,7 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
       const stars = gsap.utils.toArray<HTMLElement>(".hero-stars .discovery-star", root);
       const satellites = gsap.utils.toArray<SVGElement>(".intro-satellite", root);
       const lead = root.querySelector(".intro-lead")!;
+      const flightLines = root.querySelector(".intro-flight-lines")!;
       const orbit = root.querySelector(".intro-orbit")!;
       const aperture = root.querySelector(".intro-aperture")!;
       const license = root.querySelector(".travel-id")!;
@@ -59,16 +60,19 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
         stars.forEach((star) => star.setAttribute("inert", ""));
         gsap.set(curtain, { visibility: "visible" });
         gsap.set(aperture, { attr: { transform: "scale(0) rotate(-15)" } });
+        gsap.set(flightLines, { opacity: 0, scaleY: .2, svgOrigin: "-100 -480" });
         gsap.set(lead, { svgOrigin: "0 0", x: -100, y: -650, rotation: -110, scale: 1.1, opacity: 1 });
         gsap.set(orbit, { svgOrigin: "0 0", rotation: -65 });
         gsap.set(satellites, { svgOrigin: "0 0", x: 0, y: 0, scale: 0, opacity: 1 });
         gsap.set(stars, { x: (i) => offsets[i].x, y: (i) => offsets[i].y, scale: 0, rotation: -100, opacity: 0 });
-        gsap.set(license, { opacity: 0, scale: .9, rotation: 5, y: 35 });
+        gsap.set(license, { opacity: 0, scale: .9, rotation: 5, rotationX: 9, transformPerspective: 1000, y: 46 });
         root.classList.remove("intro-is-loading");
         document.documentElement.classList.remove("intro-is-pending");
         timeline = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: finish });
         // A falling star finds its weight; the others gather around it.
-        timeline.to(lead, { x: 0, y: 0, rotation: -15, duration: .65, ease: "power2.in" })
+        timeline.to(flightLines, { opacity: .55, scaleY: 1, duration: .4, ease: "power2.in" }, .08)
+          .to(flightLines, { opacity: 0, duration: .22 }, .53)
+          .to(lead, { x: 0, y: 0, rotation: -15, duration: .65, ease: "power2.in" }, 0)
           .to(lead, { scaleX: 1.28, scaleY: .78, duration: .12 }, .65)
           .to(lead, { scaleX: 1.1, scaleY: 1.1, duration: .28 }, .77)
           .to(satellites, {
@@ -95,8 +99,8 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
           .fromTo(aperture, { attr: { transform: "scale(0.82) rotate(10)" } }, {
             attr: { transform: "scale(38) rotate(40)" }, duration: 1, ease: "power2.inOut", immediateRender: false,
           }, 1.5)
-          .to(license, { opacity: 1, scale: 1, rotation: -1, y: 0, duration: .75 }, 1.55)
-          .to(stars, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, duration: .85, stagger: { amount: .12, from: "center" } }, 1.55);
+          .to(license, { opacity: 1, scale: 1, rotation: -1, rotationX: 0, y: 0, duration: .9 }, 1.55)
+          .to(stars, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, duration: .92, stagger: { amount: .16, from: "center" } }, 1.55);
       };
       const skip = () => { if (playing || waiting) { timeline?.kill(); finish(); } };
       const key = (event: KeyboardEvent) => {

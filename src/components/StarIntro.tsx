@@ -1,3 +1,5 @@
+import "./hero-motion.css";
+
 const silhouette = "M0-48 12-15 48-14 20 8 29 44 0 23-30 44-21 8-48-14-12-15Z";
 
 /** A paper curtain with a star-shaped aperture, animated by useStarIntro. */
@@ -34,6 +36,11 @@ export default function StarIntro() {
             </mask>
           </defs>
           <rect x="-500" y="-500" width="1000" height="1000" fill="var(--paper)" mask="url(#intro-star-aperture)" />
+          <g className="intro-flight-lines" fill="none" stroke="var(--yellow)" strokeLinecap="round" aria-hidden="true">
+            <path d="M-120-480 Q-140-220 -25-45" strokeWidth="3" />
+            <path d="M-140-455 Q-157-210 -42-58" strokeWidth="1.5" />
+            <path d="M-100-480 Q-120-220 -10-65" strokeWidth="1" />
+          </g>
           <g className="intro-orbit">
             {Array.from({ length: 11 }, (_, index) => (
               <g className={`intro-satellite star-${["blue", "pink", "green", "yellow"][index % 4]}`} key={index}>

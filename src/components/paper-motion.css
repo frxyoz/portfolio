@@ -1,0 +1,46 @@
+/* Material feedback stays inside stable pointer targets. */
+.contact-postcard { position: relative; isolation: isolate; }
+.postmark {
+  position: absolute;
+  width: 150px;
+  height: 75px;
+  right: 15px;
+  top: 8px;
+  color: var(--cloth-brown);
+  opacity: .55;
+  rotate: -13deg;
+  pointer-events: none;
+}
+.postmark path, .postmark circle { stroke: currentColor; stroke-width: 1.3; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.post-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 220ms ease-out, background-color 220ms ease-out, box-shadow 300ms var(--ease-out);
+}
+.post-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  z-index: -1;
+  transform-origin: 0 100%;
+  scale: 0 1;
+  transition: scale 350ms var(--ease-out);
+}
+.post-button:hover, .post-button:focus-visible { color: var(--paper); background: transparent; box-shadow: 2px 5px 10px #352c2319; }
+.post-button:is(:hover, :focus-visible)::before { scale: 1 1; }
+.email-link, .contact-socials a { background-image: linear-gradient(var(--rose-ink), var(--rose-ink)); background-position: 0 100%; background-size: 0% 1px; background-repeat: no-repeat; transition: color 200ms, background-size 400ms var(--ease-out); }
+.email-link:is(:hover, :focus-visible), .contact-socials a:is(:hover, :focus-visible) { color: var(--rose-ink); background-size: 100% 1px; text-decoration: none; }
+.postcard-address input, .postcard-address textarea { transition: border-color 220ms, background-color 220ms; }
+.postcard-address :is(input, textarea):focus { border-color: var(--rose-ink); background: #faf3df88; }
+.coursework-list li { transition: background-color 220ms; }
+.coursework-list li:hover { background-color: #bdd4ae80; }
+@media (prefers-reduced-motion: no-preference) {
+  .skills-list .skill-mark { transition: transform 420ms var(--ease-out); }
+  .skills-list li:hover .skill-mark { transform: rotate(-7deg) scale(1.12); }
+}
+@media (max-width: 700px) { .postmark { top: 24px; width: 132px; right: 6px; } }
+@media (prefers-reduced-motion: reduce) {
+  .post-button::before { transition: none; }
+}

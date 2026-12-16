@@ -23,6 +23,7 @@ import SignatureOutro from "./SignatureOutro";
 import { Star } from "./Star";
 import ExperienceSection from "./ExperienceSection";
 import EducationSkills from "./EducationSkills";
+import "./paper-motion.css";
 
 const ProjectDialog = dynamic(() => import("./ProjectDialog"));
 
@@ -143,6 +144,12 @@ function ContactPostcard() {
           <Star />
           <span>OZ · SPECIAL DELIVERY</span>
         </div>
+        <svg className="postmark" viewBox="0 0 180 90" fill="none" aria-hidden="true">
+          <circle cx="132" cy="44" r="34" pathLength="1" />
+          {[30, 43, 56].map((y) => (
+            <path key={y} d={`M4 ${y}c14-14 28 14 42 0s28 14 42 0 28 14 42 0`} pathLength="1" />
+          ))}
+        </svg>
         {endpoint ? (
           <form onSubmit={submit}>
             <label>

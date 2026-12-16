@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { Project } from "@/types";
 import { Star } from "./Star";
+import "./closing-motion.css";
 
 export default function ProjectDialog({
   project,
@@ -16,6 +17,37 @@ export default function ProjectDialog({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const closingRef = useRef(false);
+  const [direction, setDirection] = useState(1);
+  const changeProject = (direction: number) => {
+    if (closingRef.current) return;
+    setDirection(direction);
+    navigate(direction);
+  };
+  const requestClose = () => {
+    if (closingRef.current) return;
+    closingRef.current = true;
+    const sheet = ref.current?.querySelector(".project-sheet");
+    if (!sheet || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      close();
+      return;
+    }
+    ref.current?.classList.add("is-closing");
+    const exit = sheet.animate([
+      { opacity: 1, transform: "translateY(0) rotate(0deg)" },
+      { opacity: 0, transform: "translateY(24px) rotate(0.8deg)" },
+    ], { duration: 180, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+    void exit.finished.then(close, close);
+  };
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    const returnFocus = document.activeElement;
+    if (dialog && !dialog.open) dialog.showModal();
+    return () => {
+      dialog?.close();
+      if (returnFocus instanceof HTMLElement && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
+    };
+  }, []);
   useLayoutEffect(() => {
     const dialog = ref.current;
     if (project && dialog) {
@@ -23,7 +55,6 @@ export default function ProjectDialog({
       dialog.scrollTop = 0;
       headingRef.current?.focus({ preventScroll: true });
     } else dialog?.close();
-    return () => dialog?.close();
   }, [project]);
   useEffect(() => {
     if (!project) return;
@@ -40,7 +71,10 @@ export default function ProjectDialog({
         (e.target instanceof HTMLElement && e.target.isContentEditable)) return;
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
         e.preventDefault();
-        navigate(e.key === "ArrowLeft" ? -1 : 1);
+        if (closingRef.current) return;
+        const nextDirection = e.key === "ArrowLeft" ? -1 : 1;
+        setDirection(nextDirection);
+        navigate(nextDirection);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -55,16 +89,16 @@ export default function ProjectDialog({
       className="project-dialog"
       data-lenis-prevent
       aria-labelledby="project-title"
-      onCancel={close}
+      onCancel={(event) => { event.preventDefault(); requestClose(); }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) close();
+        if (e.target === e.currentTarget) requestClose();
       }}
     >
       {project && (
-        <article className="project-sheet paper">
+        <article key={project.id} className={`project-sheet paper sheet-direction-${direction < 0 ? "previous" : "next"}`}>
           <div className="sheet-controls">
             <span>Project · {project.year}</span>
-            <button onClick={close} className="text-button">
+            <button onClick={requestClose} className="text-button">
               Close <span aria-hidden="true">×</span>
             </button>
           </div>
@@ -124,8 +158,8 @@ export default function ProjectDialog({
             ))}
           </dl>
           <div className="sheet-pagination">
-            <button onClick={() => navigate(-1)}>← Previous project</button>
-            <button onClick={() => navigate(1)}>Next project →</button>
+            <button onClick={() => changeProject(-1)}>← Previous project</button>
+            <button onClick={() => changeProject(1)}>Next project →</button>
           </div>
         </article>
       )}

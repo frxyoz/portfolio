@@ -11,6 +11,7 @@ import {
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { signaturePath, signatureStrokes } from "@/data/signature";
 import { profile } from "@/data/profile";
+import "./closing-motion.css";
 
 function SignatureStroke({
     d,
@@ -106,6 +107,10 @@ export default function SignatureOutro() {
     );
     const signatureY = useTransform(scrollYProgress, [0, 0.17], [50, 0]);
     const fillOpacity = useTransform(scrollYProgress, [0.54, 0.6], [0, 1]);
+    const signatureScale = useTransform(scrollYProgress, [0, 0.18, 0.63, 0.83], [0.92, 1, 1, 1.045]);
+    const signatureRotate = useTransform(scrollYProgress, [0.02, 0.5], [-3, 0]);
+    const sceneWash = useTransform(scrollYProgress, [0, 0.28, 0.73, 1], [0, 0.32, 0.5, 0]);
+    const greetingMask = useTransform(scrollYProgress, [0.77, 0.94], ["inset(0 100% 0 0)", "inset(0 0% 0 0)"]);
     const outroOpacity = useTransform(scrollYProgress, [0.8, 0.96], [0, 1]);
     const outroY = useTransform(scrollYProgress, [0.8, 0.96], [18, 0]);
     useMotionValueEvent(scrollYProgress, "change", (value) =>
@@ -125,6 +130,7 @@ export default function SignatureOutro() {
                 className="outro-stage"
                 style={{ backgroundColor: reduced ? "#c9bfdc" : backgroundColor }}
             >
+                <m.div aria-hidden="true" className="outro-paper-light" style={{ opacity: reduced ? 0 : sceneWash }} />
                 <m.svg
                     className="outro-signature"
                     viewBox="0 65 842 465"
@@ -133,6 +139,8 @@ export default function SignatureOutro() {
                     style={{
                         opacity: reduced ? 1 : signatureOpacity,
                         y: reduced ? 0 : signatureY,
+                        scale: reduced ? 1 : signatureScale,
+                        rotate: reduced ? 0 : signatureRotate,
                     }}
                 >
                     {reduced ? (
@@ -164,7 +172,7 @@ export default function SignatureOutro() {
                     inert={!visible}
                     aria-hidden={!visible}
                 >
-                    <h2>contact me if you get lost :)</h2>
+                    <m.h2 style={{ clipPath: reduced ? "none" : greetingMask }}>contact me if you get lost :)</m.h2>
                     <nav className="outro-socials" aria-label="Social links">
                         {profile.socialLinks.map((link) => (
                             <a
@@ -174,7 +182,7 @@ export default function SignatureOutro() {
                                 target={link.href.startsWith("mailto:") ? undefined : "_blank"}
                                 rel={link.href.startsWith("mailto:") ? undefined : "noreferrer"}
                             >
-                                <SocialMark name={link.label} />
+                                <span className="outro-social-ink"><SocialMark name={link.label} /></span>
                             </a>
                         ))}
                     </nav>
