@@ -41,8 +41,13 @@ export default function StarIntro() {
             <path d="M-140-455 Q-157-210 -42-58" strokeWidth="1.5" />
             <path d="M-100-480 Q-120-220 -10-65" strokeWidth="1" />
           </g>
+          <g className="intro-orbit-rings" fill="none" stroke="var(--rose-ink)" opacity="0">
+            {[105, 155, 215].map((radius, index) => (
+              <ellipse key={radius} cx="0" cy="0" rx={radius} ry={radius * .58} transform={`rotate(${index * 55})`} pathLength="1" strokeDasharray="1" strokeDashoffset="1" strokeWidth="1.5" />
+            ))}
+          </g>
           <g className="intro-orbit">
-            {Array.from({ length: 11 }, (_, index) => (
+            {Array.from({ length: 28 }, (_, index) => (
               <g className={`intro-satellite star-${["blue", "pink", "green", "yellow"][index % 4]}`} key={index}>
                 <path d={silhouette} fill="currentColor" />
               </g>

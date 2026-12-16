@@ -15,6 +15,8 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
       const satellites = gsap.utils.toArray<SVGElement>(".intro-satellite", root);
       const lead = root.querySelector(".intro-lead")!;
       const flightLines = root.querySelector(".intro-flight-lines")!;
+      const rings = root.querySelector(".intro-orbit-rings")!;
+      const ringPaths = rings.querySelectorAll("ellipse");
       const orbit = root.querySelector(".intro-orbit")!;
       const aperture = root.querySelector(".intro-aperture")!;
       const license = root.querySelector(".travel-id")!;
@@ -62,6 +64,8 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
         gsap.set(aperture, { attr: { transform: "scale(0) rotate(-15)" } });
         gsap.set(flightLines, { opacity: 0, scaleY: .2, svgOrigin: "-100 -480" });
         gsap.set(lead, { svgOrigin: "0 0", x: -100, y: -650, rotation: -110, scale: 1.1, opacity: 1 });
+        gsap.set(rings, { opacity: 0, scale: .4, svgOrigin: "0 0" });
+        gsap.set(ringPaths, { strokeDashoffset: 1 });
         gsap.set(orbit, { svgOrigin: "0 0", rotation: -65 });
         gsap.set(satellites, { svgOrigin: "0 0", x: 0, y: 0, scale: 0, opacity: 1 });
         gsap.set(stars, { x: (i) => offsets[i].x, y: (i) => offsets[i].y, scale: 0, rotation: -100, opacity: 0 });
@@ -76,22 +80,25 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
           .to(lead, { scaleX: 1.28, scaleY: .78, duration: .12 }, .65)
           .to(lead, { scaleX: 1.1, scaleY: 1.1, duration: .28 }, .77)
           .to(satellites, {
-            x: (i) => Math.cos(i / 11 * Math.PI * 2) * (i % 2 ? 155 : 115),
-            y: (i) => Math.sin(i / 11 * Math.PI * 2) * (i % 2 ? 155 : 115),
-            scale: (i) => .3 + (i % 3) * .1, rotation: (i) => i * 29,
-            duration: .65, stagger: .025,
+            x: (i) => Math.cos(i / satellites.length * Math.PI * 2) * (i % 2 ? 225 : 150),
+            y: (i) => Math.sin(i / satellites.length * Math.PI * 2) * (i % 2 ? 225 : 150),
+            scale: (i) => .15 + (i % 5) * .08, rotation: (i) => i * 29,
+            duration: .65, stagger: .01,
           }, .62)
-          .to(orbit, { rotation: 95, duration: .8, ease: "power2.inOut" }, .65)
+          .to(rings, { opacity: .5, scale: 1, rotation: 35, duration: .65 }, .55)
+          .to(ringPaths, { strokeDashoffset: 0, stagger: .06, duration: .75 }, .55)
+          .to(rings, { scale: 2.3, opacity: 0, rotation: 95, duration: .8 }, 1.3)
+          .to(orbit, { rotation: 155, duration: .8, ease: "power2.inOut" }, .65)
           // The cluster draws in before throwing the paper stars out to the edges.
           .to(satellites, {
-            x: (i) => Math.cos(i / 11 * Math.PI * 2) * 65,
-            y: (i) => Math.sin(i / 11 * Math.PI * 2) * 65,
+            x: (i) => Math.cos(i / satellites.length * Math.PI * 2) * 65,
+            y: (i) => Math.sin(i / satellites.length * Math.PI * 2) * 65,
             scale: .22, duration: .25, ease: "power2.in",
           }, 1.2)
           .to(lead, { scale: .82, rotation: 10, duration: .25, ease: "power2.in" }, 1.2)
           .to(satellites, {
-            x: (i) => Math.cos(i / 11 * Math.PI * 2) * 950,
-            y: (i) => Math.sin(i / 11 * Math.PI * 2) * 950,
+            x: (i) => Math.cos(i / satellites.length * Math.PI * 2) * 950,
+            y: (i) => Math.sin(i / satellites.length * Math.PI * 2) * 950,
             rotation: (i) => i * 29 + 150, scale: .65, opacity: 0, duration: .9,
           }, 1.45)
           .to(lead, { opacity: 0, duration: .12 }, 1.49)
