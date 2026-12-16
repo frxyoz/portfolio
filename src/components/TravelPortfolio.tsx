@@ -12,7 +12,7 @@ import { useStarPlay } from "@/hooks/useStarPlay";
 import { useStarIntro } from "@/hooks/useStarIntro";
 import StarIntro from "./StarIntro";
 import Image from "next/image";
-import { LazyMotion, domAnimation } from "framer-motion";
+import { LazyMotion, domMax } from "framer-motion";
 import dynamic from "next/dynamic";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
@@ -272,7 +272,7 @@ export default function TravelPortfolio() {
     };
   }, [discovery]);
   return (
-    <LazyMotion features={domAnimation} strict>
+    <LazyMotion features={domMax} strict>
     <div ref={pageRef} className="travel-portfolio">
       <StarIntro />
       <main id="main">
