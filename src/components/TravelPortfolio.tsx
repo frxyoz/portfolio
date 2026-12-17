@@ -76,14 +76,7 @@ const discoveries = [
     project: "gzmetro",
     action: "Explore gz-metro",
   },
-  {
-    id: "hello",
-    title: "Off the clock",
-    color: "pink",
-    text: "Soccer since I was six, Spurs since 2019, piano, Pokémon, and a love of noodles. A few things you’ll find me doing away from the keyboard.",
-    link: "/interests",
-    action: "Interests",
-  },
+
 ];
 
 function ContactPostcard() {

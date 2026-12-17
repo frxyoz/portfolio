@@ -220,7 +220,7 @@ export default function SignatureOutro() {
                     inert={!visible}
                     aria-hidden={!visible}
                 >
-                    <m.h2 style={{ clipPath: reduced ? "none" : greetingMask }}>contact me if you get lost :)</m.h2>
+                    <m.h2 style={{ clipPath: reduced ? "none" : greetingMask }}>thanks for coming by!</m.h2>
                     <nav className="outro-socials" aria-label="Social links">
                         {profile.socialLinks.map((link, index) => (
                             <a

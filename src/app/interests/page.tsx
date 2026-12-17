@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
-import InterestsPage from "@/components/InterestsPage";
+import { notFound } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Interests · Olric Zeng",
-  description: "Soccer, games, music, and food. A few of Olric’s interests.",
-};
-
+// Keep this route unavailable until the interests page is ready to return.
 export default function Interests() {
-  return <InterestsPage />;
+  notFound();
 }

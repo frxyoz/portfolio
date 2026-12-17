@@ -9,11 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 1,
         },
         {
-            url: 'https://olriczeng.com/interests',
-            changeFrequency: 'monthly',
-            priority: 0.6,
-        },
-        {
             url: 'https://olriczeng.com/projects/minddo',
             lastModified: new Date(),
             changeFrequency: 'monthly',
