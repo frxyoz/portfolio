@@ -1,0 +1,147 @@
+{
+  "typescript": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "python": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "java": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "javascript": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "ocaml": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/ocaml/ocaml-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "html": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "css": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "nodejs": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "express": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "fastapi": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/fastapi/fastapi-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "flask": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/flask/flask-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "sqlalchemy": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/sqlalchemy/sqlalchemy-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "prisma": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/prisma/prisma-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "graphql": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/graphql/graphql-plain.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "postgresql": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "mysql": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "redis": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "mongodb": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "git": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "linux": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "docker": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "gcp": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/googlecloud/googlecloud-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "kubernetes": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "githubactions": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/githubactions/githubactions-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "firebase": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/firebase/firebase-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "supabase": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/supabase/supabase-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "postman": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/postman/postman-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "aws": {
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original.svg",
+    "project": "Devicon",
+    "license": "MIT"
+  },
+  "celery": {
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/celery.svg",
+    "project": "Simple Icons",
+    "license": "CC0-1.0"
+  }
+}

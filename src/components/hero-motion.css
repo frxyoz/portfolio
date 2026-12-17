@@ -1,0 +1,38 @@
+/* The star opening is a miniature paper animation, with ink-like flight traces. */
+.intro-flight-lines { opacity: 0; }
+.intro-is-pending .intro-flight-lines { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .discovery-star .star-drawing > svg {
+    transition: filter 280ms cubic-bezier(.16, 1, .3, 1);
+  }
+  .discovery-star:is(:hover, :focus-visible) .star-drawing > svg {
+    filter: drop-shadow(3px 10px 5px #352c2326);
+  }
+  .star-chip svg { filter: drop-shadow(1px 3px 2px #352c231c); }
+  .intro-is-playing .travel-id { backface-visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .discovery-star .star-response { transition: opacity 140ms ease-out; }
+  .discovery-star:active .star-response { opacity: .65; }
+}
+
+.star-shockwave { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; border: 1px solid currentColor; border-radius: 50%; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+ .discovery-star:is(:hover, :focus-visible) .star-drawing > svg { filter: drop-shadow(5px 15px 8px #352c2335); }
+}
+@media (prefers-reduced-motion: reduce) { .star-shockwave { display: none; } }
+
+/* Hero-only life: idle paper drifting and cursor sway, without page-wide wind. */
+@media (prefers-reduced-motion: no-preference) {
+ .hero-stars .star-drawing > svg { animation: star-drift var(--drift-duration, 7s) ease-in-out var(--delay) infinite; }
+ .intro-is-playing .star-drawing > svg,
+ .intro-is-loading .star-drawing > svg,
+ .page-is-hidden .star-drawing > svg { animation-play-state: paused; }
+}
+
+/* Interactive ink connections share the hero with its floating paper stars. */
+.hero-constellation { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; overflow: visible; }
+.hero-constellation path { opacity: 0; transition: opacity 250ms ease-out; }
+.intro-is-playing .hero-constellation, .intro-is-loading .hero-constellation { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .hero-constellation { display: none; } }

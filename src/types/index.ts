@@ -1,8 +1,3 @@
-export interface ProjectDetail {
-    heading: string;
-    body: string;
-}
-
 export interface StackItem {
     name: string;
     role: string;
@@ -16,37 +11,25 @@ export interface Project {
     desc: string;
     award: string | null;
     githubUrl: string;
-    overview: string;
-    details: ProjectDetail[];
     stack: StackItem[];
-    /** Caption over the demo frame. Omitted when the video speaks for itself —
-     *  a label that only restates "this is a demo" is a caption doing no work. */
-    mockLabel?: string;
     mockImage?: string;
-    /** Candidate widths for mockImage. Written out rather than derived from the
-     *  filename, because a convention that silently 404s when the variant was
-     *  never generated is worse than a field nobody filled in. */
-    mockSrcSet?: string;
-    /** Intrinsic [width, height] of mockImage, so the overlay reserves space
-     *  before the screenshot arrives instead of shifting layout under it. */
-    mockSize?: [number, number];
     demoVideo?: string;
     /** A deployed build anyone can open. Kept separate from `githubUrl` because
      *  a running thing and its source are two different offers, and a project
      *  can have either without the other. */
     liveUrl?: string;
-    /** When set, the card navigates to this route instead of opening the overlay. */
+    /** When set, the card navigates to this route instead of linking to GitHub. */
     href?: string;
 }
 
 export interface TimelineEntry {
+    /** Preview photos; omit for three placeholders, or use an empty array to hide the preview. */
+    photos?: { src: string; alt: string; caption: string; aspectRatio?: number }[];
+    photoLayout?: 'portrait';
     period: string;
     title: string;
     org: string;
     orgUrl?: string;
-    logo?: string;
-    desc?: string;
-    tags?: string[];
 }
 
 export interface SocialLink {
@@ -55,8 +38,12 @@ export interface SocialLink {
 }
 
 export interface ProfileData {
-    /** The short read for the hero panel. */
-    lede: string;
+    education: {
+        institution: string;
+        degree: string;
+        coursework: { code: string; name: string; current?: boolean }[];
+    };
+    skills: { category: string; items: string[] }[];
     /** The full paragraph, shown in the Background section. */
     tagline: string;
     timeline: TimelineEntry[];

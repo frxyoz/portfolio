@@ -59,10 +59,11 @@ Postgres) and frontend (React, Flutter) in the same person, evidenced on both si
 
 **Routes**
 
-- `/` — single-page composition: hero, about/timeline, projects, contact. MindDo links to its
-  standalone case study; the other four projects open in a full-screen slide-up overlay with
-  keyboard navigation (Escape closes, arrows move between
-  projects); `NavBar` and the overlay coordinate through `OverlayContext`.
+- `/` — travel ID, clickable star stories, project collection, experience receipt,
+  expandable personal interests, contact postcard, and scroll-traced signature outro. MindDo links to its standalone
+  case study; the other four projects use a native dialog with Escape, arrow-key
+  navigation, focus trapping, and focus restoration. The homepage is implemented in
+  `TravelPortfolio.tsx`.
 - `/projects/minddo` — a standalone long-form engineering case study with its own sticky table of
   contents, seven interactive SVG diagrams, and an embedded demo video.
 
@@ -73,8 +74,9 @@ Postgres) and frontend (React, Flutter) in the same person, evidenced on both si
 - Content lives in `src/data/` (`profile.ts`, `projects.ts`, `minddo.ts`) separated from
   presentation. New project entries are data edits.
 - Contact form posts to Formspree via `NEXT_PUBLIC_FORMSPREE_KEY`.
-- A custom cursor is global; the MindDo case study deliberately opts out of it via a
-  `body.plain-cursor` class, because that page is dense interactive documentation.
+- The current theme uses the system cursor. The former custom cursor and tunnel entrance
+  are retained as unused components and are not mounted by the root layout.
+- Archivo and Special Elite are loaded locally through `next/font/local`.
 
 **Undecided / open**
 
@@ -85,8 +87,9 @@ Postgres) and frontend (React, Flutter) in the same person, evidenced on both si
 
 **Binding — must be preserved by any future work:**
 
-- **The scroll-traced signature.** In `HeroSection.tsx`, a four-path SVG signature draws itself in
-  via `pathLength` bound to `scrollYProgress` as the hero recedes. The user named this explicitly
+- **The scroll-traced signature.** The original SVG artwork now lives in
+  `src/data/signature.ts`, used by the static ID signature and a scroll-traced
+  ending in `SignatureOutro.tsx` that fades into the closing social links. The user named this explicitly
   as fixed. It is the site's single most memorable moment and, given that success is defined as
   being remembered, it is load-bearing rather than ornamental.
 - **Factual content.** The timeline (SiteFit, Hack4Impact, Cornell, Coding Mind), the three awards, org
@@ -95,10 +98,12 @@ Postgres) and frontend (React, Flutter) in the same person, evidenced on both si
 
 **Visual authority:**
 
-The incumbent visual system is recorded in `DESIGN.md` (Concourse) and implemented in
-`src/design/tokens.ts`. Descriptions of the earlier visual world no longer represent this
-codebase. The signature and factual-content commitments above remain binding; this product
-record does not authorize a redesign or establish additional visual constraints.
+The current visual identity is Paper Trails: a personal scrapbook with a filled ID card,
+cream paper, pastel stars, an experience receipt, cloth buttons, and cut-paper flowers.
+Gently moving hero stars reveal information on click. The user requires an independent
+identity without artist, album, or borrowed slogan references.
+The implemented visual system is recorded in `DESIGN.md` and `src/design/tokens.ts`.
+The signature artwork and factual-content commitments remain binding.
 
 **Voice.** First person, plain, specific. Measured claims with the caveats attached — the case
 study reports a benchmark number it then disqualifies, and states which results prove nothing.
@@ -163,10 +168,10 @@ No product-specific standard has been established. Baseline expectations apply: 
 of the project overlay (already implemented), sufficient contrast, and respect for reduced-motion
 preferences.
 
-Reduced-motion handling is implemented through `prefers-reduced-motion` media queries in
-`src/app/globals.css`, framer-motion's `useReducedMotion`, and the hydration-safe
-`src/hooks/useReducedMotionSafe.ts`. These provide reduced treatments for the hero and signature,
-reveals, navigation, project transitions, loading curtain, split-flap text, corridor, and custom
-cursor. The cursor is limited to fine-pointer devices; its lagging frame is omitted under reduced
-motion, and the MindDo page uses the system cursor. This records implementation evidence, not a
-claim of a complete accessibility audit or conformance certification.
+Reduced-motion handling uses `prefers-reduced-motion` in `src/app/globals.css` and
+`useReducedMotionSafe.ts`. The discovery stars stop moving and the signature is fully
+visible when reduced motion is requested. Each hero star has its own selected state and an anchored, viewport-safe note. Star
+stories support keyboard activation, Escape dismissal, and focus restoration. The outro
+links remain inert during the signature trace and become available as the outro appears. Native project dialogs preserve modal focus behavior. The contact
+form retains success, sending, and error states with a direct email fallback. This records
+implementation evidence, not a claim of complete accessibility certification.

@@ -1,13 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import './minddo/case-study.css';
 import { useState, useEffect } from 'react';
 import { T, FONT, MONO, PLATE, MICRO_PLATE, CONTROL, H2, H3, P, C, Note, Table, Video } from './minddo/ui';
-import Pictogram from './concourse/Pictogram';
-import FlapText from './concourse/FlapText';
+import Pictogram from './minddo/Pictogram';
 import {
-    SIGNAL, ENAMEL, ENAMEL_INK_SOFT, STEEL, STEEL_SOFT,
-    SIGN_WHITE, BOARD, BOARD_INK, BOARD_INK_SOFT,
+    SIGNAL, ENAMEL, STEEL, STEEL_SOFT,
+    SIGN_WHITE, BOARD_INK,
     EASE_OUT, TYPE, TABULAR,
 } from '@/design/tokens';
 import Architecture from './minddo/Architecture';
@@ -22,73 +22,60 @@ import {
     reliability, sizing, cost, wins, limitations, takeaways, SECTIONS,
 } from '@/data/minddo';
 
-/** Viewport at which the contents rail appears. Mirrors the `min-width: 1120px`
- *  rule at the bottom of this file; below it the rail is `display: none`, so
- *  none of the work here is worth doing. */
-const RAIL_AT = 1120;
-
 function useActiveSection() {
     const [active, setActive] = useState(SECTIONS[0].id);
-
     useEffect(() => {
-        const mq = window.matchMedia(`(min-width: ${RAIL_AT}px)`);
-        let detach: (() => void) | null = null;
-
-        function attach() {
-            // Position based rather than IntersectionObserver: the last section is short,
-            // so an observer leaves the rail stuck on the previous entry at the page bottom.
-            //
-            // The offsets are measured once and cached. Reading `offsetTop` forces the
-            // browser to flush layout, and doing that for ten sections inside a scroll
-            // handler costs a measurable slice of every frame to learn numbers that only
-            // change when the page reflows. Scroll is then pure arithmetic, and rAF keeps
-            // it to one state update per frame no matter how often the event fires.
-            let offsets: { id: string; top: number }[] = [];
-            let queued = false;
-
-            const measure = () => {
-                offsets = SECTIONS
-                    .map(s => ({ id: s.id, el: document.getElementById(s.id) }))
-                    .filter((s): s is { id: string; el: HTMLElement } => !!s.el)
-                    .map(s => ({ id: s.id, top: s.el.offsetTop }));
-            };
-
-            const pick = () => {
-                const y = window.scrollY + 140;
-                let current = SECTIONS[0].id;
-                for (const s of offsets) if (s.top <= y) current = s.id;
-                setActive(current);
-            };
-
-            const onScroll = () => {
-                if (queued) return;
-                queued = true;
-                requestAnimationFrame(() => { queued = false; pick(); });
-            };
-
-            const onResize = () => { measure(); pick(); };
-
-            measure();
-            pick();
-            window.addEventListener('scroll', onScroll, { passive: true });
-            window.addEventListener('resize', onResize);
-            return () => {
-                window.removeEventListener('scroll', onScroll);
-                window.removeEventListener('resize', onResize);
-            };
-        }
-
-        const sync = () => {
-            if (mq.matches && !detach) detach = attach();
-            else if (!mq.matches && detach) { detach(); detach = null; }
+        let frame = 0;
+        let readingOffset = 160;
+        let offsets: { id: string; top: number }[] = [];
+        const pick = () => {
+            frame = 0;
+            let current = SECTIONS[0].id;
+            for (const section of offsets) {
+                if (section.top <= window.scrollY + readingOffset) current = section.id;
+            }
+            setActive(current);
         };
-
-        sync();
-        mq.addEventListener('change', sync);
-        return () => { mq.removeEventListener('change', sync); detach?.(); };
+        const measure = () => {
+            const firstSection = document.getElementById(SECTIONS[0].id);
+            readingOffset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || '0')
+                + (firstSection ? parseFloat(getComputedStyle(firstSection).scrollMarginTop || '0') : 0) + 2;
+            offsets = SECTIONS.flatMap(section => {
+                const element = document.getElementById(section.id);
+                return element ? [{ id: section.id, top: element.getBoundingClientRect().top + window.scrollY }] : [];
+            });
+            pick();
+        };
+        const scroll = () => { if (!frame) frame = requestAnimationFrame(pick); };
+        const observer = new ResizeObserver(measure);
+        observer.observe(document.body);
+        measure();
+        document.fonts.ready.then(measure);
+        window.addEventListener('scroll', scroll, { passive: true });
+        window.addEventListener('resize', measure);
+        return () => {
+            observer.disconnect();
+            cancelAnimationFrame(frame);
+            window.removeEventListener('scroll', scroll);
+            window.removeEventListener('resize', measure);
+        };
     }, []);
-
     return active;
+}
+
+function Contents({ active }: { active: string }) {
+    return (
+        <ol className="minddo-contents-list">
+            {SECTIONS.map(section => (
+                <li key={section.id}>
+                    <a href={`#${section.id}`} aria-current={active === section.id ? 'location' : undefined}
+                        onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')}>
+                        {section.label}
+                    </a>
+                </li>
+            ))}
+        </ol>
+    );
 }
 
 /* The recording in the scaling section shows three of the load test's numbers
@@ -101,205 +88,49 @@ const clip = clipMetrics
 export default function MinddoShowcase() {
     const active = useActiveSection();
 
-    // This page is dense, interactive documentation: restore the real pointer.
-    useEffect(() => {
-        document.body.classList.add('plain-cursor');
-        return () => document.body.classList.remove('plain-cursor');
-    }, []);
-
     return (
-        <div style={{ background: T.canvas, color: T.body, fontFamily: FONT }} data-surface="sign">
-            {/* ── The rail ────────────────────────────────────────────────
-                Opaque steel at every scroll position, like every rail on this
-                site. This route is entered directly as often as it is entered
-                from the home page, so the rail has to introduce the page as
-                well as leave it. */}
-            <header style={{
-                position: 'sticky', top: 0, zIndex: 300, background: STEEL,
-                borderBottom: `1px solid ${STEEL_SOFT}`,
-                height: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                padding: '0 12px 0 0', gap: 16,
-            }}>
-                <div style={{ display: 'flex', alignItems: 'center', height: '100%', minWidth: 0 }}>
-                    <Link
-                        href="/"
-                        aria-label="Olric Zeng — home"
-                        style={{
-                            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                            width: 60, height: 60, flexShrink: 0,
-                            background: SIGNAL, color: STEEL,
-                            fontFamily: FONT, fontWeight: 800, fontStretch: '104%',
-                            fontSize: TYPE.LEDE, letterSpacing: '0.02em',
-                        }}
-                    >
-                        OZ
-                    </Link>
-                    <span className="oz-md-title" style={{
-                        display: 'flex', alignItems: 'center', gap: 10, paddingLeft: 18,
-                        ...PLATE, color: SIGN_WHITE, whiteSpace: 'nowrap',
-                    }}>
-                        <Pictogram name="doc" size={13} color={SIGNAL} />
-                        {minddo.name} — case study
-                    </span>
+        <main id="main" className="minddo-study">
+            <nav className="minddo-breadcrumb" aria-label="Breadcrumb">
+                <Link href="/#projects">← All projects</Link>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">MindDo</span>
+            </nav>
+            <section className="minddo-introduction" aria-labelledby="minddo-title">
+                <h1 id="minddo-title">{minddo.name}</h1>
+                <p className="minddo-subtitle">{minddo.subtitle}</p>
+                <div className="minddo-overview">
+                    <p className="minddo-opening">{minddo.lede}</p>
+                    <dl className="minddo-record">
+                        {([
+                            ['Year', minddo.year],
+                            ['Role', minddo.role],
+                            ['Stack', minddo.stack],
+                            ['Scale', minddo.scale],
+                        ] as const).map(([label, value]) => (
+                            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                        ))}
+                    </dl>
                 </div>
-
-                <nav aria-label="Leave this page" style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
-                    {([
-                        ['/#projects', 'Projects', 'arrow-left', true],
-                        ['/#contact', 'Contact', 'arrow-right', false],
-                    ] as const).map(([href, label, arrow, leading]) => (
-                        <Link
-                            key={href}
-                            href={href}
-                            style={{
-                                display: 'inline-flex', alignItems: 'center', gap: 9,
-                                minHeight: 44, padding: '0 14px',
-                                ...CONTROL, color: SIGN_WHITE,
-                                transition: `color .18s ${EASE_OUT}`,
-                            }}
-                            onMouseEnter={e => { e.currentTarget.style.color = SIGNAL; }}
-                            onMouseLeave={e => { e.currentTarget.style.color = SIGN_WHITE; }}
-                        >
-                            {leading && <Pictogram name={arrow} size={12} />}
-                            {label}
-                            {!leading && <Pictogram name={arrow} size={12} />}
-                        </Link>
-                    ))}
-                </nav>
-            </header>
-
-            {/* ── The hero, on the board ──────────────────────────────────
-                The one section of this page that is not a reading ground. A
-                case study opens the way a service opens on a departures board:
-                the name flaps up, and the facts of the service sit under
-                painted column heads. */}
-            <section style={{
-                background: BOARD, color: BOARD_INK,
-                padding: 'clamp(38px, 6vw, 68px) clamp(18px, 4vw, 44px) clamp(34px, 5vw, 56px)',
-            }}>
-                <div style={{ maxWidth: 1400, margin: '0 auto' }}>
-                    <h1 style={{
-                        fontFamily: FONT, fontSize: 'clamp(2.6rem, 6.4vw, 5rem)', fontWeight: 800,
-                        fontStretch: '112%', lineHeight: 0.9, letterSpacing: '-0.035em',
-                        color: SIGNAL, margin: 0,
-                    }}>
-                        <FlapText text={minddo.name} variant="bare" stagger={1} />
-                    </h1>
-                    <p style={{ ...PLATE, color: BOARD_INK_SOFT, marginTop: 18 }}>{minddo.subtitle}</p>
-
-                    <div className="minddo-hero" style={{
-                        display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 38,
-                        alignItems: 'start', marginTop: 32,
-                    }}>
-                        <div style={{ minWidth: 0 }}>
-                            <p style={{
-                                fontFamily: FONT, fontSize: TYPE.LEDE, lineHeight: 1.62,
-                                color: BOARD_INK, maxWidth: '56ch', margin: 0,
-                            }}>
-                                {minddo.lede}
-                            </p>
-
-                            {/* The service, under painted column heads. */}
-                            <dl style={{
-                                display: 'grid', gridTemplateColumns: 'minmax(74px, auto) 1fr',
-                                gap: 0, maxWidth: 940, margin: '30px 0 0',
-                                borderTop: `1px solid ${STEEL_SOFT}`,
-                            }}>
-                                {([
-                                    ['Year', minddo.year],
-                                    ['Role', minddo.role],
-                                    ['Stack', minddo.stack],
-                                    ['Scale', minddo.scale],
-                                    ['Deployment', minddo.deployment],
-                                ] as const).map(([k, v]) => (
-                                    <div key={k} style={{ display: 'contents' }}>
-                                        <dt style={{
-                                            ...MICRO_PLATE, color: SIGNAL,
-                                            padding: '13px 20px 13px 0',
-                                            borderBottom: `1px solid ${STEEL_SOFT}`,
-                                        }}>
-                                            {k}
-                                        </dt>
-                                        <dd style={{
-                                            fontFamily: FONT, fontSize: TYPE.COPY, color: BOARD_INK,
-                                            lineHeight: 1.55, padding: '11px 0',
-                                            borderBottom: `1px solid ${STEEL_SOFT}`,
-                                            display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap',
-                                            ...TABULAR,
-                                        }}>
-                                            {/* No lamp on this row. Green means running, and the
-                                                cluster is torn down; a lamp here would be a lie. */}
-                                            <span>{v}</span>
-                                        </dd>
-                                    </div>
-                                ))}
-                            </dl>
-                        </div>
-
-                        <Video
-                            label="Demo"
-                            title="Screen recording"
-                            src={minddo.demoVideo}
-                            style={{ margin: 0, minWidth: 0 }}
-                        />
-                    </div>
-                </div>
+                <p className="minddo-deployment">{minddo.deployment}</p>
             </section>
-
-            {/* Body: sticky contents + content */}
-            <div style={{
-                maxWidth: 1400, margin: '0 auto', padding: '0 clamp(16px, 4vw, 40px) 80px',
-                display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 40,
-            }}
-                className="minddo-grid"
-            >
-                <nav aria-label="Contents" className="minddo-toc" style={{ display: 'none' }}>
-                    {/* The route diagram, spent a second time. DESIGN.md records
-                        that the device carried only one timeline on the whole
-                        site; a table of contents is a line with eleven stops on
-                        it and the reader standing at one of them, which is the
-                        thing the diagram was drawn for. */}
-                    <div style={{ position: 'sticky', top: 84, paddingTop: 44 }}>
-                        <p style={{ ...MICRO_PLATE, color: T.ink, marginBottom: 18 }}>Contents</p>
-                        <ul style={{ listStyle: 'none', position: 'relative', paddingLeft: 0 }}>
-                            <span aria-hidden style={{
-                                position: 'absolute', left: 6, top: 15, bottom: 15,
-                                width: 4, background: ENAMEL,
-                            }} />
-                            {SECTIONS.map(sec => {
-                                const on = active === sec.id;
-                                return (
-                                    <li key={sec.id} style={{ position: 'relative' }}>
-                                        <a
-                                            href={`#${sec.id}`}
-                                            aria-current={on ? 'true' : undefined}
-                                            style={{
-                                                display: 'flex', alignItems: 'center', gap: 13,
-                                                minHeight: 34, padding: '4px 8px 4px 0',
-                                                fontFamily: FONT, fontSize: TYPE.COPY,
-                                                fontWeight: on ? 700 : 400,
-                                                color: on ? T.ink : T.muted,
-                                                transition: `color .18s ${EASE_OUT}`,
-                                            }}
-                                        >
-                                            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden style={{ flexShrink: 0 }}>
-                                                <circle cx="8" cy="8" r={on ? 7.5 : 5} fill={on ? SIGNAL : ENAMEL} />
-                                                {on && <circle cx="8" cy="8" r="7.5" fill="none" stroke={STEEL} strokeWidth="2" />}
-                                            </svg>
-                                            <span style={{ textWrap: 'balance' }}>{sec.label}</span>
-                                        </a>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </div>
-                </nav>
-
-                <main id="main" style={{ minWidth: 0, paddingTop: 36 }}>
+            <details className="minddo-mobile-contents">
+                <summary>Contents <span>{SECTIONS.find(section => section.id === active)?.label}</span></summary>
+                <nav aria-label="Contents"><Contents active={active} /></nav>
+            </details>
+            <div className="minddo-grid">
+                <aside className="minddo-toc">
+                    <nav aria-label="Contents">
+                        <p>In this case study</p>
+                        <Contents active={active} />
+                        <a className="minddo-back-top" href="#minddo-title">Back to top</a>
+                    </nav>
+                </aside>
+                <div className="minddo-main">
                     {/* output */}
                     <section id="output" style={{ marginBottom: 56 }}>
                         <H2 id="output-h">What it produces</H2>
                         <P>Every submission ends up as eleven files in S3 and one row in Postgres. Here is what each file is and what makes it.</P>
+                        <Video title="Screen recording" src={minddo.demoVideo} />
                         <Table
                             head={['Artifact', 'Produced by', 'Detail']}
                             widths={['26%', '18%', '56%']}
@@ -379,31 +210,9 @@ export default function MinddoShowcase() {
                                 bleed={false}
                                 style={{ margin: 0, minWidth: 0 }}
                             />
-                            <aside
-                                aria-label="What the recording shows"
-                                style={{
-                                    background: STEEL_SOFT, boxShadow: `inset 0 0 0 2px ${STEEL}`,
-                                    display: 'grid', gridTemplateRows: `auto repeat(${clip.length}, 1fr)`, gap: 1,
-                                }}
-                            >
-                                <div style={{ ...MICRO_PLATE, background: STEEL, color: SIGNAL, padding: '16px 16px 15px' }}>
-                                    Measured on AWS
-                                </div>
-                                {clip.map(m => (
-                                    <div key={m.label} style={{ background: BOARD, padding: '16px 18px 18px' }}>
-                                        <div style={{
-                                            fontFamily: FONT, fontSize: 'clamp(1.4rem, 2.1vw, 1.8rem)', fontWeight: 800,
-                                            fontStretch: '104%', letterSpacing: '-0.03em', lineHeight: 1,
-                                            color: SIGNAL, ...TABULAR,
-                                        }}>
-                                            {m.value}
-                                        </div>
-                                        <div style={{ ...MICRO_PLATE, color: BOARD_INK, margin: '12px 0 7px' }}>{m.label}</div>
-                                        <div style={{ fontFamily: FONT, fontSize: TYPE.COPY, color: BOARD_INK_SOFT, lineHeight: 1.5 }}>
-                                            {m.note}
-                                        </div>
-                                    </div>
-                                ))}
+                            <aside className="minddo-recorded-results" aria-label="What the recording shows">
+                                <h3>Measured on AWS</h3>
+                                <dl>{clip.map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd><strong>{metric.value}</strong><p>{metric.note}</p></dd></div>)}</dl>
                             </aside>
                         </div>
 
@@ -450,30 +259,12 @@ export default function MinddoShowcase() {
                         <SsrfGuard />
 
                         <H3>Every finding</H3>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: 14, margin: '14px 0 20px' }}>
-                            {security.map(f => (
-                                <div key={f.title} style={{ boxShadow: `inset 0 0 0 2px ${STEEL}` }}>
-                                    <div style={{
-                                        display: 'flex', justifyContent: 'space-between', gap: 14, alignItems: 'center',
-                                        padding: '0 14px', minHeight: 46, background: STEEL,
-                                    }}>
-                                        <span style={{
-                                            fontFamily: FONT, fontSize: TYPE.META, fontWeight: 700, fontStretch: '92%',
-                                            color: SIGN_WHITE,
-                                        }}>
-                                            {f.title}
-                                        </span>
-                                        <code style={{ fontFamily: MONO, fontSize: TYPE.MICRO, color: SIGNAL, flexShrink: 0 }}>{f.commit}</code>
-                                    </div>
-                                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 1, background: T.ruleStrong }}>
-                                        {([['Refused', 'The hole', f.problem, T.bad], ['Admitted', 'The fix', f.fix, T.good]] as const).map(([, k, v, tone]) => (
-                                            <div key={k} style={{ background: T.canvas, padding: '0 0 14px' }}>
-                                                <div style={{ ...MICRO_PLATE, background: tone.stroke, color: SIGN_WHITE, padding: '8px 14px' }}>{k}</div>
-                                                <p style={{ fontFamily: FONT, fontSize: TYPE.COPY, lineHeight: 1.62, color: T.body, padding: '13px 14px 0' }}>{v}</p>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
+                        <div className="minddo-findings">
+                            {security.map(finding => (
+                                <article key={finding.title} className="minddo-finding">
+                                    <div className="minddo-finding-title"><h4>{finding.title}</h4><code>{finding.commit}</code></div>
+                                    <dl><div><dt>The hole</dt><dd>{finding.problem}</dd></div><div><dt>The fix</dt><dd>{finding.fix}</dd></div></dl>
+                                </article>
                             ))}
                         </div>
 
@@ -526,27 +317,11 @@ export default function MinddoShowcase() {
                         </P>
 
                         <H3>Twenty jobs at once, k3s on one t3.large</H3>
-                        {/* A measured run belongs on a board, not in a row of
-                            cards: column-head lettering, tabular figures, one
-                            ground. */}
-                        <div className="minddo-bleed oz-md-board" style={{
-                            background: STEEL_SOFT, boxShadow: `inset 0 0 0 2px ${STEEL}`,
-                            margin: '20px 0 22px',
-                        }}>
-                            {awsLoad.map(m => (
-                                <div key={m.label} style={{ background: BOARD, padding: '18px 18px 20px' }}>
-                                    <div style={{
-                                        // Display lettering, so clamped and fluid rather than a ramp step.
-                                        fontFamily: FONT, fontSize: 'clamp(1.5rem, 2.6vw, 1.9rem)', fontWeight: 800, fontStretch: '104%',
-                                        letterSpacing: '-0.03em', lineHeight: 1, color: SIGNAL, ...TABULAR,
-                                    }}>
-                                        {m.value}
-                                    </div>
-                                    <div style={{ ...MICRO_PLATE, color: BOARD_INK, margin: '13px 0 7px' }}>{m.label}</div>
-                                    <div style={{ fontFamily: FONT, fontSize: TYPE.COPY, color: BOARD_INK_SOFT, lineHeight: 1.5 }}>{m.note}</div>
-                                </div>
-                            ))}
-                        </div>
+                        <Table label="AWS load test results"
+                            head={['Measurement', 'Result', 'Context']}
+                            widths={['28%', '18%', '54%']}
+                            rows={awsLoad.map(metric => [metric.label, metric.value, metric.note])}
+                        />
                         <P>
                             The median job took two and a half times the baseline. Four pipelines, each holding a
                             Chromium and an x264 encode, do not fit in two cores. Scaling bought a queue that drains
@@ -566,7 +341,7 @@ export default function MinddoShowcase() {
                             them. Widening the windows is on the list.
                         </Note>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24 }}>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 24 }}>
                             <div>
                                 <H3>Cost per showcase</H3>
                                 <Table
@@ -652,35 +427,33 @@ export default function MinddoShowcase() {
                         </Note>
                     </section>
 
-                </main>
+                </div>
             </div>
 
-            {/* ── Onward travel, on the service ground ────────────────────
-                The page closes the way the home page's contact section does:
-                a committed enamel field, and gates that name where they go. */}
-            <section style={{ background: ENAMEL, color: SIGN_WHITE }}>
+            {/* Conclusions and onward links. */}
+            <section className="minddo-takeaways" style={{ background: SIGN_WHITE, color: BOARD_INK }}>
                 <div style={{
-                    maxWidth: 1400, margin: '0 auto',
+                    maxWidth: 1000, margin: '0 auto',
                     padding: 'clamp(40px, 6vw, 72px) clamp(18px, 4vw, 44px) clamp(44px, 6vw, 76px)',
                 }}>
                     <h2 style={{
                         fontFamily: FONT, fontSize: 'clamp(1.9rem, 3.4vw, 2.5rem)', fontWeight: 800,
                         fontStretch: '104%', letterSpacing: '-0.025em', lineHeight: 1,
-                        color: SIGN_WHITE, margin: 0,
+                        color: BOARD_INK, margin: 0,
                     }}>
                         What I got out of building it
                     </h2>
-                    <div aria-hidden style={{ height: 12, width: 120, background: SIGNAL, marginTop: 16 }} />
+
 
                     <div style={{
-                        display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                        display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
                         gap: '28px 34px', marginTop: 34,
                     }}>
                         {takeaways.map(t => (
                             <div key={t.title}>
-                                <div style={{ ...PLATE, color: SIGNAL, marginBottom: 11 }}>{t.title}</div>
+                                <div style={{ ...PLATE, color: ENAMEL, marginBottom: 11 }}>{t.title}</div>
                                 <p style={{
-                                    fontFamily: FONT, fontSize: TYPE.COPY, color: SIGN_WHITE,
+                                    fontFamily: FONT, fontSize: TYPE.COPY, color: BOARD_INK,
                                     lineHeight: 1.65, maxWidth: '40ch', margin: 0,
                                 }}>
                                     {t.body}
@@ -691,7 +464,7 @@ export default function MinddoShowcase() {
 
                     <div style={{
                         display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 44,
-                        paddingTop: 34, borderTop: `1px solid ${ENAMEL_INK_SOFT}66`,
+                        paddingTop: 34, borderTop: `1px solid ${STEEL_SOFT}66`,
                     }}>
                         {([
                             ['/#projects', 'All projects', 'arrow-left', true, false],
@@ -705,8 +478,8 @@ export default function MinddoShowcase() {
                                     minHeight: 50, padding: '0 22px',
                                     ...CONTROL,
                                     background: primary ? SIGNAL : 'transparent',
-                                    color: primary ? STEEL : SIGN_WHITE,
-                                    border: `2px solid ${primary ? SIGNAL : ENAMEL_INK_SOFT}`,
+                                    color: STEEL,
+                                    border: `2px solid ${primary ? SIGNAL : STEEL_SOFT}`,
                                     transition: `background .18s ${EASE_OUT}, color .18s ${EASE_OUT}, border-color .18s ${EASE_OUT}`,
                                 }}
                                 onMouseEnter={e => {
@@ -716,8 +489,8 @@ export default function MinddoShowcase() {
                                 }}
                                 onMouseLeave={e => {
                                     e.currentTarget.style.background = primary ? SIGNAL : 'transparent';
-                                    e.currentTarget.style.borderColor = primary ? SIGNAL : ENAMEL_INK_SOFT;
-                                    e.currentTarget.style.color = primary ? STEEL : SIGN_WHITE;
+                                    e.currentTarget.style.borderColor = primary ? SIGNAL : STEEL_SOFT;
+                                    e.currentTarget.style.color = STEEL;
                                 }}
                             >
                                 {leading && <Pictogram name={arrow} size={13} />}
@@ -729,81 +502,7 @@ export default function MinddoShowcase() {
                 </div>
             </section>
 
-            <style>{`
-                /* Dense, interactive documentation: opt out of the site's custom cursor. */
-                body.plain-cursor .oz-cursor { display: none; }
-                @media (pointer: fine) {
-                    body.plain-cursor * { cursor: auto !important; }
-                    body.plain-cursor a,
-                    body.plain-cursor button,
-                    body.plain-cursor summary,
-                    body.plain-cursor label,
-                    body.plain-cursor [role="button"] { cursor: pointer !important; }
-                    body.plain-cursor input[type="range"] { cursor: pointer !important; }
-                }
-                /* The queue-depth slider is the one native control on the page,
-                   and a native range ships in the platform's own blue with a
-                   round thumb — two things this system does not have. It is a
-                   steel channel with a signal block running in it. */
-                .minddo-range {
-                    -webkit-appearance: none;
-                    appearance: none;
-                    background: transparent;
-                    cursor: pointer;
-                }
-                .minddo-range::-webkit-slider-runnable-track {
-                    height: 8px;
-                    background: #141414;
-                }
-                .minddo-range::-moz-range-track {
-                    height: 8px;
-                    background: #141414;
-                }
-                .minddo-range::-webkit-slider-thumb {
-                    -webkit-appearance: none;
-                    appearance: none;
-                    width: 14px;
-                    height: 24px;
-                    margin-top: -8px;
-                    border: 2px solid #141414;
-                    border-radius: 0;
-                    background: #ffd100;
-                }
-                .minddo-range::-moz-range-thumb {
-                    width: 14px;
-                    height: 24px;
-                    border: 2px solid #141414;
-                    border-radius: 0;
-                    background: #ffd100;
-                }
 
-                /* The load-test recording and the three figures it shows.
-                   Stacked on a phone, side by side once the column is wide
-                   enough that a 16:9 embed beside a 230px board still leaves
-                   the video large enough to read a terminal in. */
-                .minddo-clip {
-                    display: grid;
-                    gap: 20px;
-                    align-items: stretch;
-                    margin: 4px 0 6px;
-                }
-                @media (min-width: 900px) {
-                    .minddo-clip {
-                        grid-template-columns: minmax(0, 1.9fr) minmax(230px, 1fr);
-                        gap: 22px;
-                    }
-                }
-
-                /* Figures and the board carry the argument, so on a wide screen
-                   they run past the reading measure rather than being pinned to
-                   it. The bleed stays inside the container's own padding. */
-                @media (min-width: 1120px) {
-                    .minddo-bleed { margin-right: -28px; }
-                    .minddo-grid { grid-template-columns: 236px minmax(0, 1fr) !important; }
-                    .minddo-toc  { display: block !important; }
-                    .minddo-hero { grid-template-columns: minmax(0, 1fr) minmax(380px, 540px) !important; }
-                }
-            `}</style>
-        </div>
+        </main>
     );
 }

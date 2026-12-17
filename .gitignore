@@ -45,7 +45,8 @@ yarn-error.log*
 next-env.d.ts
 
 # impeccable tool cache
-.impeccable/
+.impeccable/*
+!.impeccable/design-full.md
 
 # design files
 DESIGN.md
