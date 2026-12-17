@@ -23,7 +23,7 @@ const typewriter = localFont({
 });
 
 const description =
-  "I'm Olric, a Computer Science student at Cornell. I build web apps and the infrastructure behind them.";
+  "Computer Science at Cornell University.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://olriczeng.com"),

@@ -1,0 +1,11 @@
+{
+  "github-preview.png": {
+    "origin": "Same clean portrait-and-name artwork as linkedin-featured.png; exported from linkedin-featured.svg. No homepage UI captions."
+  },
+  "linkedin-featured.png": {
+    "origin": "Rendered from linkedin-featured.svg, composed from the existing Paper Trails palette, local Archivo and Special Elite font outlines, public/subject.webp, and src/data/signature.ts."
+  },
+  "readme-banner.png": {
+    "origin": "Rendered from readme-banner.svg, original vector composition using local Archivo and Special Elite font outlines and the existing site star path."
+  }
+}
