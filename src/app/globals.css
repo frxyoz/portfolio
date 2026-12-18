@@ -613,14 +613,22 @@ html {
   font-size: 12px;
 }
 
-.sheet-controls button {
+.email-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 4px;
+}
+.email-row button, .sheet-controls button {
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   cursor: pointer;
 }
-.sheet-controls button:hover { color: var(--rose-ink); }
+.email-row button svg { width: 19px; }
+.email-row [role="status"] { font-size: 14px; }
+.email-row button:hover, .sheet-controls button:hover { color: var(--rose-ink); }
 html:has(.project-dialog[open]) { overflow: hidden; }
 .project-dialog {
   margin: auto;

@@ -79,6 +79,43 @@ const discoveries = [
 
 ];
 
+function EmailLink() {
+  const [feedback, setFeedback] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const href = profile.socialLinks.find(link => link.href.startsWith("mailto:"))?.href;
+  if (!href) return null;
+  const email = href.slice("mailto:".length);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setFeedback("Copied");
+    } catch {
+      setFeedback("Copy failed. Select the address to copy it.");
+    }
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setFeedback(""), 3500);
+  }
+
+  return (
+    <div className="email-row">
+      <a className="email-link" href={href}>{email} ↗</a>
+      <button type="button" aria-label="Copy email address" title="Copy email address" onClick={copy}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+          {feedback === "Copied" ? <path d="m4 12 5 5L20 6" /> : (
+            <>
+              <rect x="8" y="8" width="12" height="13" rx="2" />
+              <path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </>
+          )}
+        </svg>
+      </button>
+      <span role="status">{feedback}</span>
+    </div>
+  );
+}
+
 function ContactPostcard() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
@@ -87,7 +124,7 @@ function ContactPostcard() {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    if (!endpoint) return;
+    if (!endpoint || status === "sending") return;
     setStatus("sending");
     try {
       const response = await fetch(endpoint, {
@@ -110,9 +147,7 @@ function ContactPostcard() {
       <div className="postcard-message">
         <h3>Olric Zeng</h3>
         <p>For projects and opportunities.</p>
-        <a className="email-link" href="mailto:olriczeng@gmail.com">
-          olriczeng@gmail.com ↗
-        </a>
+        <EmailLink />
         <div className="contact-socials">
           {profile.socialLinks
             .filter((l) => l.label !== "Email")
@@ -140,15 +175,16 @@ function ContactPostcard() {
           ))}
         </svg>
         {endpoint ? (
-          <form onSubmit={submit}>
+          <form onSubmit={submit} onChange={() => { if (status === "sent" || status === "error") setStatus("idle"); }}>
             <label>
               Your name
-              <input name="name" autoComplete="name" required maxLength={120} />
+              <input name="name" readOnly={status === "sending"} autoComplete="name" required maxLength={120} />
             </label>
             <label>
               Your email
               <input
                 name="email"
+                readOnly={status === "sending"}
                 type="email"
                 autoComplete="email"
                 required
@@ -157,7 +193,7 @@ function ContactPostcard() {
             </label>
             <label>
               Your note
-              <textarea name="message" required rows={3} maxLength={5000} />
+              <textarea name="message" readOnly={status === "sending"} required rows={3} maxLength={5000} />
             </label>
             <button
               className="post-button"
