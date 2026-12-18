@@ -90,5 +90,4 @@ Map: src/app/layout.tsx
 Map: src/components/ExperienceSection.tsx
 Map: src/components/
 Map: src/data/profile.ts
-Map: public/interests/
 Full: .impeccable/design-full.md (read a section when you need its detail)

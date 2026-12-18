@@ -60,7 +60,7 @@ Postgres) and frontend (React, Flutter) in the same person, evidenced on both si
 **Routes**
 
 - `/` — travel ID, clickable star stories, project collection, experience receipt,
-  expandable personal interests, contact postcard, and scroll-traced signature outro. MindDo links to its standalone
+  contact postcard, and scroll-traced signature outro. MindDo links to its standalone
   case study; the other four projects use a native dialog with Escape, arrow-key
   navigation, focus trapping, and focus restoration. The homepage is implemented in
   `TravelPortfolio.tsx`.

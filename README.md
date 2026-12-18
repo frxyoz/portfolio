@@ -14,11 +14,8 @@ A personal portfolio for Olric Zeng, a Computer Science student at Cornell Unive
 | Route | Content | Entry point |
 | :--- | :--- | :--- |
 | `/` | Travel ID, interactive stars, projects, experience photos, education, skills, contact, signature outro | [`TravelPortfolio.tsx`](src/components/TravelPortfolio.tsx) |
-| `/interests` | Temporarily unavailable; direct requests return 404 | [`page.tsx`](src/app/interests/page.tsx) |
 | `/projects/minddo` | Engineering case study with architecture, request lifecycle, autoscaling, security, reliability, performance, and cost | [`MinddoShowcase.tsx`](src/components/MinddoShowcase.tsx) |
 | `/resume.pdf` | Downloadable résumé | [`public/resume.pdf`](public/resume.pdf) |
-
-The interests route is temporarily disabled and excluded from the sitemap. Its sticker artwork and layout are retained, but hobby descriptions have been removed.
 
 MindDo has a dedicated case study. The other homepage project cards currently open their GitHub repositories. The hero stars retain playful interactions; their personal story notes are currently disabled by `HERO_STAR_STORIES_ENABLED` in `TravelPortfolio.tsx`.
 
@@ -195,7 +192,6 @@ These describe implemented behavior, not an accessibility audit. Keyboard order,
 ```text
 src/
 ├── app/                       App Router routes, metadata, fonts, global CSS
-│   ├── interests/             Temporarily disabled route (404)
 │   └── projects/minddo/       Case study and route-specific social images
 ├── components/
 │   ├── TravelPortfolio.tsx    Homepage composition, ID, stars, contact
@@ -203,7 +199,6 @@ src/
 │   ├── ExperienceReceipt.tsx  Data-driven role receipt
 │   ├── EducationSkills.tsx    Education, coursework, and skills
 │   ├── SignatureOutro.tsx     Scroll-traced signature and closing links
-│   ├── InterestsPage.tsx      Retained sticker layout; not mounted
 │   ├── MinddoShowcase.tsx     Case-study narrative and composition
 │   └── minddo/               Interactive diagrams and case-study styles
 ├── data/                      Profile, projects, case study, signature
@@ -213,7 +208,6 @@ src/
 └── types/                     Content interfaces
 public/
 ├── experience/               Role images and provenance
-├── interests/                Sticker atlas and provenance
 ├── projects/                 Project thumbnails
 ├── skills/                   Skill icons, sources, and license notices
 └── resume.pdf                Public résumé
@@ -275,7 +269,7 @@ git status --short
 
 ### Manual preview
 
-- [ ] Open `/` and `/projects/minddo` directly and refresh each route; confirm `/interests` returns 404 and is absent from the sitemap.
+- [ ] Open `/` and `/projects/minddo` directly and refresh each route.
 - [ ] Check a narrow phone viewport, tablet, and desktop for overflow, clipping, readable text, and image crops.
 - [ ] Navigate with Tab, Shift+Tab, Enter, and Escape. Check visible focus and the skip link.
 - [ ] Check experience previews with mouse, touch, and keyboard; verify the project collection returns when previews close.
@@ -301,7 +295,6 @@ The previous README recorded these local before/after payload samples:
 | Route | Before | After | Reduction |
 | :--- | ---: | ---: | ---: |
 | Home | 559.4 KiB | 488.8 KiB | 12.6% |
-| Interests | 886.2 KiB | 788.9 KiB | 11.0% |
 | MindDo | 509.9 KiB | 419.7 KiB | 17.7% |
 
 Those historical samples used a cold cache, a local production build at 1440 × 1000, reduced motion, and a three-second sampling window. They measured encoded same-origin resource bodies, excluding the HTML document and third-party content. Font transfers were recorded as falling from 220.9 KiB per route to 158.5 KiB on home and 142.3 KiB elsewhere.
