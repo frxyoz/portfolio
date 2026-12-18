@@ -1,3 +1,4 @@
+import type { TimelineEntry } from "@/types";
 import { profile } from "@/data/profile";
 import { Star } from "./Star";
 
@@ -26,7 +27,8 @@ function ReceiptBarcode() {
   );
 }
 
-export default function ExperienceReceipt({ active, onPreview }: {
+export default function ExperienceReceipt({ active, onPreview, onOpen }: {
+  onOpen: (entry: TimelineEntry) => void;
   active: number | null;
   onPreview: (index: number | null) => void;
 }) {
@@ -46,35 +48,51 @@ export default function ExperienceReceipt({ active, onPreview }: {
           </header>
           <div className="receipt-divider" aria-hidden="true" />
           <ol className="receipt-items">
-            {profile.timeline.map((entry, index) => (
-              <li
-                key={entry.org}
-                className={active === index ? "receipt-item is-previewing" : "receipt-item"}
-                onPointerEnter={(event) => {
-                  if (event.pointerType === "mouse") onPreview(index);
-                }}
-                onPointerLeave={(event) => {
-                  if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) onPreview(null);
-                }}
-                onFocus={() => onPreview(index)}
-              >
-                <button
-                  className="receipt-preview-button"
-                  data-sound="paper"
-                  aria-label={`Preview photos from ${entry.org}`}
-                  aria-controls="experience-preview"
-                  aria-pressed={active === index}
-                  onClick={() => onPreview(index)}
-                >
+            {profile.timeline.map((entry, index) => {
+              const details = (
+                <>
                   <span className="receipt-item-line">
-                    <span className="receipt-organization">{entry.org}</span>
+                    <span className="receipt-organization">
+                      {entry.org}
+                      {entry.photos?.length ? (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                          <path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" />
+                          <circle cx="12" cy="13" r="4" />
+                        </svg>
+                      ) : null}
+                    </span>
                     <span className="receipt-period">{entry.period}</span>
                   </span>
                   <span className="receipt-role">{entry.title}</span>
-                </button>
-                <a className="receipt-org-link" href={entry.orgUrl} target="_blank" rel="noreferrer" aria-label={`Visit ${entry.org}`}>↗</a>
-              </li>
-            ))}
+                </>
+              );
+              return (
+                <li
+                  key={entry.org}
+                  className={active === index ? "receipt-item is-previewing" : "receipt-item"}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === "mouse") onPreview(entry.photos?.length ? index : null);
+                  }}
+                  onPointerLeave={(event) => {
+                    if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) onPreview(null);
+                  }}
+                  onFocus={() => onPreview(entry.photos?.length ? index : null)}
+                >
+                  {entry.photos?.length ? (
+                    <button
+                      className="receipt-preview-button"
+                      data-sound="paper"
+                      aria-haspopup="dialog"
+                      onClick={() => onOpen(entry)}
+                    >
+                      {details}
+                      <span className="sr-only">View photos</span>
+                    </button>
+                  ) : <div className="receipt-static">{details}</div>}
+                  <a className="receipt-org-link" href={entry.orgUrl} target="_blank" rel="noreferrer" aria-label={`Visit ${entry.org}`}>↗</a>
+                </li>
+              );
+            })}
           </ol>
           <div className="receipt-total">
             <span>ENTRIES</span>

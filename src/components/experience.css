@@ -132,6 +132,8 @@
 .receipt-item { position: relative; padding-right: 21px; }
 .receipt-item + .receipt-item { margin-top: 4px; }
 .receipt-preview-button { display: block; width: 100%; padding: 12px 0; background: transparent; border: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.receipt-static { padding-block: 12px; }
+.receipt-organization svg { display: inline-block; width: .8em; vertical-align: baseline; margin-left: .4em; }
 .receipt-item-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 10px; }
 .receipt-organization { font-size: 23px; line-height: 1.15; text-transform: uppercase; }
 .receipt-period { font-size: 15px; text-align: right; line-height: 1.3; }

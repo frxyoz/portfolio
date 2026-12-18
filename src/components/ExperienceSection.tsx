@@ -8,6 +8,7 @@ import localFont from "next/font/local";
 import { AnimatePresence, m, useDragControls, useMotionValue, useSpring, useTransform, useVelocity } from "framer-motion";
 import { profile } from "@/data/profile";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
+import CollectionViewer, { type Collection } from "./CollectionViewer";
 import ExperienceReceipt from "./ExperienceReceipt";
 import { CollectionTicket } from "./ScrapbookDetails";
 import { projects } from "@/data/projects";
@@ -62,6 +63,7 @@ function LoosePhoto({ children, reduced }: { children: React.ReactNode; reduced:
 }
 
 export default function ExperienceSection() {
+  const [collection, setCollection] = useState<Collection | null>(null);
   const [active, setActive] = useState<number | null>(null);
   const reduced = useReducedMotionSafe();
   const previewHovered = useRef(false);
@@ -93,6 +95,7 @@ export default function ExperienceSection() {
   const entry = selectedEntry?.photos?.length === 0 ? null : selectedEntry;
 
   return (
+    <>
     <section
       id="about"
       className={`about-section content-section ${receiptFont.variable}`}
@@ -142,7 +145,14 @@ export default function ExperienceSection() {
                 );
                 return (
                   <li className={`experience-project-card experience-project-card-${project.id}`} key={project.id} onPointerMove={followPaper} onPointerLeave={releasePaper}>
-                    {project.href ? <Link href={project.href} data-sound="paper"><span className="experience-project-surface">{label}</span></Link> : <a href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`${project.name} on GitHub`} data-sound="paper"><span className="experience-project-surface">{label}</span></a>}
+                    {project.href ? (
+                      <Link href={project.href} data-sound="paper"><span className="experience-project-surface">{label}</span></Link>
+                    ) : (
+                      <button type="button" aria-haspopup="dialog" data-sound="paper"
+                        onClick={() => setCollection({ kind: "projects", project })}>
+                        <span className="experience-project-surface">{label}</span>
+                      </button>
+                    )}
                   </li>
                 );
               })}
@@ -196,7 +206,13 @@ export default function ExperienceSection() {
           </AnimatePresence>
         </div>
       </div>
-      <ExperienceReceipt active={active} onPreview={preview} />
+      <ExperienceReceipt active={active} onPreview={preview}
+        onOpen={entry => setCollection({ kind: "photos", entry })} />
     </section>
+    {collection && <CollectionViewer collection={collection} dismiss={() => {
+      setCollection(null);
+      setActive(null);
+    }} />}
+    </>
   );
 }

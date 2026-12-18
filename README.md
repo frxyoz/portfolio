@@ -17,7 +17,7 @@ A personal portfolio for Olric Zeng, a Computer Science student at Cornell Unive
 | `/projects/minddo` | Engineering case study with architecture, request lifecycle, autoscaling, security, reliability, performance, and cost | [`MinddoShowcase.tsx`](src/components/MinddoShowcase.tsx) |
 | `/resume.pdf` | Downloadable résumé | [`public/resume.pdf`](public/resume.pdf) |
 
-MindDo has a dedicated case study. The other homepage project cards currently open their GitHub repositories. The hero stars retain playful interactions; their personal story notes are currently disabled by `HERO_STAR_STORIES_ENABLED` in `TravelPortfolio.tsx`.
+MindDo has a dedicated case study. The other cards open a project viewer with stack roles, awards, repository links and available demos. Receipt entries with photos open an album. Both viewers support swiping and arrow keys. The hero stars retain playful interactions; their personal story notes are currently disabled by `HERO_STAR_STORIES_ENABLED` in `TravelPortfolio.tsx`.
 
 ## Local development
 
@@ -90,7 +90,7 @@ Most structured content lives in [`src/data/`](src/data), with shared shapes in 
 1. Add an entry to `projects` in `src/data/projects.ts` using the `Project` type.
 2. Give it a stable `id`, name, year, specific description, accurate stack roles, and a real destination.
 3. Add a thumbnail under `public/projects/` and set `mockImage` to its public URL, for example `/projects/example.webp`.
-4. Use `href` for a dedicated page; otherwise the current homepage card uses `githubUrl`.
+4. Use `href` for a dedicated page; otherwise the viewer shows `githubUrl`, `liveUrl` and `demoVideo` links when available.
 5. Add or update image provenance in [`docs/project-images.json`](docs/project-images.json).
 6. Check the card at mobile and desktop sizes, then open its destination.
 
@@ -119,7 +119,7 @@ These are review items, not claims that the current information is wrong. Verify
 - [ ] **Coursework:** the five entries marked “Taking now” still belong to your current term. Remove `current: true` when a course is completed.
 - [ ] **Contact identity:** the Gmail address, GitHub account, LinkedIn profile, are correct and public as intended.
 - [ ] **SiteFit destination:** the current organization link goes to a LinkedIn profile. Confirm that is the intended public destination.
-- [ ] **Project destinations:** all four non-MindDo cards open the intended public repositories; capitalization and repository visibility are correct.
+- [ ] **Project destinations:** all four non-MindDo project sheets link to the intended public repositories; capitalization and repository visibility are correct.
 - [ ] **MindDo evidence:** demo and scaling videos are playable; benchmark conditions and limitations remain attached to the reported numbers.
 - [ ] **Image accuracy:** experience images are approved for public display, and generated UI concepts remain distinguishable from product screenshots.
 - [ ] **Contact delivery:** either the email-only postcard is intentional, or the configured Formspree endpoint delivers a test message to the right inbox.
@@ -135,7 +135,7 @@ None of these is required to build or merge the site. Add them only when useful 
 | Month-level experience dates | Clarifies internship duration and overlapping roles | Timeline uses year-level strings |
 | Your contribution to each team project | Distinguishes your work from the team's overall result | Project data has no dedicated ownership field; MindDo states its role separately |
 | Concrete responsibilities or outcomes for roles | Adds evidence beyond titles and organization names | Receipt currently presents titles and dates |
-| Public demos for other projects | Lets visitors try work where a deployment exists | `liveUrl` exists in the model; cards currently link to GitHub or `href` |
+| Public demos for other projects | Lets visitors try work where a deployment exists | The viewer links to the gz-metro site and Luminary demo |
 | Additional real screenshots | Adds evidence where you have approved source material | Some entries intentionally have no photo preview |
 | Reuse/license decision for this repository | Makes permissions clear to readers of the code | No root project license is currently included |
 

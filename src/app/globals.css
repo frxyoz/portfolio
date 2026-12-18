@@ -613,127 +613,95 @@ html {
   font-size: 12px;
 }
 
+.sheet-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.sheet-controls button:hover { color: var(--rose-ink); }
+html:has(.project-dialog[open]) { overflow: hidden; }
 .project-dialog {
   margin: auto;
   border: 0;
-  background: transparent;
+  background: var(--paper);
   color: var(--ink);
-  max-width: 870px;
-  width: calc(100% - 32px);
+  width: min(900px, 100% - 28px);
   padding: 0;
-  max-height: 90dvh;
+  max-height: 92dvh;
+  overflow-x: hidden;
   overscroll-behavior: contain;
+  box-shadow: 4px 22px 68px #352c2359;
 }
 .project-dialog::backdrop {
-  background: #352c2377;
+  background: #352c238c;
   backdrop-filter: blur(3px);
-}
-.project-sheet {
-  padding: clamp(22px, 5vw, 55px);
 }
 .sheet-controls {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: #f1e7ca;
-  border-bottom: 1px solid #bbad8b;
-  padding-block: 8px;
+  background: var(--card-stock);
+  border-bottom: 1px dashed var(--rule);
+  padding: 4px 10px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font:
-    11px var(--font-typewriter),
-    serif;
-  margin-bottom: 35px;
+  font: 16px var(--font-typewriter), serif;
 }
-.text-button {
-  border: 0;
-  padding: 8px 0;
-}
-.sheet-controls button {
-  min-width: 70px;
-  min-height: 44px;
-}
-.sheet-controls button span {
-  font-size: 20px;
-  margin-left: 8px;
+.sheet-controls button:focus-visible { outline-offset: -2px; }
+.sheet-controls span { margin: 5px auto 0 12px; }
+.sheet-controls svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.text-button { border: 0; padding: 8px 0; }
+.project-sheet {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 24px 36px;
+  padding: clamp(22px, 4vw, 44px);
 }
 .project-sheet h2 {
-  font-size: clamp(30px, 5vw, 48px);
+  font-size: clamp(32px, 4vw, 46px);
   font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.035em;
 }
-.project-subtitle {
-  font: 700 14px/1.4 var(--font-sign), sans-serif;
-  margin: 12px 0 25px;
-  color: var(--muted);
-}
-.project-overview {
-  margin-top: 22px;
-  font-size: 16px;
-}
+.project-overview { margin-top: 16px; line-height: 1.55; }
+.project-award { margin-top: 16px; color: var(--rose-ink); font-weight: 700; text-wrap: balance; }
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 25px;
-  margin: 22px 0 28px;
-  font:
-    13px var(--font-typewriter),
-    serif;
-  text-decoration: underline;
-}
-.project-preview {
-  width: 100%;
-  height: auto;
-  margin: 10px 0 30px;
-}
-.project-video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: 0;
-  margin-bottom: 30px;
-}
-.project-detail {
-  margin: 26px 0;
-}
-.project-detail h3,
-.stack-heading {
-  font:
-    20px var(--font-typewriter),
-    serif;
-  margin-bottom: 12px;
-}
-.project-detail p {
-  font-size: 15px;
-}
-.project-stack {
-  margin: 20px 0;
-}
-.project-stack > div {
-  display: grid;
-  grid-template-columns: 130px 1fr;
-  gap: 12px;
-  border-bottom: 1px solid #bbad8b;
-  padding: 12px 0;
-  font-size: 13px;
-}
-.project-stack dt {
+  gap: 0 24px;
+  margin-top: 14px;
   font-weight: 700;
 }
-.sheet-pagination {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  border-top: 1px solid #a59572;
-  margin-top: 35px;
-  padding-top: 18px;
+.project-links a { padding-block: 11px; text-decoration: underline; }
+.snapshot-print {
+  background: var(--receipt-paper);
+  padding: 12px;
+  rotate: 2deg;
+  box-shadow: var(--note-shadow);
 }
-.sheet-pagination button {
-  min-height: 44px;
-  border: 0;
-  font: 700 13px/1.5 var(--font-sign), sans-serif;
-  padding: 12px 0;
+.snapshot-print img { width: 100%; height: auto; }
+.snapshot-print figcaption { text-align: right; margin-top: 12px; font: 15px var(--font-typewriter), serif; }
+.project-stack { grid-column: 1 / -1; }
+.project-stack > div {
+  display: grid;
+  grid-template-columns: minmax(130px, 26%) 1fr;
+  gap: 12px;
+  border-top: 1px dashed var(--rule);
+  padding: 11px 0;
+  font-size: 15px;
+}
+.project-stack dt { font-weight: 700; }
+.photo-print { padding: 14px; background: var(--receipt-paper); }
+.photo-print > div { position: relative; height: min(68dvh, 660px); }
+.photo-print img { object-fit: contain; }
+.photo-print figcaption { margin-top: 16px; text-align: center; font: 16px/1.5 var(--font-typewriter), serif; }
+@media (max-width: 720px) {
+  .project-sheet { grid-template-columns: 1fr; gap: 18px; }
+  .snapshot-print { padding: 8px; }
+  .photo-print > div { height: min(64dvh, 125vw); }
 }
 /* Engineering field notes share the paper palette and retain their interactive diagrams. */
 .scroll-region {
@@ -848,21 +816,10 @@ html {
     font-size: 7px;
   }
 
-  .sheet-controls {
-    align-items: start;
-    font-size: 10px;
-  }
-  .sheet-controls > span {
-    max-width: 150px;
-  }
-  .project-sheet h2 {
-    font-size: 32px;
-  }
-  .project-stack > div {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
-  }
-  .sheet-pagination button { font-size: 12px; }
-  .project-stack dd { overflow-wrap: anywhere; }
+  .project-stack { overflow-wrap: anywhere; }
+}
+@media (max-width: 440px) {
+  .project-stack > div { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (max-width: 360px) {
   .section-heading h2 {

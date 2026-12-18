@@ -68,7 +68,7 @@ export const projects: Project[] = [
             { name: 'GCP', role: 'Cloud deployment' },
         ],
         mockImage: '/projects/luminary.webp',
-        demoVideo: 'https://www.youtube-nocookie.com/embed/ZEVsYJFX-Fc',
+        demoVideo: 'https://www.youtube.com/watch?v=ZEVsYJFX-Fc',
     },
     {
         id: 'noteform',
