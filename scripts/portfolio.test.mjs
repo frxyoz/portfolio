@@ -49,3 +49,9 @@ test("the intro releases the page if hydration stalls", () => {
   intro.timeout();
   assert.equal(intro.pending(), false);
 });
+
+test("the MindDo return link reaches projects without a curtain", () => {
+  assert.ok(minddo.includes('href="/#projects"'));
+  assert.ok(home.includes('id="projects"'));
+  assert.equal(bootstrap({ hash: "#projects" }).pending(), false);
+});
