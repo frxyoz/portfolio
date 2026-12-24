@@ -31,3 +31,7 @@ test("returning from interests skips the intro", () => {
   assert.ok(home.includes('id="home"'));
   assert.equal(bootstrap({ hash: "#home" }).pending(), false);
 });
+
+test("fresh visits start the intro", () => {
+  assert.equal(bootstrap().pending(), true);
+});
