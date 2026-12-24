@@ -15,6 +15,7 @@ A personal portfolio for Olric Zeng, a Computer Science student at Cornell Unive
 | :--- | :--- | :--- |
 | `/` | Travel ID, interactive stars, projects, experience photos, education, skills, contact, signature outro | [`TravelPortfolio.tsx`](src/components/TravelPortfolio.tsx) |
 | `/projects/minddo` | Engineering case study with architecture, request lifecycle, autoscaling, security, reliability, performance, and cost | [`MinddoShowcase.tsx`](src/components/MinddoShowcase.tsx) |
+| `/interests` | Soccer, games, music, and food | [`InterestsPage.tsx`](src/components/InterestsPage.tsx) |
 | `/resume.pdf` | Downloadable résumé | [`public/resume.pdf`](public/resume.pdf) |
 
 MindDo has a dedicated case study. The other cards open a project viewer with stack roles, awards, repository links and available demos. Receipt entries with photos open an album. Both viewers support swiping and arrow keys. The hero stars retain playful interactions; their personal story notes are currently disabled by `HERO_STAR_STORIES_ENABLED` in `TravelPortfolio.tsx`.
