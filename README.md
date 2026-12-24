@@ -24,6 +24,15 @@ MindDo has a dedicated case study. The other cards open a project viewer with st
 
 Run `npm run build && npm run test:portfolio` after installing dependencies. The tests read the generated HTML, sitemap, and robots file from `.next/server/app` and exercise the intro bootstrap without a browser. Rebuild after source changes to avoid testing stale output.
 
+For browser checks against the production server, install Playwright's browsers once and run the end-to-end suite:
+
+```sh
+npx playwright install chromium webkit
+npm run test:e2e
+```
+
+`npm run test:e2e` runs [`e2e/portfolio.spec.ts`](e2e/portfolio.spec.ts) in Chromium and WebKit against `npm run start -- -H 127.0.0.1 -p 3100` (single worker, no stale server reuse). Screenshots and test reports are written under ignored `coverage/`.
+
 ## Local development
 
 **Requirements:** Node.js **20.9.0 or newer**, as required by the installed Next.js version, and npm. The repository includes `package-lock.json`; use `npm ci` for a reproducible install.
