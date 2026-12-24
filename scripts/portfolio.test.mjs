@@ -55,3 +55,10 @@ test("the MindDo return link reaches projects without a curtain", () => {
   assert.ok(home.includes('id="projects"'));
   assert.equal(bootstrap({ hash: "#projects" }).pending(), false);
 });
+
+test("every skip link has a unique main target", () => {
+  for (const [route, html] of pages) {
+    assert.ok(html.includes('href="#main"'), route);
+    assert.equal(html.match(/<main [^>]*id="main"/g)?.length, 1, route);
+  }
+});
