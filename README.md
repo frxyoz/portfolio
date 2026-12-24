@@ -31,7 +31,16 @@ npx playwright install chromium webkit
 npm run test:e2e
 ```
 
-`npm run test:e2e` runs [`e2e/portfolio.spec.ts`](e2e/portfolio.spec.ts) in Chromium and WebKit against `npm run start -- -H 127.0.0.1 -p 3100` (single worker, no stale server reuse). Screenshots and test reports are written under ignored `coverage/`.
+`npm run test:e2e` runs the Playwright suite in `e2e/` in Chromium and WebKit against `npm run start -- -H 127.0.0.1 -p 3100` (single worker, no stale server reuse). Screenshots and test reports are written under ignored `coverage/`.
+
+### CI workflow
+
+[`.github/workflows/portfolio.yml`](.github/workflows/portfolio.yml) runs on `push` and `pull_request` on `ubuntu-latest` with `contents: read`, `persist-credentials: false`, no secrets, and a 25-minute timeout (Node.js 22 with npm cache, Python 3.12).
+
+- **Blocking checks:** `npm ci`, `npm run lint`, `npm run build`, `npm run test:portfolio`, `python3 -B -m unittest discover -s scripts`, `npx playwright install --with-deps chromium webkit`, and `npm run test:e2e` (`playwright.config.ts` manages the server on port 3100). Any failure in these steps fails the job.
+- **Non-blocking audits:** `npm audit` and `npm audit --omit=dev` run with `continue-on-error: true` to report advisories without failing the workflow.
+- **Failure artifacts:** On job failure, `coverage/playwright`, `coverage/playwright-report`, and `coverage/screenshots` are uploaded as `playwright-failure-artifacts` with a 7-day retention (`if-no-files-found: ignore`).
+- **Scope:** The workflow does not probe external project links or deploy.
 
 ## Local development
 

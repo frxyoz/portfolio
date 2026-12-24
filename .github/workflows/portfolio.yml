@@ -1,0 +1,74 @@
+name: Portfolio
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify portfolio
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Portfolio tests
+        run: npm run test:portfolio
+
+      - name: Python script tests
+        run: python3 -B -m unittest discover -s scripts
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: End-to-end tests
+        run: npm run test:e2e
+
+      # Non-blocking policy: report dependency advisories without failing the workflow.
+      - name: Dependency audit (non-blocking)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: npm audit
+
+      - name: Production dependency audit (non-blocking)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: npm audit --omit=dev
+
+      - name: Upload Playwright failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-artifacts
+          path: |
+            coverage/playwright
+            coverage/playwright-report
+            coverage/screenshots
+          if-no-files-found: ignore
+          retention-days: 7
