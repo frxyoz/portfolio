@@ -69,3 +69,10 @@ test("each route declares its own canonical URL", () => {
     assert.equal(href && new URL(href).href, new URL(route, "https://olriczeng.com").href);
   }
 });
+
+test("Open Graph links point to the shared route", () => {
+  for (const [route, html] of pages) {
+    const url = html.match(/<meta property="og:url" content="([^"]+)"/)?.[1];
+    assert.equal(url && new URL(url).href, new URL(route, "https://olriczeng.com").href);
+  }
+});
