@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { runInNewContext } from "node:vm";
+
+const read = file => readFileSync(`.next/server/app/${file}`, "utf8");
+const home = read("index.html");
+const interests = read("interests.html");
+const minddo = read("projects/minddo.html");
+const pages = new Map([["/", home], ["/interests", interests], ["/projects/minddo", minddo]]);
+
+function bootstrap({ hash = "", scrollY = 0, motion = true } = {}) {
+  const script = [...home.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .find(([, code]) => code.includes("window.scrollY"));
+  assert.ok(script, "Missing intro bootstrap");
+  const classes = new Set();
+  let timeout;
+  runInNewContext(script[1], {
+    window: { location: { hash }, scrollY, matchMedia: () => ({ matches: motion }) },
+    document: {
+      documentElement: { classList: { add: name => classes.add(name), remove: name => classes.delete(name) } },
+      querySelector: () => null,
+    },
+    setTimeout: callback => { timeout = callback; },
+  });
+  return { pending: () => classes.has("intro-is-pending"), timeout };
+}
+
+test("returning from interests skips the intro", () => {
+  assert.match(interests, /<a [^>]*href="\/#home"[^>]*>[^<]*<span[^>]*>←<\/span> Back to portfolio/);
+  assert.ok(home.includes('id="home"'));
+  assert.equal(bootstrap({ hash: "#home" }).pending(), false);
+});
