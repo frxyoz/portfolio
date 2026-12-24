@@ -35,3 +35,7 @@ test("returning from interests skips the intro", () => {
 test("fresh visits start the intro", () => {
   assert.equal(bootstrap().pending(), true);
 });
+
+test("reduced motion leaves the portfolio visible", () => {
+  assert.equal(bootstrap({ motion: false }).pending(), false);
+});
