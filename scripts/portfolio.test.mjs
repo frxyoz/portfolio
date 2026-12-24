@@ -39,3 +39,7 @@ test("fresh visits start the intro", () => {
 test("reduced motion leaves the portfolio visible", () => {
   assert.equal(bootstrap({ motion: false }).pending(), false);
 });
+
+test("restored scroll positions bypass the curtain", () => {
+  assert.equal(bootstrap({ scrollY: 100 }).pending(), false);
+});
