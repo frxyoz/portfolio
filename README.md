@@ -20,6 +20,10 @@ A personal portfolio for Olric Zeng, a Computer Science student at Cornell Unive
 
 MindDo has a dedicated case study. The other cards open a project viewer with stack roles, awards, repository links and available demos. Receipt entries with photos open an album. Both viewers support swiping and arrow keys. The hero stars retain playful interactions; their personal story notes are currently disabled by `HERO_STAR_STORIES_ENABLED` in `TravelPortfolio.tsx`.
 
+## Portfolio checks
+
+Run `npm run build && npm run test:portfolio` after installing dependencies. The tests read the generated HTML, sitemap, and robots file from `.next/server/app` and exercise the intro bootstrap without a browser. Rebuild after source changes to avoid testing stale output.
+
 ## Local development
 
 **Requirements:** Node.js **20.9.0 or newer**, as required by the installed Next.js version, and npm. The repository includes `package-lock.json`; use `npm ci` for a reproducible install.
