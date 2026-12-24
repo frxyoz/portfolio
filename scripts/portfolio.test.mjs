@@ -62,3 +62,10 @@ test("every skip link has a unique main target", () => {
     assert.equal(html.match(/<main [^>]*id="main"/g)?.length, 1, route);
   }
 });
+
+test("each route declares its own canonical URL", () => {
+  for (const [route, html] of pages) {
+    const href = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    assert.equal(href && new URL(href).href, new URL(route, "https://olriczeng.com").href);
+  }
+});
