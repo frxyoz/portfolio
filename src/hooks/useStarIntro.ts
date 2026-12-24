@@ -3,6 +3,21 @@
 import { useLayoutEffect, type RefObject } from "react";
 import { gsap } from "gsap";
 
+// Keep the opening for fresh visits, not client-side returns from a detail page.
+let introPlayed = false;
+
+function isClientReturn(): boolean {
+  const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  if (!nav?.name) return false;
+  try {
+    const initialPath = new URL(nav.name).pathname.replace(/\/+$/, "") || "/";
+    const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+    return initialPath !== currentPath;
+  } catch {
+    return false;
+  }
+}
+
 export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
   useLayoutEffect(() => {
     const root = ref.current;
@@ -44,6 +59,7 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
       };
       const start = () => {
         if (cancelled) return;
+        introPlayed = true;
         timeline?.kill();
         // Measure only after the hero's fonts and portrait are ready.
         gsap.set(stars, { clearProps: "transform,opacity" });
@@ -117,7 +133,8 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
       window.addEventListener("keydown", key);
       window.addEventListener("scroll", scroll, { passive: true });
       window.addEventListener("resize", skip);
-      if (window.scrollY < 100 && !window.location.hash) {
+      const clientReturn = isClientReturn();
+      if (!introPlayed && !clientReturn && window.scrollY < 100 && !window.location.hash) {
         waiting = true;
         scrollAtStart = window.scrollY;
         root.classList.add("intro-is-loading");
@@ -154,6 +171,7 @@ export function useStarIntro(ref: RefObject<HTMLDivElement | null>) {
           });
         });
       } else {
+        if (clientReturn) introPlayed = true;
         document.documentElement.classList.remove("intro-is-pending");
       }
       return () => {

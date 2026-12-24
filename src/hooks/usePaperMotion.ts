@@ -122,6 +122,26 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
         }
       });
 
+      const pocket = select("[data-pocket]")[0];
+      if (pocket) {
+        // Reveal the stitches from the pocket out. Keep hover transforms on the stickers.
+        gsap.timeline({
+          scrollTrigger: { trigger: pocket, start: "top 89%", once: true },
+        })
+          .from(pocket.querySelector("svg"), {
+            clipPath: "inset(0 50% 0 50%)", duration: .85,
+            ease: "power2.inOut", clearProps: "clipPath",
+          }, .12)
+          .from(pocket.querySelector("a"), {
+            y: 24, rotation: -4, duration: .66, ease: "power3.out",
+            clearProps: "transform",
+          }, 0)
+          .from(pocket.querySelectorAll("[data-pocket-stickers] > span"), {
+            "--peek": "56px", duration: .55, ease: "back.out(1.6)",
+            stagger: { each: .075, from: "center" }, clearProps: "--peek",
+          }, .23);
+      }
+
       const postcard = select(".contact-postcard")[0];
       if (postcard) {
         gsap.timeline({
@@ -155,7 +175,7 @@ export function usePaperMotion(ref: RefObject<HTMLDivElement | null>) {
     // Keyboard users never wait for an entrance to finish before reaching its controls.
     const revealFocus = (event: FocusEvent) => {
       if (!(event.target instanceof Element)) return;
-      const section = event.target.closest(".about-section, .credentials-chapter, .contact-section");
+      const section = event.target.closest(".about-section, .credentials-chapter, [data-pocket], .contact-section");
       if (!section) return;
       ScrollTrigger.getAll().forEach((trigger) => {
         if (trigger.trigger && section.contains(trigger.trigger)) trigger.animation?.progress(1);

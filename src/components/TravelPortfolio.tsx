@@ -12,6 +12,7 @@ import { useStarPlay } from "@/hooks/useStarPlay";
 import { useStarIntro } from "@/hooks/useStarIntro";
 import StarIntro from "./StarIntro";
 import Image from "next/image";
+import Link from "next/link";
 import { LazyMotion, domMax } from "framer-motion";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
@@ -21,6 +22,7 @@ import SignatureOutro from "./SignatureOutro";
 import { Star } from "./Star";
 import ExperienceSection from "./ExperienceSection";
 import EducationSkills from "./EducationSkills";
+import pocketStyles from "./InterestPocket.module.css";
 import "./paper-motion.css";
 
 function StarBorder() {
@@ -444,6 +446,30 @@ export default function TravelPortfolio() {
         </section>
         <ExperienceSection />
         <EducationSkills />
+        <div className={pocketStyles.wrap} data-pocket>
+          <svg className={pocketStyles.thread} viewBox="0 0 960 140" fill="none" aria-hidden="true">
+            <path d="M18 82 C94 102 190 4 221 55 C244 96 179 103 193 60 C207 19 269 66 328 77 M631 77 C711 110 798 124 780 65 C764 16 723 77 777 80 C826 84 866 28 942 52"
+              stroke="currentColor" strokeWidth="2" strokeDasharray="5 8" strokeLinecap="round" />
+            <path fill="var(--pink)" d="m20 63 5 12 14 1-11 9 3 14-12-8-12 7 4-14L1 75l14 1z" />
+            <path fill="var(--blue)" d="m943 34 4 13 13 3-11 7 1 14-10-9-13 5 6-13-9-10 14 1z" />
+          </svg>
+          <Link href="/interests" className={pocketStyles.pocket}>
+            <span className={pocketStyles.pocketBack} aria-hidden="true" />
+            <span data-pocket-stickers className={pocketStyles.stickers} aria-hidden="true">
+              <span className={`${pocketStyles.sticker} ${pocketStyles.stickerSoccer}`} />
+              <span className={`${pocketStyles.sticker} ${pocketStyles.stickerMusic}`} />
+              <span className={`${pocketStyles.sticker} ${pocketStyles.stickerMatcha}`} />
+            </span>
+            <span className={pocketStyles.pocketFront} aria-hidden="true">
+              <span className={pocketStyles.seamLeft} />
+              <span className={pocketStyles.seamRight} />
+            </span>
+            <span className={pocketStyles.label}>
+              <span>Interests</span>
+              <span className={pocketStyles.arrow} aria-hidden="true">↗</span>
+            </span>
+          </Link>
+        </div>
         <section
           id="contact"
           className="contact-section content-section"
