@@ -94,3 +94,7 @@ test("the sitemap covers all public pages", () => {
 test("robots.txt advertises the sitemap", () => {
   assert.match(read("robots.txt.body"), /^Sitemap: https:\/\/olriczeng\.com\/sitemap\.xml$/m);
 });
+
+test("the published resume is a PDF", () => {
+  assert.equal(readFileSync("public/resume.pdf").subarray(0, 5).toString(), "%PDF-");
+});
