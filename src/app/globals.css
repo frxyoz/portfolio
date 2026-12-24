@@ -711,6 +711,11 @@ html:has(.project-dialog[open]) { overflow: hidden; }
   .snapshot-print { padding: 8px; }
   .photo-print > div { height: min(64dvh, 125vw); }
 }
+@media (max-height: 520px) {
+  .photo-print { padding: 10px 14px 12px; }
+  .photo-print > div { height: min(56dvh, calc(92dvh - 128px)); }
+  .photo-print figcaption { margin-top: 10px; }
+}
 /* Engineering field notes share the paper palette and retain their interactive diagrams. */
 .scroll-region {
   scrollbar-width: thin;
