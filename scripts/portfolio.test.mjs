@@ -90,3 +90,7 @@ test("the sitemap covers all public pages", () => {
     assert.ok(sitemap.includes(`<loc>https://olriczeng.com${route === "/" ? "" : route}</loc>`), route);
   }
 });
+
+test("robots.txt advertises the sitemap", () => {
+  assert.match(read("robots.txt.body"), /^Sitemap: https:\/\/olriczeng\.com\/sitemap\.xml$/m);
+});
