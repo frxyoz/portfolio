@@ -83,3 +83,10 @@ test("Twitter cards use the page title", () => {
     assert.ok(title && html.includes(`name="twitter:title" content="${title}"`), route);
   }
 });
+
+test("the sitemap covers all public pages", () => {
+  const sitemap = read("sitemap.xml.body");
+  for (const route of pages.keys()) {
+    assert.ok(sitemap.includes(`<loc>https://olriczeng.com${route === "/" ? "" : route}</loc>`), route);
+  }
+});
