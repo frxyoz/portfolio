@@ -43,3 +43,9 @@ test("reduced motion leaves the portfolio visible", () => {
 test("restored scroll positions bypass the curtain", () => {
   assert.equal(bootstrap({ scrollY: 100 }).pending(), false);
 });
+
+test("the intro releases the page if hydration stalls", () => {
+  const intro = bootstrap();
+  intro.timeout();
+  assert.equal(intro.pending(), false);
+});
