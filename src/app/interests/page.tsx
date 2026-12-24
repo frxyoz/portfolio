@@ -9,6 +9,7 @@ const summary = {
 export const metadata: Metadata = {
   alternates: { canonical: "/interests" },
   ...summary,
+  twitter: { ...summary, card: "summary_large_image" },
   openGraph: { ...summary, url: "/interests", siteName: "Olric Zeng", type: "website" },
 };
 
