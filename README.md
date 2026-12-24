@@ -87,18 +87,26 @@ Most structured content lives in [`src/data/`](src/data), with shared shapes in 
 
 ### Local résumé PDF sync
 
-An optional local hook copies the committed résumé PDF from a separate source Git repository into this checkout's existing `public/resume.pdf`. It is local-only and per-clone, stored in the source repository's Git metadata. Only the committed PDF at `HEAD` is used; source-only edits require a newly committed PDF. The portfolio working file is updated without staging, committing, pushing or deploying anything, so deploying the portfolio publishes the updated PDF.
+Requires Git and Python 3.9+. The optional local hook copies only the committed PDF at `HEAD` from a separate source Git repository into this checkout's existing tracked `public/resume.pdf`. It stores its hook and settings in the source repository's Git metadata and never compiles TeX, stages, commits, pushes or deploys. The portfolio PDF is updated without staging, so a later portfolio commit and deploy publishes the new public PDF. Commit the built PDF with its source to trigger an update.
+
+Setup:
 
 ```sh
 python3 scripts/resume_sync.py install "/path/to/resume-source" "resume.pdf" "/path/to/portfolio"
-python3 scripts/resume_sync.py sync "/path/to/resume-source"
-python3 scripts/resume_sync.py uninstall "/path/to/resume-source"
-python3 -B scripts/test_resume_sync.py -v
 ```
 
-`install` seeds `public/resume.pdf` from the source repository's `HEAD` PDF. The PDF argument must be a single root-level `.pdf` filename. Subsequent local commits in the source repository refresh the portfolio PDF when its bytes differ; identical bytes are skipped. Installation is refused if the source uses a custom `core.hooksPath` or an unrelated or modified `post-commit` hook.
+Manual sync and removal:
 
-Commit the built PDF alongside its LaTeX source so the hook has a committed PDF to copy. If `public/resume.pdf` has staged or unrelated manual edits, sync stops with a conflict and leaves the file unchanged; restore it to the clean committed or last synced version, then rerun `sync`. `uninstall` removes only the installed hook and its local metadata.
+```sh
+python3 scripts/resume_sync.py sync "/path/to/resume-source"
+python3 scripts/resume_sync.py uninstall "/path/to/resume-source"
+```
+
+`install` seeds the portfolio PDF immediately. The PDF argument must be one root-level `.pdf` filename. Custom `core.hooksPath` values, unrelated hooks and modified hooks are refused. If sync reports a conflict from staged or manual portfolio edits, restore `public/resume.pdf` to the committed portfolio version or the last synced bytes, then rerun `sync`. If the destination checkout is moved or replaced, run `install` again explicitly.
+
+```sh
+python3 -B scripts/test_resume_sync.py -v
+```
 
 ### Adding a project
 

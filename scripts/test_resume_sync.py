@@ -105,9 +105,11 @@ class ResumeSyncTest(unittest.TestCase):
         command = [sys.executable, "-B", str(script or SCRIPT), *[str(a) for a in args]]
         return subprocess.run(command, cwd=str(REPO_ROOT), env=self.env, capture_output=True, text=True)
 
-    def run_hook(self, source):
+    def run_hook(self, source, cwd=None):
         hook = source / ".git" / "hooks" / "post-commit"
-        return subprocess.run([str(hook)], cwd=str(source), env=self.env, capture_output=True, text=True)
+        return subprocess.run(
+            [str(hook)], cwd=str(cwd or source), env=self.env, capture_output=True, text=True
+        )
 
     def hook_path(self, source):
         return source / ".git" / "hooks" / "post-commit"
@@ -174,7 +176,7 @@ class ResumeSyncTests(ResumeSyncTest):
         st4 = os.stat(target)
         self.assertEqual(self.git(portfolio, "ls-files", "--stage").stdout, portfolio_index)
         self.assertEqual(self.git(portfolio, "diff", "--cached", "--name-only").stdout, "")
-        self.assertNotEqual(st4.st_ino, st1.st_ino)
+        self.assertNotEqual(st4.st_ino, st3.st_ino)
         self.assertGreater(st4.st_mtime_ns, st1.st_mtime_ns)
         self.assertEqual(sorted(p.name for p in (portfolio / "public").iterdir()), ["resume.pdf"])
         self.assert_no_temp_files(portfolio / "public")
@@ -628,6 +630,127 @@ class ResumeSyncTests(ResumeSyncTest):
         proc = self.run_cli("install", self.root / "missing-repo", "resume.pdf", self.make_portfolio("portfolio-cli"))
         self.assertNotEqual(proc.returncode, 0)
         self.assertFalse((self.root / "missing-repo").exists())
+
+    def test_moved_source_syncs_its_own_commit_and_rejects_unrelated_hook_call(self):
+        original = self.root / "source-original"
+        source = self.make_source(original, pdf_bytes=synthetic_pdf("a"))
+        moved = self.root / "source-moved"
+        portfolio = self.make_portfolio(pdf_bytes=synthetic_pdf("portfolio"))
+        target = portfolio / "public" / "resume.pdf"
+        self.assertEqual(self.run_cli("install", source, "resume.pdf", portfolio).returncode, 0)
+
+        source.rename(moved)
+        replacement = self.make_source(original, pdf_bytes=synthetic_pdf("replacement"))
+
+        (moved / "resume.pdf").write_bytes(synthetic_pdf("b"))
+        self.git(moved, "add", "resume.pdf")
+        self.assertEqual(self.commit(moved, "moved source commit").returncode, 0)
+        self.assert_pdf(target, synthetic_pdf("b"))
+        self.assertEqual((replacement / "resume.pdf").read_bytes(), synthetic_pdf("replacement"))
+
+        proc = self.run_cli("sync", moved)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assert_pdf(target, synthetic_pdf("b"))
+
+        unrelated = self.make_source("unrelated-source", pdf_bytes=synthetic_pdf("unrelated"))
+        proc = self.run_hook(moved, cwd=unrelated)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("resume-sync:", proc.stderr)
+        self.assert_pdf(target, synthetic_pdf("b"))
+
+    def test_replaced_portfolio_destination_requires_reinstall_for_hook_and_sync(self):
+        source = self.make_source(pdf_bytes=synthetic_pdf("a"))
+        portfolio = self.make_portfolio("portfolio-destination", pdf_bytes=synthetic_pdf("portfolio"))
+        target = portfolio / "public" / "resume.pdf"
+        self.assertEqual(self.run_cli("install", source, "resume.pdf", portfolio).returncode, 0)
+        self.assert_pdf(target, synthetic_pdf("a"))
+
+        portfolio.rename(self.root / "portfolio-destination-old")
+        replacement = self.make_portfolio("portfolio-destination", pdf_bytes=synthetic_pdf("replacement-clean"))
+        self.assert_pdf(target, synthetic_pdf("replacement-clean"))
+
+        head_before = self.git(source, "rev-parse", "HEAD").stdout.strip()
+        (source / "resume.pdf").write_bytes(synthetic_pdf("b"))
+        self.git(source, "add", "resume.pdf")
+        self.commit(source, "commit after destination replacement", check=False)
+        self.assertNotEqual(self.git(source, "rev-parse", "HEAD").stdout.strip(), head_before)
+        self.assert_pdf(target, synthetic_pdf("replacement-clean"))
+
+        proc = self.run_cli("sync", source)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("reinstall", proc.stderr.lower())
+        self.assert_pdf(target, synthetic_pdf("replacement-clean"))
+        proc = self.run_hook(source)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("reinstall", proc.stderr.lower())
+        self.assert_pdf(target, synthetic_pdf("replacement-clean"))
+
+        proc = self.run_cli("install", source, "resume.pdf", replacement)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assert_pdf(target, synthetic_pdf("b"))
+        (source / "resume.pdf").write_bytes(synthetic_pdf("c"))
+        self.git(source, "add", "resume.pdf")
+        self.assertEqual(self.commit(source, "commit after reinstall").returncode, 0)
+        self.assert_pdf(target, synthetic_pdf("c"))
+
+    def test_explicit_install_does_not_share_last_digest_with_another_portfolio(self):
+        source = self.make_source(pdf_bytes=synthetic_pdf("a"))
+        first = self.make_portfolio("portfolio-first", pdf_bytes=synthetic_pdf("portfolio"))
+        first_target = first / "public" / "resume.pdf"
+        self.assertEqual(self.run_cli("install", source, "resume.pdf", first).returncode, 0)
+        first_target.write_bytes(synthetic_pdf("manual-first"))
+
+        (source / "resume.pdf").write_bytes(synthetic_pdf("b"))
+        self.git(source, "add", "resume.pdf")
+        self.commit(source, "second source pdf while first conflicts", check=False)
+        self.assert_pdf(first_target, synthetic_pdf("manual-first"))
+
+        second = self.make_portfolio("portfolio-second", pdf_bytes=synthetic_pdf("portfolio"))
+        second_target = second / "public" / "resume.pdf"
+        second_target.write_bytes(synthetic_pdf("a"))
+        second_index = self.git(second, "ls-files", "--stage").stdout
+        proc = self.run_cli("install", source, "resume.pdf", second)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("manual", proc.stderr.lower())
+        self.assert_pdf(second_target, synthetic_pdf("a"))
+        self.assertEqual(self.git(second, "ls-files", "--stage").stdout, second_index)
+
+    def test_symlinked_hooks_directory_is_refused_for_uninstall_reinstall_and_hook(self):
+        source = self.make_source(pdf_bytes=synthetic_pdf("a"))
+        portfolio = self.make_portfolio(pdf_bytes=synthetic_pdf("portfolio"))
+        target = portfolio / "public" / "resume.pdf"
+        self.assertEqual(self.run_cli("install", source, "resume.pdf", portfolio).returncode, 0)
+        hooks = source / ".git" / "hooks"
+        meta = self.metadata_path(source)
+        hook_bytes = self.hook_path(source).read_bytes()
+        meta_bytes = meta.read_bytes()
+        backup = source / ".git" / "hooks-backup"
+        hooks.rename(backup)
+        os.symlink("hooks-backup", hooks)
+
+        proc = self.run_cli("uninstall", source)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("resume-sync:", proc.stderr)
+        self.assertEqual((backup / "post-commit").read_bytes(), hook_bytes)
+        self.assertEqual(meta.read_bytes(), meta_bytes)
+
+        proc = self.run_cli("install", source, "resume.pdf", portfolio)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("resume-sync:", proc.stderr)
+        self.assertEqual((backup / "post-commit").read_bytes(), hook_bytes)
+        self.assertEqual(meta.read_bytes(), meta_bytes)
+        self.assert_pdf(target, synthetic_pdf("a"))
+
+        (source / "resume.pdf").write_bytes(synthetic_pdf("b"))
+        self.git(source, "add", "resume.pdf")
+        self.commit(source, "commit with symlinked hooks directory", check=False)
+        self.assert_pdf(target, synthetic_pdf("a"))
+        proc = self.run_hook(source)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("resume-sync:", proc.stderr)
+        self.assert_pdf(target, synthetic_pdf("a"))
+        self.assertEqual((backup / "post-commit").read_bytes(), hook_bytes)
+        self.assertEqual(meta.read_bytes(), meta_bytes)
 
 
 if __name__ == "__main__":

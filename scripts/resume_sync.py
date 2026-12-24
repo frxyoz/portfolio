@@ -9,18 +9,14 @@ import stat
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
-METADATA_VERSION = 1
+METADATA_VERSION = 2
 METADATA_NAME = "resume-sync.json"
 HOOK_NAME = "post-commit"
 PDF_DIR = "public"
 PDF_PATH = "public/resume.pdf"
-_CONFIG_ENV = (
-    "GIT_CONFIG_GLOBAL",
-    "GIT_CONFIG_SYSTEM",
-    "GIT_CONFIG_NOSYSTEM",
-    "GIT_ATTR_NOSYSTEM",
-)
+_CONFIG_ENV = ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM", "GIT_CONFIG_NOSYSTEM", "GIT_ATTR_NOSYSTEM")
 USAGE = (
     "usage: resume_sync.py install <source-repo> <tracked-pdf-name> <portfolio-repo>"
     " | sync <source-repo> | uninstall <source-repo>"
@@ -31,56 +27,40 @@ class SyncError(Exception):
     pass
 
 
-def _git_env():
-    env = {}
-    for key, value in os.environ.items():
-        if key.startswith("GIT_"):
-            if key in _CONFIG_ENV:
-                env[key] = value
-            continue
-        env[key] = value
-    env["GIT_TERMINAL_PROMPT"] = "0"
-    env["GIT_OPTIONAL_LOCKS"] = "0"
-    env["GIT_NO_LAZY_FETCH"] = "1"
-    return env
-
-
-def _git(repo, *args, binary=False):
+def _git(repo, *args, binary=False, error=None):
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") or k in _CONFIG_ENV}
+    env.update({"GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0", "GIT_NO_LAZY_FETCH": "1"})
     try:
-        return subprocess.run(
-            ["git", "-C", repo, *args],
-            env=_git_env(),
-            capture_output=True,
-            text=not binary,
-        )
+        proc = subprocess.run(["git", "-C", str(repo), *args], env=env, capture_output=True, text=not binary)
     except OSError as exc:
         raise SyncError("could not run Git: %s" % (exc.strerror or "unavailable"))
+    if error is not None and proc.returncode != 0:
+        raise SyncError(error)
+    return proc.stdout if error is not None else proc
+
+
+def _entries(repo, args, error):
+    return [entry for entry in _git(repo, *args, binary=True, error=error).split(b"\0") if entry]
 
 
 def _resolve_repo(arg):
     if not arg:
         raise SyncError("repository path must not be empty")
-    path = os.path.abspath(arg)
+    path = os.path.abspath(str(arg))
     proc = _git(path, "rev-parse", "--is-inside-work-tree")
     if proc.returncode != 0 or proc.stdout.strip() != "true":
         raise SyncError("path is not a Git working tree")
-    proc = _git(path, "rev-parse", "--show-toplevel")
-    if proc.returncode != 0 or not proc.stdout.rstrip("\n"):
-        raise SyncError("could not determine the repository root")
-    top = proc.stdout.rstrip("\n")
-    if os.path.realpath(top) != os.path.realpath(path):
+    top = _git(path, "rev-parse", "--show-toplevel", error="could not determine the repository root").rstrip("\n")
+    if not top or os.path.realpath(top) != os.path.realpath(path):
         raise SyncError("path must be the Git repository root")
     return path
 
 
 def _common_git_dir(repo):
-    proc = _git(repo, "rev-parse", "--git-common-dir")
-    if proc.returncode != 0 or not proc.stdout.rstrip("\n"):
+    raw = _git(repo, "rev-parse", "--git-common-dir", error="could not locate Git metadata").rstrip("\n")
+    if not raw:
         raise SyncError("could not locate Git metadata")
-    raw = proc.stdout.rstrip("\n")
-    if not os.path.isabs(raw):
-        raw = os.path.join(repo, raw)
-    return os.path.normpath(raw)
+    return os.path.normpath(raw if os.path.isabs(raw) else os.path.join(str(repo), raw))
 
 
 def _require_default_hooks(repo):
@@ -91,19 +71,61 @@ def _require_default_hooks(repo):
         raise SyncError("could not read the hooks configuration")
 
 
+def _hook_paths(repo):
+    common = _common_git_dir(repo)
+    hooks_dir = os.path.join(common, "hooks")
+    return hooks_dir, os.path.join(hooks_dir, HOOK_NAME), os.path.join(common, METADATA_NAME)
+
+
+def _check_hooks_dir(hooks_dir, create=False):
+    try:
+        st = os.lstat(hooks_dir)
+    except FileNotFoundError:
+        if not create:
+            return False
+        try:
+            os.makedirs(hooks_dir, mode=0o755)
+        except OSError as exc:
+            raise SyncError("could not create the hooks directory: %s" % (exc.strerror or "error"))
+        return True
+    except OSError as exc:
+        raise SyncError("could not inspect the hooks directory: %s" % (exc.strerror or "error"))
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
+        raise SyncError("hooks directory must be a real directory")
+    return True
+
+
+def _read_bytes(path, label):
+    try:
+        return Path(path).read_bytes()
+    except OSError as exc:
+        raise SyncError("could not read %s: %s" % (label, exc.strerror or "error"))
+
+
+def _regular_bytes(path, what, missing=None):
+    try:
+        st = os.lstat(path)
+    except FileNotFoundError:
+        if missing is None:
+            return None, None
+        raise SyncError(missing)
+    except OSError as exc:
+        raise SyncError("could not inspect %s: %s" % (what, exc.strerror or "error"))
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISREG(st.st_mode):
+        raise SyncError("%s must be a regular file, not a symlink" % what)
+    return _read_bytes(path, what), st
+
+
+def _read_hook(hook_path):
+    data, st = _regular_bytes(hook_path, "the post-commit hook")
+    return None if data is None else (data, st)
+
+
 def _validate_pdf_name(name):
-    if (
-        not name
-        or name in (".", "..")
-        or len(name) <= 4
-        or not name.endswith(".pdf")
-        or "/" in name
-        or "\\" in name
-        or os.path.basename(name) != name
-        or name.startswith(":")
-        or any(ch in name for ch in "*?[")
-        or any(ord(ch) < 32 or ord(ch) == 127 for ch in name)
-    ):
+    if (not name or name in (".", "..") or len(name) <= 4 or not name.endswith(".pdf")
+            or "/" in name or "\\" in name or os.path.basename(name) != name or name.startswith(":")
+            or any(ch in name for ch in "*?[")
+            or any(ord(ch) < 32 or ord(ch) == 127 for ch in name)):
         raise SyncError("configured PDF name must be a single root-level .pdf filename")
 
 
@@ -118,42 +140,28 @@ def _parse_entry(entry, expected_path, label):
 
 
 def _tree_entry(repo, treeish, name, label):
-    proc = _git(repo, "ls-tree", "-z", treeish, "--", name, binary=True)
-    if proc.returncode != 0:
-        raise SyncError("could not inspect the %s PDF in Git" % label)
-    entries = [entry for entry in proc.stdout.split(b"\0") if entry]
+    entries = _entries(repo, ("ls-tree", "-z", treeish, "--", name), "could not inspect the %s PDF in Git" % label)
     if len(entries) != 1:
         raise SyncError("configured %s PDF is missing from %s" % (label, treeish))
     mode, obj_type, sha = _parse_entry(entries[0], name, label)
-    if obj_type != "blob":
-        raise SyncError("configured %s PDF is not a tracked file" % label)
+    if obj_type != "blob" or mode not in ("100644", "100755", "120000"):
+        raise SyncError("configured %s PDF is not a tracked regular file" % label)
     if mode == "120000":
         raise SyncError("configured %s PDF is a symlink; refusing to use it" % label)
-    if mode not in ("100644", "100755"):
-        raise SyncError("configured %s PDF is not a regular file" % label)
     return mode, sha
 
 
 def _read_blob(repo, sha, label):
-    proc = _git(repo, "cat-file", "blob", sha, binary=True)
-    if proc.returncode != 0:
-        raise SyncError("could not read the committed %s PDF blob" % label)
-    return proc.stdout
-
-
-def _validate_pdf(data):
-    if (
-        len(data) <= len(b"%PDF-") + len(b"%%EOF")
-        or not data.startswith(b"%PDF-")
-        or not data.rstrip().endswith(b"%%EOF")
-    ):
-        raise SyncError("committed PDF is malformed; expected a PDF header and terminal %%EOF")
+    return _git(repo, "cat-file", "blob", sha, binary=True,
+                error="could not read the committed %s PDF blob" % label)
 
 
 def _committed_pdf(repo, name):
     _mode, sha = _tree_entry(repo, "HEAD", name, "source")
     data = _read_blob(repo, sha, "source")
-    _validate_pdf(data)
+    if (len(data) <= len(b"%PDF-") + len(b"%%EOF") or not data.startswith(b"%PDF-")
+            or not data.rstrip().endswith(b"%%EOF")):
+        raise SyncError("committed PDF is malformed; expected a PDF header and terminal %%EOF")
     return data
 
 
@@ -162,204 +170,171 @@ def _sha256(data):
 
 
 def _portfolio_target(portfolio):
-    public = os.path.join(portfolio, PDF_DIR)
-    try:
-        public_stat = os.lstat(public)
-    except FileNotFoundError:
-        raise SyncError("portfolio public directory is missing")
-    except OSError as exc:
-        raise SyncError("could not inspect the portfolio public directory: %s" % (exc.strerror or "error"))
-    if stat.S_ISLNK(public_stat.st_mode):
-        raise SyncError("portfolio public directory must not be a symlink")
-    if not stat.S_ISDIR(public_stat.st_mode):
-        raise SyncError("portfolio public path is not a directory")
-
+    public = os.path.join(str(portfolio), PDF_DIR)
     target = os.path.join(public, "resume.pdf")
-    try:
-        target_stat = os.lstat(target)
-    except FileNotFoundError:
-        raise SyncError("portfolio PDF is missing; expected an existing regular tracked file")
-    except OSError as exc:
-        raise SyncError("could not inspect the portfolio PDF: %s" % (exc.strerror or "error"))
-    if stat.S_ISLNK(target_stat.st_mode):
-        raise SyncError("portfolio PDF must not be a symlink")
-    if not stat.S_ISREG(target_stat.st_mode):
-        raise SyncError("portfolio PDF must be an existing regular file")
+    for path, kind in ((public, "directory"), (target, "file")):
+        try:
+            st = os.lstat(path)
+        except FileNotFoundError:
+            if kind == "directory":
+                raise SyncError("portfolio public directory is missing")
+            raise SyncError("portfolio PDF is missing; expected an existing regular tracked file")
+        except OSError as exc:
+            raise SyncError("could not inspect the portfolio %s: %s" % (kind, exc.strerror or "error"))
+        if stat.S_ISLNK(st.st_mode):
+            raise SyncError("portfolio %s must not be a symlink" % ("public directory" if kind == "directory" else "PDF"))
+        if kind == "directory" and not stat.S_ISDIR(st.st_mode):
+            raise SyncError("portfolio public path is not a directory")
+        if kind == "file" and not stat.S_ISREG(st.st_mode):
+            raise SyncError("portfolio PDF must be an existing regular file")
     return target
 
 
 def _portfolio_head_and_index(portfolio):
-    proc = _git(portfolio, "ls-tree", "-z", "HEAD", "--", PDF_PATH, binary=True)
-    if proc.returncode != 0:
-        raise SyncError("could not inspect the portfolio PDF at HEAD")
-    entries = [entry for entry in proc.stdout.split(b"\0") if entry]
+    entries = _entries(portfolio, ("ls-tree", "-z", "HEAD", "--", PDF_PATH), "could not inspect the portfolio PDF at HEAD")
     if len(entries) != 1:
         raise SyncError("portfolio PDF is not committed at HEAD; refusing to sync")
     head_mode, obj_type, head_sha = _parse_entry(entries[0], PDF_PATH, "portfolio")
     if obj_type != "blob" or head_mode not in ("100644", "100755"):
         raise SyncError("portfolio HEAD PDF is not a regular tracked file")
     head_bytes = _read_blob(portfolio, head_sha, "portfolio")
-
-    proc = _git(portfolio, "ls-files", "--stage", "-z", "--", PDF_PATH, binary=True)
-    if proc.returncode != 0:
-        raise SyncError("could not inspect the portfolio index")
-    entries = [entry for entry in proc.stdout.split(b"\0") if entry]
+    entries = _entries(portfolio, ("ls-files", "--stage", "-z", "--", PDF_PATH),
+                       "could not inspect the portfolio index")
     if not entries:
         raise SyncError("portfolio PDF is not tracked in the index")
     if len(entries) != 1:
         raise SyncError("portfolio PDF has staged changes; resolve them before syncing")
     index_mode, index_sha, stage = _parse_entry(entries[0], PDF_PATH, "portfolio")
-    if stage != "0":
-        raise SyncError("portfolio PDF has staged changes; resolve them before syncing")
-    if index_mode not in ("100644", "100755") or index_sha != head_sha or index_mode != head_mode:
+    if (stage != "0" or index_mode not in ("100644", "100755")
+            or index_sha != head_sha or index_mode != head_mode):
         raise SyncError("portfolio PDF has staged changes; resolve them before syncing")
     return head_bytes
 
 
 def _read_target(target):
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
     try:
-        fd = os.open(target, flags)
+        fd = os.open(target, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
     except OSError as exc:
         if exc.errno == errno.ELOOP:
             raise SyncError("portfolio PDF must not be a symlink")
         raise SyncError("could not read the portfolio PDF: %s" % (exc.strerror or "error"))
-    try:
-        st = os.fstat(fd)
+    with os.fdopen(fd, "rb") as handle:
+        st = os.fstat(handle.fileno())
         if not stat.S_ISREG(st.st_mode):
             raise SyncError("portfolio PDF must be a regular file")
-        chunks = []
-        while True:
-            chunk = os.read(fd, 1024 * 1024)
-            if not chunk:
-                break
-            chunks.append(chunk)
-        return b"".join(chunks), st
-    finally:
-        os.close(fd)
+        return handle.read(), st
+
+
+def _quiet(call, *args):
+    try:
+        call(*args)
+    except Exception:
+        pass
 
 
 def _fsync_dir(directory):
     try:
         fd = os.open(directory, os.O_RDONLY)
-    except OSError:
-        return
-    try:
-        os.fsync(fd)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
     except OSError:
         pass
-    finally:
-        os.close(fd)
 
 
 def _atomic_write(path, data, mode, expected=None):
+    path = os.fspath(path)
     directory = os.path.dirname(path) or "."
-    fd = None
-    tmp = None
+    fd = tmp = None
     try:
         fd, tmp = tempfile.mkstemp(prefix=".resume-sync-", dir=directory)
         os.fchmod(fd, mode)
-        view = memoryview(data)
-        while view:
-            written = os.write(fd, view)
-            if written <= 0:
-                raise OSError(errno.EIO, "short write")
-            view = view[written:]
-        os.fsync(fd)
-        os.close(fd)
-        fd = None
+        with os.fdopen(fd, "wb") as handle:
+            fd = None
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
         if expected is not None:
             try:
                 now = os.lstat(path)
             except OSError:
-                raise SyncError("destination changed during sync; refusing to replace it")
-            if (
-                not stat.S_ISREG(now.st_mode)
-                or now.st_dev != expected.st_dev
-                or now.st_ino != expected.st_ino
-            ):
+                now = None
+            if (now is None or not stat.S_ISREG(now.st_mode)
+                    or (now.st_dev, now.st_ino) != (expected.st_dev, expected.st_ino)):
                 raise SyncError("destination changed during sync; refusing to replace it")
         os.replace(tmp, path)
         tmp = None
         _fsync_dir(directory)
     finally:
         if fd is not None:
-            try:
-                os.close(fd)
-            except OSError:
-                pass
+            _quiet(os.close, fd)
         if tmp is not None:
-            try:
-                os.unlink(tmp)
-            except OSError:
-                pass
+            _quiet(os.unlink, tmp)
 
 
 def _is_hex64(value):
-    return (
-        isinstance(value, str)
-        and len(value) == 64
-        and all(ch in "0123456789abcdef" for ch in value)
-    )
+    return isinstance(value, str) and len(value) == 64 and all(ch in "0123456789abcdef" for ch in value)
+
+
+def _valid_metadata(data):
+    if not isinstance(data, dict) or data.get("version") != METADATA_VERSION:
+        return False
+    keys = ("pdf_name", "source_root", "portfolio_root", "hook_sha256")
+    if not all(isinstance(data.get(k), str) and data[k] for k in keys):
+        return False
+    identity = data.get("portfolio_identity")
+    return (os.path.isabs(data["source_root"]) and os.path.isabs(data["portfolio_root"])
+            and _is_hex64(data["hook_sha256"])
+            and (data.get("last_digest") is None or _is_hex64(data.get("last_digest")))
+            and isinstance(identity, dict) and set(identity) == {"dev", "ino"}
+            and all(type(identity.get(k)) is int for k in ("dev", "ino")))
 
 
 def _read_metadata(path):
+    raw, _st = _regular_bytes(path, "resume sync metadata", "resume sync is not installed for this repository")
     try:
-        st = os.lstat(path)
-    except FileNotFoundError:
-        raise SyncError("resume sync is not installed for this repository")
-    except OSError as exc:
-        raise SyncError("could not read resume sync metadata: %s" % (exc.strerror or "error"))
-    if not stat.S_ISREG(st.st_mode):
-        raise SyncError("resume sync metadata must be a regular file")
-    try:
-        with open(path, "r", encoding="utf-8") as handle:
-            data = json.load(handle)
-    except OSError as exc:
-        raise SyncError("could not read resume sync metadata: %s" % (exc.strerror or "error"))
-    except (ValueError, UnicodeDecodeError):
+        data = json.loads(raw)
+    except ValueError:
         raise SyncError("resume sync metadata is unreadable; reinstall or remove it")
-    if not isinstance(data, dict) or data.get("version") != METADATA_VERSION:
+    if not _valid_metadata(data):
         raise SyncError("resume sync metadata is invalid; reinstall or remove it")
-    for key in ("pdf_name", "source_root", "portfolio_root", "hook_sha256"):
-        if not isinstance(data.get(key), str) or not data[key]:
-            raise SyncError("resume sync metadata is invalid; reinstall or remove it")
-    if not _is_hex64(data["hook_sha256"]):
-        raise SyncError("resume sync metadata is invalid; reinstall or remove it")
-    last_digest = data.get("last_digest")
-    if last_digest is not None and not _is_hex64(last_digest):
-        raise SyncError("resume sync metadata is invalid; reinstall or remove it")
-    data["last_digest"] = last_digest
+    data["last_digest"] = data.get("last_digest")
     return data
 
 
-def _metadata_payload(metadata):
-    return (json.dumps(metadata, sort_keys=True, indent=2) + "\n").encode("utf-8")
-
-
 def _write_metadata(path, metadata):
-    _atomic_write(path, _metadata_payload(metadata), 0o600)
+    _atomic_write(path, (json.dumps(metadata, sort_keys=True, indent=2) + "\n").encode("utf-8"), 0o600)
 
 
-def _script_bytes():
+def _destination_identity(portfolio):
+    common = _common_git_dir(portfolio)
     try:
-        with open(os.path.abspath(__file__), "rb") as handle:
-            return handle.read()
+        st = os.stat(os.path.realpath(common))
     except OSError as exc:
-        raise SyncError("could not read the installer script: %s" % (exc.strerror or "error"))
+        raise SyncError("could not inspect portfolio Git metadata: %s" % (exc.strerror or "error"))
+    return {"dev": st.st_dev, "ino": st.st_ino}
 
 
 def _check_distinct(source, portfolio):
-    source_real = os.path.realpath(source)
-    portfolio_real = os.path.realpath(portfolio)
-    if source_real == portfolio_real:
-        raise SyncError("source and portfolio repositories must be separate checkouts")
+    source, portfolio = os.path.realpath(source), os.path.realpath(portfolio)
     try:
-        common = os.path.commonpath([source_real, portfolio_real])
+        common = os.path.commonpath([source, portfolio])
     except ValueError:
-        common = ""
-    if common == source_real or common == portfolio_real:
+        return
+    if common in (source, portfolio):
         raise SyncError("source and portfolio repositories must be separate checkouts")
+
+
+def _restore_file(path, old_bytes, mode):
+    if old_bytes is not None:
+        _quiet(_atomic_write, path, old_bytes, mode)
+    elif os.path.lexists(path):
+        _quiet(os.unlink, path)
+
+
+def _restore_target(target, old_data, old_mode):
+    _quiet(lambda: _atomic_write(target, old_data, old_mode, expected=os.lstat(target)))
 
 
 def _sync_target(source, portfolio, pdf_name, last_digest):
@@ -370,53 +345,42 @@ def _sync_target(source, portfolio, pdf_name, last_digest):
     current, current_stat = _read_target(target)
     mode = stat.S_IMODE(current_stat.st_mode)
     if current == data:
-        return digest, False, current, mode, current_stat, target
-    current_digest = _sha256(current)
-    if current != head_bytes and (last_digest is None or current_digest != last_digest):
+        return digest, False, current, mode, target
+    if current != head_bytes and (last_digest is None or _sha256(current) != last_digest):
         raise SyncError("portfolio PDF has manual changes; resolve them before syncing")
     _atomic_write(target, data, mode, expected=current_stat)
-    return digest, True, current, mode, current_stat, target
+    return digest, True, current, mode, target
 
 
-def _run_sync(source_root, metadata, meta_path):
-    if not isinstance(source_root, str) or not os.path.isabs(source_root):
-        raise SyncError("resume sync metadata is invalid; reinstall or remove it")
+def _run_sync(source, metadata, meta_path):
     _validate_pdf_name(metadata["pdf_name"])
-    portfolio_root = metadata["portfolio_root"]
-    if not os.path.isabs(portfolio_root):
+    root = metadata["portfolio_root"]
+    if not os.path.isabs(root):
         raise SyncError("resume sync metadata is invalid; reinstall or remove it")
-    source = _resolve_repo(source_root)
-    if os.path.realpath(source) != os.path.realpath(source_root):
-        raise SyncError("resume sync metadata does not match this repository; reinstall it")
-    portfolio = _resolve_repo(portfolio_root)
+    try:
+        portfolio = _resolve_repo(root)
+    except SyncError:
+        raise SyncError("portfolio repository is missing or changed; reinstall resume sync")
     _check_distinct(source, portfolio)
-    old_digest = metadata["last_digest"]
-    digest, changed, old_data, old_mode, _old_stat, target = _sync_target(
-        source, portfolio, metadata["pdf_name"], old_digest
+    if metadata["portfolio_identity"] != _destination_identity(portfolio):
+        raise SyncError("portfolio repository was replaced or moved; reinstall resume sync")
+    digest, changed, old_data, old_mode, target = _sync_target(
+        source, portfolio, metadata["pdf_name"], metadata["last_digest"]
     )
-    if digest != old_digest:
-        metadata["last_digest"] = digest
+    updated = dict(metadata, last_digest=digest, source_root=source)
+    if updated != metadata:
         try:
-            _write_metadata(meta_path, metadata)
+            _write_metadata(meta_path, updated)
         except Exception:
-            metadata["last_digest"] = old_digest
             if changed:
-                try:
-                    now = os.lstat(target)
-                    _atomic_write(target, old_data, old_mode, expected=now)
-                except Exception:
-                    pass
+                _restore_target(target, old_data, old_mode)
             raise
     return changed
 
 
-def _hook_main():
-    hook_file = os.path.realpath(os.path.abspath(__file__))
-    git_dir = os.path.dirname(os.path.dirname(hook_file))
-    meta_path = os.path.join(git_dir, METADATA_NAME)
+def _guarded(action):
     try:
-        metadata = _read_metadata(meta_path)
-        _run_sync(metadata["source_root"], metadata, meta_path)
+        action()
         return 0
     except SyncError as exc:
         print("resume-sync: %s" % exc, file=sys.stderr)
@@ -426,29 +390,27 @@ def _hook_main():
         return 1
 
 
+def _hook_action():
+    repo = _resolve_repo(os.getcwd())
+    _require_default_hooks(repo)
+    hooks_dir, hook_path, meta_path = _hook_paths(repo)
+    if not _check_hooks_dir(hooks_dir):
+        raise SyncError("hooks directory is missing; reinstall resume sync")
+    hook_entry = _read_hook(hook_path)
+    if hook_entry is None:
+        raise SyncError("post-commit hook is missing; reinstall resume sync")
+    if os.path.realpath(os.path.abspath(__file__)) != os.path.realpath(hook_path):
+        raise SyncError("post-commit hook does not belong to this repository")
+    metadata = _read_metadata(meta_path)
+    if _sha256(hook_entry[0]) != metadata["hook_sha256"]:
+        raise SyncError("post-commit hook was modified; reinstall resume sync")
+    _run_sync(repo, metadata, meta_path)
+
+
 def _sync_cli(source_arg):
     source = _resolve_repo(source_arg)
-    common = _common_git_dir(source)
-    meta_path = os.path.join(common, METADATA_NAME)
-    metadata = _read_metadata(meta_path)
-    if os.path.realpath(metadata["source_root"]) != os.path.realpath(source):
-        raise SyncError("resume sync metadata does not match this repository; reinstall it")
-    _run_sync(source, metadata, meta_path)
-
-
-def _ensure_hooks_dir(hooks_dir):
-    if os.path.lexists(hooks_dir):
-        try:
-            st = os.lstat(hooks_dir)
-        except OSError as exc:
-            raise SyncError("could not inspect the hooks directory: %s" % (exc.strerror or "error"))
-        if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
-            raise SyncError("hooks directory must be a real directory")
-        return
-    try:
-        os.makedirs(hooks_dir, mode=0o755)
-    except OSError as exc:
-        raise SyncError("could not create the hooks directory: %s" % (exc.strerror or "error"))
+    meta_path = os.path.join(_common_git_dir(source), METADATA_NAME)
+    _run_sync(source, _read_metadata(meta_path), meta_path)
 
 
 def _install(source_arg, pdf_name, portfolio_arg):
@@ -457,124 +419,57 @@ def _install(source_arg, pdf_name, portfolio_arg):
     portfolio = _resolve_repo(portfolio_arg)
     _check_distinct(source, portfolio)
     _require_default_hooks(source)
-    common = _common_git_dir(source)
-    meta_path = os.path.join(common, METADATA_NAME)
-    hooks_dir = os.path.join(common, "hooks")
-    hook_path = os.path.join(hooks_dir, HOOK_NAME)
-
-    if os.path.lexists(hooks_dir):
-        try:
-            hooks_stat = os.lstat(hooks_dir)
-        except OSError as exc:
-            raise SyncError("could not inspect the hooks directory: %s" % (exc.strerror or "error"))
-        if stat.S_ISLNK(hooks_stat.st_mode) or not stat.S_ISDIR(hooks_stat.st_mode):
-            raise SyncError("hooks directory must be a real directory")
-
-    existing_meta = None
-    old_meta_bytes = None
+    hooks_dir, hook_path, meta_path = _hook_paths(source)
+    hooks_exist = _check_hooks_dir(hooks_dir)
+    existing_meta = old_meta_bytes = old_hook_bytes = None
     if os.path.lexists(meta_path):
         existing_meta = _read_metadata(meta_path)
-        try:
-            with open(meta_path, "rb") as handle:
-                old_meta_bytes = handle.read()
-        except OSError as exc:
-            raise SyncError("could not read resume sync metadata: %s" % (exc.strerror or "error"))
-
-    old_hook_bytes = None
-    old_hook_mode = 0o755
-    if os.path.lexists(hook_path):
-        try:
-            hook_stat = os.lstat(hook_path)
-        except OSError as exc:
-            raise SyncError("could not inspect the post-commit hook: %s" % (exc.strerror or "error"))
-        if stat.S_ISLNK(hook_stat.st_mode) or not stat.S_ISREG(hook_stat.st_mode):
-            raise SyncError("existing post-commit hook is not a regular file; refusing to replace it")
+        old_meta_bytes = _read_bytes(meta_path, "resume sync metadata")
+    hook_entry = _read_hook(hook_path) if hooks_exist else None
+    old_hook_mode = stat.S_IMODE(hook_entry[1].st_mode) if hook_entry is not None else 0o755
+    if hook_entry is not None:
+        old_hook_bytes = hook_entry[0]
         if existing_meta is None:
             raise SyncError("existing post-commit hook is not managed by resume sync; refusing to replace it")
-        try:
-            with open(hook_path, "rb") as handle:
-                old_hook_bytes = handle.read()
-        except OSError as exc:
-            raise SyncError("could not read the post-commit hook: %s" % (exc.strerror or "error"))
         if _sha256(old_hook_bytes) != existing_meta["hook_sha256"]:
             raise SyncError("post-commit hook was modified; refusing to replace it")
-        old_hook_mode = stat.S_IMODE(hook_stat.st_mode)
-
-    script = _script_bytes()
-    old_digest = existing_meta["last_digest"] if existing_meta is not None else None
-    digest, changed, old_data, old_mode, _old_stat, target = _sync_target(
-        source, portfolio, pdf_name, old_digest
-    )
+    script = _read_bytes(Path(__file__).resolve(), "the installer script")
+    identity = _destination_identity(portfolio)
+    old_digest = existing_meta["last_digest"] if (
+        existing_meta is not None and existing_meta["portfolio_identity"] == identity
+    ) else None
+    digest, changed, old_data, old_mode, target = _sync_target(source, portfolio, pdf_name, old_digest)
     metadata = {
-        "version": METADATA_VERSION,
-        "pdf_name": pdf_name,
-        "source_root": source,
-        "portfolio_root": portfolio,
-        "last_digest": digest,
-        "hook_sha256": _sha256(script),
+        "version": METADATA_VERSION, "pdf_name": pdf_name, "source_root": source,
+        "portfolio_root": portfolio, "portfolio_identity": identity,
+        "last_digest": digest, "hook_sha256": _sha256(script),
     }
-
-    wrote_meta = False
-    wrote_hook = False
     try:
-        _ensure_hooks_dir(hooks_dir)
+        _check_hooks_dir(hooks_dir, create=True)
         _write_metadata(meta_path, metadata)
-        wrote_meta = True
         _atomic_write(hook_path, script, 0o755)
-        wrote_hook = True
     except Exception:
-        try:
-            if old_meta_bytes is not None:
-                _atomic_write(meta_path, old_meta_bytes, 0o600)
-            elif wrote_meta and os.path.lexists(meta_path):
-                os.unlink(meta_path)
-        except Exception:
-            pass
-        try:
-            if old_hook_bytes is not None:
-                _atomic_write(hook_path, old_hook_bytes, old_hook_mode)
-            elif wrote_hook and os.path.lexists(hook_path):
-                os.unlink(hook_path)
-        except Exception:
-            pass
+        _restore_file(meta_path, old_meta_bytes, 0o600)
+        _restore_file(hook_path, old_hook_bytes, old_hook_mode)
         if changed:
-            try:
-                now = os.lstat(target)
-                _atomic_write(target, old_data, old_mode, expected=now)
-            except Exception:
-                pass
+            _restore_target(target, old_data, old_mode)
         raise
 
 
 def _uninstall(source_arg):
     source = _resolve_repo(source_arg)
     _require_default_hooks(source)
-    common = _common_git_dir(source)
-    meta_path = os.path.join(common, METADATA_NAME)
-    hook_path = os.path.join(common, "hooks", HOOK_NAME)
-    hook_exists = os.path.lexists(hook_path)
-    meta_exists = os.path.lexists(meta_path)
-    if not meta_exists:
-        if hook_exists:
+    hooks_dir, hook_path, meta_path = _hook_paths(source)
+    hook_entry = _read_hook(hook_path) if _check_hooks_dir(hooks_dir) else None
+    if not os.path.lexists(meta_path):
+        if hook_entry is not None:
             raise SyncError("post-commit hook is not managed by resume sync; refusing to remove it")
         return
     metadata = _read_metadata(meta_path)
-    if hook_exists:
-        try:
-            hook_stat = os.lstat(hook_path)
-        except OSError as exc:
-            raise SyncError("could not inspect the post-commit hook: %s" % (exc.strerror or "error"))
-        if stat.S_ISLNK(hook_stat.st_mode) or not stat.S_ISREG(hook_stat.st_mode):
-            raise SyncError("post-commit hook is not a regular file; refusing to remove it")
-        try:
-            with open(hook_path, "rb") as handle:
-                hook_bytes = handle.read()
-        except OSError as exc:
-            raise SyncError("could not read the post-commit hook: %s" % (exc.strerror or "error"))
-        if _sha256(hook_bytes) != metadata["hook_sha256"]:
-            raise SyncError("post-commit hook was modified; refusing to remove it")
+    if hook_entry is not None and _sha256(hook_entry[0]) != metadata["hook_sha256"]:
+        raise SyncError("post-commit hook was modified; refusing to remove it")
     try:
-        if hook_exists:
+        if hook_entry is not None:
             os.unlink(hook_path)
         os.unlink(meta_path)
     except OSError as exc:
@@ -583,7 +478,7 @@ def _uninstall(source_arg):
 
 def main(argv):
     if len(argv) == 1 and os.path.basename(argv[0]) == HOOK_NAME:
-        return _hook_main()
+        return _guarded(_hook_action)
     args = argv[1:]
     if len(args) == 4 and args[0] == "install":
         action = lambda: _install(args[1], args[2], args[3])
@@ -594,15 +489,7 @@ def main(argv):
     else:
         print(USAGE, file=sys.stderr)
         return 2
-    try:
-        action()
-        return 0
-    except SyncError as exc:
-        print("resume-sync: %s" % exc, file=sys.stderr)
-        return 1
-    except OSError as exc:
-        print("resume-sync: filesystem error: %s" % (exc.strerror or "operation failed"), file=sys.stderr)
-        return 1
+    return _guarded(action)
 
 
 if __name__ == "__main__":
