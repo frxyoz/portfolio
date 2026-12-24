@@ -275,7 +275,7 @@ export default function InterestsPage() {
   return (
     <div className={styles.page}>
       <main id="main" className={styles.content}>
-        <Link href="/" className={styles.backLink}>
+        <Link href="/#home" className={styles.backLink}>
           <span aria-hidden="true">←</span> Back to portfolio
         </Link>
         <header className={styles.heading}>
