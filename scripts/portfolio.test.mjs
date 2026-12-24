@@ -76,3 +76,10 @@ test("Open Graph links point to the shared route", () => {
     assert.equal(url && new URL(url).href, new URL(route, "https://olriczeng.com").href);
   }
 });
+
+test("Twitter cards use the page title", () => {
+  for (const [route, html] of pages) {
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    assert.ok(title && html.includes(`name="twitter:title" content="${title}"`), route);
+  }
+});
