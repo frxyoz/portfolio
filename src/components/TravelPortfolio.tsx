@@ -456,9 +456,33 @@ export default function TravelPortfolio() {
           <Link href="/interests" className={pocketStyles.pocket}>
             <span className={pocketStyles.pocketBack} aria-hidden="true" />
             <span data-pocket-stickers className={pocketStyles.stickers} aria-hidden="true">
-              <span className={`${pocketStyles.sticker} ${pocketStyles.stickerSoccer}`} />
-              <span className={`${pocketStyles.sticker} ${pocketStyles.stickerMusic}`} />
-              <span className={`${pocketStyles.sticker} ${pocketStyles.stickerMatcha}`} />
+              <span className={`${pocketStyles.sticker} ${pocketStyles.stickerSoccer}`}>
+                <Image
+                  src="/interests/pixel/soccer.webp"
+                  alt=""
+                  fill
+                  sizes="(max-width: 600px) 68px, 78px"
+                  className={pocketStyles.stickerImage}
+                />
+              </span>
+              <span className={`${pocketStyles.sticker} ${pocketStyles.stickerMusic}`}>
+                <Image
+                  src="/interests/pixel/records.webp"
+                  alt=""
+                  fill
+                  sizes="(max-width: 600px) 68px, 78px"
+                  className={pocketStyles.stickerImage}
+                />
+              </span>
+              <span className={`${pocketStyles.sticker} ${pocketStyles.stickerMatcha}`}>
+                <Image
+                  src="/interests/pixel/matcha.webp"
+                  alt=""
+                  fill
+                  sizes="(max-width: 600px) 68px, 78px"
+                  className={pocketStyles.stickerImage}
+                />
+              </span>
             </span>
             <span className={pocketStyles.pocketFront} aria-hidden="true">
               <span className={pocketStyles.seamLeft} />

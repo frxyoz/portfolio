@@ -17,12 +17,11 @@ export default function SmoothScroll() {
         lerp: 0.1,
         smoothWheel: true,
         syncTouch: false,
+        autoRaf: true,
         anchors: true,
         prevent: (node) => node.matches("dialog, [data-lenis-prevent], .scroll-region"),
       });
-      const tick = (seconds: number) => lenis.raf(seconds * 1000);
       lenis.on("scroll", updateScrollAnimations);
-      gsap.ticker.add(tick);
 
       // Modal wheel events stay native; background inertia stops immediately.
       const syncLock = () => {
@@ -40,7 +39,6 @@ export default function SmoothScroll() {
       return () => {
         observer.disconnect();
         dialogObserver.disconnect();
-        gsap.ticker.remove(tick);
         lenis.off("scroll", updateScrollAnimations);
         lenis.destroy();
       };
