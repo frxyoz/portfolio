@@ -192,6 +192,69 @@ async function assertCaptionWithinDialog(dialog: Locator, label: string) {
   ).toBeLessThanOrEqual(dialogBox.y + dialogBox.height + 1);
 }
 
+const MINDDO_DEMO_VIDEO_SRC = "https://www.youtube-nocookie.com/embed/_IFdL_suGr0";
+
+async function waitForEmbedBestEffort(
+  page: Page,
+  iframe: Locator,
+  expectedSrc: string,
+  label: string
+) {
+  await iframe.scrollIntoViewIfNeeded();
+  const findFrame = () => page.frames().find((frame) => frame.url().startsWith(expectedSrc));
+  let frame = findFrame();
+  if (!frame) {
+    try {
+      frame = await page.waitForEvent("framenavigated", {
+        predicate: (f) => f.url().startsWith(expectedSrc),
+        timeout: 5000,
+      });
+    } catch {
+      console.info(`[external-media] ${label}: ${expectedSrc} (navigation-timeout)`);
+      return "timeout" as const;
+    }
+  }
+
+  try {
+    await frame.waitForLoadState("load", { timeout: 5000 });
+    await frame.locator(".ytp-large-play-button, .ytp-error, video").first().waitFor({
+      state: "visible",
+      timeout: 5000,
+    }).catch(() => {});
+    const isError = await frame.locator(".ytp-error").isVisible().catch(() => false);
+    if (isError) {
+      console.info(`[external-media] ${label}: ${expectedSrc} (player-error)`);
+      return "error" as const;
+    }
+    const readyState = await frame.evaluate(() => document.readyState).catch(() => "unknown");
+    console.info(`[external-media] ${label}: ${expectedSrc} (loaded, readyState=${readyState})`);
+    return "ready" as const;
+  } catch {
+    console.info(`[external-media] ${label}: ${expectedSrc} (load-timeout)`);
+    return "timeout" as const;
+  }
+}
+
+async function assertVideoIframeLayout(
+  iframe: Locator,
+  page: Page,
+  expectedSrc: string,
+  label: string
+) {
+  await expect(iframe, `${label} should be visible`).toBeVisible();
+  await expect(iframe, `${label} should use expected embed src`).toHaveAttribute("src", expectedSrc);
+  const box = await iframe.boundingBox();
+  const vp = page.viewportSize();
+  expect(box, `${label} should have bounding box`).not.toBeNull();
+  expect(vp, "viewport size should be defined").not.toBeNull();
+  if (!box || !vp) return;
+  expect(box.width, `${label} width > 0`).toBeGreaterThan(0);
+  expect(box.height, `${label} height > 0`).toBeGreaterThan(0);
+  expect(box.width / box.height, `${label} aspect ratio 16:9`).toBeCloseTo(16 / 9, 1);
+  expect(box.x, `${label} left edge in viewport`).toBeGreaterThanOrEqual(-1);
+  expect(box.x + box.width, `${label} right edge in viewport`).toBeLessThanOrEqual(vp.width + 1);
+}
+
 for (const { width, height, hasTouch } of VIEWPORTS) {
   test.describe(`responsive ${width}x${height}`, () => {
     test.use({
@@ -256,6 +319,20 @@ for (const { width, height, hasTouch } of VIEWPORTS) {
       await assertControlActionable(projectsLink, page, `minddo breadcrumb ${width}x${height}`);
 
       await waitForImages(page);
+      const demoFrame = page.locator('iframe[title="Screen recording"]');
+      await assertVideoIframeLayout(
+        demoFrame,
+        page,
+        MINDDO_DEMO_VIDEO_SRC,
+        `minddo demo video ${width}x${height}`
+      );
+      await waitForEmbedBestEffort(
+        page,
+        demoFrame,
+        MINDDO_DEMO_VIDEO_SRC,
+        `minddo demo video ${width}x${height}`
+      );
+      await page.evaluate(() => window.scrollTo(0, 0));
       await waitForSettledAnimations(page);
       await assertNoHorizontalOverflow(page, `minddo ${width}x${height}`);
       await saveScreenshot(page, testInfo, `${width}-minddo`, { fullPage: true });

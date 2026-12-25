@@ -171,6 +171,11 @@ for (const route of skipRoutes) {
     const skipLink = page.getByRole("link", { name: "Skip to content" });
     await tabTo(page, skipLink, browserName);
     await assertVisibleFocus(page, skipLink);
+    if (route.path === "/interests") {
+      await waitForImages(page.locator("#main"));
+      await waitForSettledAnimations(page.locator("#main"));
+      await assertVisibleFocus(page, skipLink);
+    }
     await saveScreenshot(page, testInfo, `${route.name}-skip`);
 
     await page.keyboard.press("Enter");
