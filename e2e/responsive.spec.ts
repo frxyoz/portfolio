@@ -22,6 +22,8 @@ async function saveScreenshot(
   await page.screenshot({
     path: `coverage/screenshots/${testInfo.project.name}/responsive/${name}.png`,
     fullPage: options?.fullPage ?? false,
+    // Retina captures of the full case study exceed Linux WebKit’s 32,767px limit.
+    scale: options?.fullPage ? "css" : "device",
   });
 }
 
